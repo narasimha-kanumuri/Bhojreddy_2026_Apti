@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aptitude</title>
+<style>
+/*ENGINE CSS*/
+/* Aptitude Site Engine · styles (reusable for every day) */
+:root{--bg:#f6f7fb;--card:#fff;--ink:#14213d;--mut:#5b6478;--line:#dfe3ec;--pri:#1d4ed8;--pri2:#e0e8ff;--si:#0f766e;--ci:#7c3aed;--tw:#c2410c;--gen:#1d4ed8;--d2a:#0369a1;--d2b:#be185d;--d2c:#4d7c0f;--ok:#15803d;--bad:#b91c1c;--warn:#a16207;--board:#16302b;--chalk:#f3f6f4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2e;--ink:#eef1f8;--mut:#a6aec2;--line:#2a3348;--pri:#7aa2ff;--pri2:#1e2a4a;--si:#2dd4bf;--ci:#b794f6;--tw:#fb923c;--gen:#7aa2ff;--d2a:#38bdf8;--d2b:#f472b6;--d2c:#a3e635;--ok:#4ade80;--bad:#f87171;--warn:#facc15;--board:#10231f}}
+[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
+button,input{font:inherit}button{cursor:pointer}a{color:var(--pri)}:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.topin{max-width:1080px;margin:auto;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;padding:.5rem .8rem}
+.brand{font-weight:800;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:default}
+.grow{flex:1}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:.4rem .75rem;font-size:.9rem;min-height:40px;text-decoration:none;display:inline-block}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.jump{display:flex;gap:.3rem}.jump input{width:7.5rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:.85rem}
+.bar{height:5px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--si),var(--ci),var(--tw));transition:width .3s}
+main{max-width:1080px;margin:auto;padding:1rem .8rem 5rem}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:.4rem 0 .1rem}.sub{color:var(--mut);margin:0 0 .6rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.8rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}.chip{font-size:.85rem;padding:.25rem .6rem;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--bg)}
+.sec{margin:2rem 0 .5rem;padding:.7rem 1rem;border-radius:12px;color:#fff;scroll-margin-top:70px}
+.sec small{display:block;opacity:.9;font-weight:600}.sec h2{margin:0;font-size:1.3rem}
+@media (prefers-color-scheme:dark){.sec{color:#0f1420}}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pri);border-radius:14px;padding:.9rem 1rem;margin:.9rem 0;scroll-margin-top:75px}
+.card.tool{background:linear-gradient(135deg,var(--card) 75%,var(--pri2))}
+.card.bug{border-left-color:var(--bad)!important}
+.hdr{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.tag{display:inline-block;font-weight:800;font-size:.8rem;padding:.12rem .5rem;border-radius:6px;background:var(--pri2);color:var(--pri)}
+.kind{font-size:.75rem;font-weight:800;padding:.1rem .45rem;border-radius:99px;border:1px solid var(--line)}
+.card h3{margin:.4rem 0 .2rem;font-size:1.2rem}
+.q{font-size:1.1rem;margin:.45rem 0 .6rem;font-weight:600}
+.q ol{margin:.3rem 0;padding-left:1.4rem}
+.uses{font-size:.88rem;color:var(--mut)}
+.attempt{border:2px dashed var(--bad);border-radius:10px;padding:.6rem .8rem;margin:.4rem 0;font-family:ui-monospace,Consolas,monospace}
+.see{background:var(--pri2);border-radius:10px;padding:.6rem .8rem;margin:.4rem 0;animation:write .45s ease}
+.see b{color:var(--pri)}
+.board{background:var(--board);color:var(--chalk);border-radius:12px;padding:.8rem 1rem;margin:.6rem 0;font-family:"Segoe Print","Comic Sans MS","Chalkboard SE",ui-rounded,system-ui,sans-serif;min-height:3rem;overflow-x:auto}
+.board .ph{opacity:.7;font-style:italic;font-family:system-ui,sans-serif;font-size:.9rem;margin:.2rem 0}
+.line{display:grid;grid-template-columns:2rem 1fr;gap:.4rem;padding:.4rem 0;border-bottom:1px dashed rgba(255,255,255,.18);animation:write .45s ease}
+.line:last-child{border-bottom:0}.line .n{opacity:.7;font-weight:700}.line .m{font-size:1.08rem;min-width:0}
+.line .w{display:block;font-family:system-ui,sans-serif;font-size:.86rem;opacity:.85;margin-top:.15rem}
+.line .w::before{content:"why: ";font-weight:700}
+.stg{display:inline-block;font-family:system-ui,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:.05rem .4rem;border-radius:5px;margin-right:.4rem;vertical-align:middle;background:#475569;color:#fff}
+.stg.decode{background:#2563eb}.stg.try{background:#15803d}.stg.slow{background:#475569}.stg.pattern{background:#7c3aed}.stg.shortcut{background:#c2410c}.stg.check{background:#0f766e}.stg.fix{background:#b91c1c}
+@keyframes write{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.tbl{overflow-x:auto;margin:.4rem 0}table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border:1px solid var(--line);padding:.35rem .5rem;text-align:center}
+.board td,.board th{border-color:rgba(255,255,255,.3)}
+.ans{border:2px solid var(--ok);border-radius:10px;padding:.55rem .8rem;margin-top:.5rem;animation:write .45s ease}.ans b{color:var(--ok)}
+.chk{color:var(--mut);font-size:.92rem;margin-top:.2rem}
+.oops{border-left:4px solid var(--bad);padding:.35rem .6rem;margin-top:.45rem;background:rgba(185,28,28,.07);border-radius:0 8px 8px 0}.oops b{color:var(--bad)}
+.rule{border:2px solid var(--pri);border-radius:10px;padding:.55rem .8rem;margin-top:.5rem;font-weight:600}.rule b{color:var(--pri)}
+.try{border:2px dashed var(--ok);border-radius:10px;padding:.55rem .8rem;margin-top:.6rem}
+.try .ta{margin-top:.35rem}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.5rem}.cnt{color:var(--mut);font-size:.85rem}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.15rem;min-width:4.2rem;text-align:center;padding:.25rem .45rem;border-radius:8px;background:var(--bg)}
+.timer.low{color:var(--warn)}.timer.end{background:var(--bad);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.grid{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:.75rem .85rem;background:var(--bg)}
+.poll{border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;margin-top:.7rem;background:var(--bg)}
+.poll .pq{font-weight:700;margin-bottom:.4rem}
+.opts{display:grid;gap:.45rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt{border:0;border-radius:10px;padding:.7rem;color:#fff;font-weight:700;text-align:left;min-height:48px}
+.opt:nth-child(4n+1){background:#c0263a}.opt:nth-child(4n+2){background:#1663c7}.opt:nth-child(4n+3){background:#b58105}.opt:nth-child(4n+4){background:#1f8a3b}
+.opt.right{outline:4px solid var(--ok)}.opt.wrong{outline:4px solid var(--bad);text-decoration:line-through}.opt.pick{outline:4px solid var(--ink)}
+.fb{min-height:1.3rem;font-weight:700;margin-top:.35rem}
+.tcue{display:none;margin:.5rem 0;border-left:4px solid var(--warn);padding:.45rem .7rem;background:rgba(161,98,7,.1);border-radius:0 8px 8px 0;font-size:.95rem}
+.tcue b{color:var(--warn)}
+body.teacher .tcue{display:block}
+body.teacher .card .rv{display:block!important}
+body.teacher .card .line{display:grid!important}
+body.teacher .card .ph,body.teacher .card .ctl,body.teacher .card .tbtn{display:none!important}
+.tbadge{display:none;position:fixed;bottom:.6rem;right:.6rem;z-index:30;background:var(--warn);color:#000;font-size:.75rem;font-weight:800;padding:.25rem .55rem;border-radius:6px}
+.tbadge button{font-size:.72rem;margin-left:.4rem;border:1px solid #000;background:#fff;border-radius:5px;padding:0 .35rem}
+body.teacher .tbadge{display:block}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;background:#111;color:#fff;padding:.5rem .9rem;border-radius:10px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:.92}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:1rem}
+.mbox{background:var(--card);color:var(--ink);border-radius:14px;padding:1rem;width:min(340px,100%);display:grid;gap:.6rem}
+.mbox input{padding:.55rem .6rem;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
+.mmsg{min-height:1.2rem;margin:0;color:var(--bad);font-weight:700}
+.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+body.proj{font-size:21px}body.proj .q{font-size:1.4rem}body.proj .line .m{font-size:1.32rem}body.proj main{max-width:1260px}
+.pbadge{display:none;position:fixed;bottom:.6rem;left:.6rem;z-index:30;background:var(--pri);color:#fff;font-size:.75rem;padding:.2rem .5rem;border-radius:6px}body.proj .pbadge{display:block}
+@media (max-width:520px){body{font-size:16px}.jump input{width:6rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.top,.row,.pbadge,.tbadge,.ctl{display:none!important}.rv{display:block!important}.line{display:grid!important}.card{break-inside:avoid}.board{background:#fff;color:#000;border:1px solid #999}}
+
+</style>
+</head>
+<body>
+<script>
+/*ENGINE JS*/
+/* Aptitude Site Engine v1 · reusable for every day.
+   A day file calls APT.day({...}). See FRAMEWORK.md for the schema. */
+(function(){
+"use strict";
+var APT=window.APT=window.APT||{};
+
+/* ---------- helpers available to day files ---------- */
+APT.S=function(g,t,w){return {g:g,t:t,w:w||""};};
+APT.T=function(rows){return "<div class='tbl'><table>"+rows.map(function(r,i){return "<tr>"+r.map(function(c){return i?"<td>"+c+"</td>":"<th>"+c+"</th>";}).join("")+"</tr>";}).join("")+"</table></div>";};
+
+/* ---------- SHA-256 (pure JS, works on file:// and https) ---------- */
+function sha256(ascii){function rr(v,a){return(v>>>a)|(v<<(32-a));}
+ var mp=Math.pow,mw=mp(2,32),i,j,res="",words=[],bl=ascii.length*8,hash=[],k=[],pc=0,isC={};
+ for(var c=2;pc<64;c++){if(!isC[c]){for(i=0;i<313;i+=c)isC[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0;}}
+ ascii+="\x80";while(ascii.length%64-56)ascii+="\x00";
+ for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return "";words[i>>2]|=j<<((3-i)%4)*8;}
+ words[words.length]=((bl/mw)|0);words[words.length]=bl;
+ for(j=0;j<words.length;){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+  for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+   var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+   var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+   hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0;}
+  for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0;}
+ for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:"")+b.toString(16);}
+ return res;}
+APT.hash=function(s){return sha256(unescape(encodeURIComponent(String(s).trim())));};
+
+/* ---------- loading ---------- */
+var D=null;
+function ready(f){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();}
+APT.load=function(){
+ var m=location.search.match(/[?&]d=([\w-]+)/);
+ if(!m){ready(renderIndex);return;}
+ var s=document.createElement("script");s.src="days/day"+m[1]+".js";
+ s.onerror=function(){ready(function(){document.body.innerHTML="<p style='padding:2rem'>Day file not found: days/day"+m[1]+".js</p>";});};
+ document.head.appendChild(s);
+};
+APT.day=function(d){D=d;ready(render);};
+
+function renderIndex(){
+ var L=APT.DAYS||[];
+ document.body.innerHTML="<main><h1>"+(APT.SITE||"Aptitude")+"</h1><p class='sub'>Choose a day.</p><div class='grid'>"+
+ L.map(function(x){return "<a class='tile' style='text-decoration:none;color:inherit' href='?d="+x.d+"'><b>"+x.title+"</b><br><span class='sub'>"+(x.sub||"")+"</span></a>";}).join("")+"</div></main>";
+}
+
+/* ---------- render ---------- */
+var KIND={slide:"",tool:"🧰 TOOL",q:"",bug:"🐞 Spot the Bug",key:"🔑 KEY"};
+function fmt(s){s=Math.max(0,s|0);return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
+function colorOf(c){return /^#|^rgb|^var/.test(c||"")?c:"var(--"+(c||"gen")+")";}
+
+function render(){
+ var titles={},all=[];
+ D.sections.forEach(function(s){s.cards.forEach(function(c){titles[c.id]=c.title||c.tag||c.id;all.push(c);});});
+ var h="<header class='top'><div class='topin'><span class='brand' id='brand'>"+D.title+"</span><span class='grow'></span>"+
+  "<form class='jump' id='jf'><input id='ji' placeholder='jump: si-r1-03' aria-label='Jump to card ID'><button class='btn' type='submit'>Go</button></form>"+
+  "<button class='btn' type='button' id='all'>Show everything</button><button class='btn' type='button' id='hide'>Hide all</button></div><div class='bar'><i id='barf'></i></div></header>";
+ h+="<main><h1>"+D.title+"</h1><p class='sub'>"+(D.sub||"")+"</p>";
+ h+="<div class='panel'>"+(D.howto||"<b>How to use:</b> Start the timer and try each question on paper first. Then press <b>Next ▶</b>: first the idea, then one line of the solution at a time, each with a <i>why</i>. 🧰 TOOL cards teach a method from zero with a tiny example — they come just before the questions that need them.")+"</div>";
+ h+="<div class='panel'><div class='chips'>"+D.sections.map(function(s){return "<a class='chip' href='#"+s.id+"'>"+s.t+"</a>";}).join("")+"</div></div>";
+ D.sections.forEach(function(s){
+  h+="<div class='sec' id='"+s.id+"' style='background:"+colorOf(s.c)+"'>"+(s.small?"<small>"+s.small+"</small>":"")+"<h2>"+s.t+"</h2></div>";
+  s.cards.forEach(function(c){h+=card(c,s,titles);});
+ });
+ h+="<p class='sub' style='text-align:center;margin-top:2rem'><a href='#'>Back to top ↑</a></p></main>";
+ h+="<div class='pbadge'>PROJECTOR · Space / → next · ← back</div>";
+ h+="<div class='tbadge'>TEACHER VIEW · double-tap title to hide<button type='button' id='forget'>Forget password</button></div>";
+ h+="<div class='toast' id='toast' role='status'></div>";
+ h+="<div class='modal' id='pw' hidden><form class='mbox' id='pwf'><b>Teacher view</b><input type='password' id='pwi' autocomplete='current-password' placeholder='Today’s password' aria-label='Password'><div class='row' style='margin:0'><button class='btn' type='button' id='pwc'>Cancel</button><button class='btn pri' type='submit'>Unlock</button></div><p class='mmsg' id='pwm' aria-live='polite'></p></form></div>";
+ document.body.innerHTML=h;
+ document.title=D.title;
+ wire(all);
+}
+
+function card(c,s,titles){
+ var type=c.type||"q",col=colorOf(c.c||s.c);
+ var h="<article class='card "+type+"' id='"+c.id+"' style='border-left-color:"+col+"'>";
+ h+="<div class='hdr'>"+(c.tag?"<span class='tag'>"+c.tag+"</span>":"")+(KIND[type]?"<span class='kind'>"+KIND[type]+"</span>":"")+(c.min?"<span class='kind'>"+c.min+"</span>":"")+"</div>";
+ if(c.title)h+="<h3>"+c.title+"</h3>";
+ if(c.q)h+=type==="bug"?"<div class='attempt'>"+c.q+"</div>":"<div class='q'>"+c.q+"</div>";
+ if(c.html)h+="<div>"+c.html+"</div>";
+ if(c.uses&&c.uses.length)h+="<div class='uses'>🧰 Uses: "+c.uses.map(function(u){return "<a href='#"+u+"'>"+(titles[u]||u)+"</a>";}).join(" · ")+"</div>";
+ // teacher cue
+ var cue="";
+ if(type==="q"||type==="bug"){
+  cue+="<b>ASK:</b> "+(type==="bug"?"“Correct or flawed? Find the FIRST wrong line.”":"“What's your first move?”")+" <b>WAIT</b> 20–30 s.";
+  if(c.idea)cue+="<br><b>IF STUCK, HINT:</b> "+c.idea;
+  if(c.oops)cue+="<br><b>WATCH FOR:</b> "+c.oops;
+ }
+ if(type==="tool")cue+="<b>TEACH:</b> Press Next one line at a time. Ask the class to predict each next line before you reveal it. Then do the “Try it” box live.";
+ if(c.cue)cue+=(cue?"<br>":"")+"<b>SAY:</b> "+c.cue;
+ if(cue)h+="<div class='tcue'>"+cue+"</div>";
+ if(c.poll)h+=poll(c.poll);
+ var t=c.time!=null?c.time:(type==="q"?(s.time||180):type==="bug"?90:0);
+ if(t)h+="<div class='row'><span class='timer' data-s='"+t+"'>"+fmt(t)+"</span><button type='button' class='btn' data-a='tgo'>Start / Pause</button><button type='button' class='btn' data-a='tp'>+30s</button><button type='button' class='btn' data-a='trs'>Reset Timer</button></div>";
+ var steps=c.steps||[],hasIdea=!!c.idea&&type!=="slide",n=steps.length+(hasIdea?1:0);
+ if(n){
+  if(hasIdea)h+="<div class='see rv' data-k='1' hidden><b>"+(type==="bug"?"🔎 Look: ":type==="key"?"🔑 ":"💡 The idea: ")+"</b>"+c.idea+"</div>";
+  h+="<div class='board' aria-live='polite'><p class='ph'>"+(t?"Start the timer and try it on paper first. ":"")+"Press Next ▶ to reveal.</p>";
+  var off=hasIdea?1:0;
+  steps.forEach(function(x,i){if(Array.isArray(x))x={g:"",t:x[0],w:x[1]};
+   h+="<div class='line rv' data-k='"+(i+1+off)+"' hidden><span class='n'>"+(i+1)+".</span><span class='m'>"+(x.g?"<span class='stg "+x.g.toLowerCase().split(" ")[0]+"'>"+x.g+"</span>":"")+x.t+(x.w?"<span class='w'>"+x.w+"</span>":"")+"</span></div>";});
+  h+="</div>";
+ }
+ var end="";
+ if(c.a)end+="<div class='ans'><b>✔ Answer: </b>"+c.a+(c.chk?"<div class='chk'>Check: "+c.chk+"</div>":"")+"</div>";
+ if(c.oops)end+="<div class='oops'><b>⚠ Common mistake: </b>"+c.oops+"</div>";
+ if(c.rule)end+="<div class='rule'><b>📌 Remember: </b>"+c.rule+"</div>";
+ if(end)h+="<div class='rv end' data-k='"+n+"' hidden>"+end+"</div>";
+ if(c.try)h+="<div class='try'><b>✍️ Try it yourself:</b> "+c.try.q+"<div class='row'><button type='button' class='btn tbtn' data-a='try'>Show answer</button></div><div class='ta rv' hidden>"+c.try.a+"</div></div>";
+ if(n)h+="<div class='row ctl'><button type='button' class='btn pri' data-a='next'>Next ▶</button><button type='button' class='btn' data-a='full'>Show all</button><button type='button' class='btn' data-a='reset'>Reset</button><span class='cnt'></span></div>";
+ h+="<div class='row' style='justify-content:space-between'><button type='button' class='btn' data-a='prev'>← Prev card</button><button type='button' class='btn' data-a='nextcard'>Next card →</button></div>";
+ return h+"</article>";
+}
+function poll(p){
+ var h="<div class='poll' data-a='"+(p.a==null?"":p.a)+"'><div class='pq'>🎯 "+p.q+"</div><div class='opts'>";
+ p.o.forEach(function(o,k){h+="<button type='button' class='opt' data-o='"+k+"'>"+o+"</button>";});
+ return h+"</div><div class='fb' aria-live='polite' data-why='"+String(p.why||"").replace(/'/g,"&#39;")+"'></div></div>";
+}
+
+/* ---------- behaviour ---------- */
+function wire(all){
+ var cards=[].slice.call(document.querySelectorAll(".card")),st={},timers={};
+ function N(c){var m=0;c.querySelectorAll(".rv[data-k]").forEach(function(e){m=Math.max(m,+e.dataset.k);});return m;}
+ function paint(c){var k=st[c.id]||0,n=N(c);if(!n)return;
+  c.querySelectorAll(".rv[data-k]").forEach(function(e){e.hidden=+e.dataset.k>k;});
+  var ph=c.querySelector(".ph");if(ph)ph.hidden=k>0;
+  var cn=c.querySelector(".cnt");if(cn)cn.textContent=k===0?"Nothing revealed":k>=n?"All revealed":"Step "+k+" of "+n;
+  var nb=c.querySelector("[data-a=next]");if(nb)nb.disabled=k>=n;}
+ function step(c,d){st[c.id]=Math.max(0,Math.min(N(c),(st[c.id]||0)+d));paint(c);}
+ cards.forEach(paint);
+ function go(c,d){var i=cards.indexOf(c)+d;if(i>=0&&i<cards.length){cards[i].scrollIntoView({block:"start"});history.replaceState(null,"","#"+cards[i].id);}}
+ function tAct(c,a){var el=c.querySelector(".timer");if(!el)return;var s=timers[c.id]||(timers[c.id]={left:+el.dataset.s,init:+el.dataset.s,run:null});
+  function p(){el.textContent=s.left<=0?"Time!":fmt(s.left);el.classList.toggle("low",s.left>0&&s.left<=15);el.classList.toggle("end",s.left<=0);}
+  if(a==="tgo"){if(s.run){clearInterval(s.run);s.run=null;}else{if(s.left<=0)s.left=s.init;s.run=setInterval(function(){s.left--;p();if(s.left<=0){clearInterval(s.run);s.run=null;}},1000);}}
+  else if(a==="tp"){s.left=Math.min(3600,s.left+30);p();}else{if(s.run)clearInterval(s.run);s.run=null;s.left=s.init;p();}}
+ document.querySelector("main").addEventListener("click",function(e){
+  var o=e.target.closest(".opt");
+  if(o){var pl=o.closest(".poll"),a=pl.dataset.a,fb=pl.querySelector(".fb");
+   pl.querySelectorAll(".opt").forEach(function(x){x.classList.remove("right","wrong","pick");});
+   if(a===""){o.classList.add("pick");fb.textContent=fb.dataset.why||"Locked in!";}
+   else{pl.querySelectorAll(".opt")[+a].classList.add("right");if(+o.dataset.o!==+a)o.classList.add("wrong");
+    fb.textContent=(+o.dataset.o===+a?"✅ Correct! ":"❌ Not quite. ")+(fb.dataset.why||"");}
+   return;}
+  var b=e.target.closest("button");if(!b)return;var c=b.closest(".card");if(!c)return;var a2=b.dataset.a;
+  if(a2==="next")step(c,1);else if(a2==="full"){st[c.id]=N(c);paint(c);}else if(a2==="reset"){st[c.id]=0;paint(c);}
+  else if(a2==="prev")go(c,-1);else if(a2==="nextcard")go(c,1);
+  else if(a2==="try"){var ta=c.querySelector(".ta");ta.hidden=!ta.hidden;b.textContent=ta.hidden?"Show answer":"Hide answer";}
+  else tAct(c,a2);
+ });
+ document.getElementById("all").addEventListener("click",function(){cards.forEach(function(c){st[c.id]=N(c);paint(c);});});
+ document.getElementById("hide").addEventListener("click",function(){cards.forEach(function(c){st[c.id]=0;paint(c);});});
+ document.getElementById("jf").addEventListener("submit",function(e){e.preventDefault();var i=document.getElementById("ji"),v=i.value.trim().toLowerCase().replace(/_/g,"-");var el=document.getElementById(v);if(el){el.scrollIntoView({block:"start"});history.replaceState(null,"","#"+v);}else{i.value="";i.placeholder="Not found";}});
+ var q=location.search;
+ if(/[?&](p=1|mode=projector)/.test(q))document.body.classList.add("proj");
+ if(/[?&]all=1/.test(q))document.getElementById("all").click();
+ if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)setTimeout(function(){t.scrollIntoView({block:"start"});},50);}
+ // progress
+ var bar=document.getElementById("barf");
+ window.addEventListener("scroll",function(){var y=window.scrollY+120,k=0;cards.forEach(function(c,i){if(c.offsetTop<=y)k=i+1;});bar.style.width=(k/cards.length*100)+"%";},{passive:true});
+ // keyboard
+ function pick(){var best=null;for(var i=0;i<cards.length;i++){var t=cards[i].getBoundingClientRect().top;if(t<=160)best=cards[i];else{if(!best)best=cards[i];break;}}return best;}
+ document.addEventListener("keydown",function(e){
+  if(e.target.tagName==="INPUT")return;
+  if(e.shiftKey&&(e.key==="P"||e.key==="p")){document.body.classList.toggle("proj");return;}
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"&&e.key!==" ")return;
+  if(e.target.tagName==="BUTTON"&&e.key===" ")return;
+  var c=pick();if(!c)return;e.preventDefault();step(c,e.key==="ArrowLeft"?-1:1);
+ });
+ teacher();
+}
+
+/* ---------- password-protected teacher view (double-tap title) ---------- */
+function teacher(){
+ var KEY="apt-t-"+D.id,body=document.body,toastEl=document.getElementById("toast"),tt;
+ function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("on");},1500);}
+ function saved(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+ function save(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY);}catch(e){}}
+ function on(x,quiet){body.classList.toggle("teacher",x);try{sessionStorage.setItem(KEY+"-on",x?"1":"");}catch(e){}if(!quiet)toast(x?"Teacher view ON":"Teacher view OFF");}
+ var ok=!D.pass||saved()===D.pass;
+ var wasOn=false;try{wasOn=sessionStorage.getItem(KEY+"-on")==="1";}catch(e){}
+ if(ok&&wasOn&&D.pass)on(true,true);
+ var m=document.getElementById("pw"),f=document.getElementById("pwf"),inp=document.getElementById("pwi"),msg=document.getElementById("pwm");
+ function ask(){m.hidden=false;msg.textContent="";inp.value="";setTimeout(function(){inp.focus();},30);}
+ document.getElementById("pwc").addEventListener("click",function(){m.hidden=true;});
+ m.addEventListener("click",function(e){if(e.target===m)m.hidden=true;});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")m.hidden=true;});
+ f.addEventListener("submit",function(e){e.preventDefault();
+  if(APT.hash(inp.value)===D.pass){save(D.pass);m.hidden=true;on(true);}
+  else{msg.textContent="Wrong password";f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");inp.select();}});
+ document.getElementById("forget").addEventListener("click",function(){save(null);on(false,true);toast("Password forgotten on this device");});
+ var taps=[];
+ document.getElementById("brand").addEventListener("click",function(){var now=Date.now();taps=taps.filter(function(t){return now-t<600;});taps.push(now);
+  if(taps.length>=2){taps=[];
+   if(body.classList.contains("teacher"))on(false);
+   else if(!D.pass||saved()===D.pass)on(true);
+   else ask();}});
+}
+})();
+
+</script>
+<script>
+/* ===== PASTE THE WHOLE DAY FILE (days/dayN.js) BELOW THIS LINE ===== */
+/* DAY 1 · Simple Interest · Compound Interest · Time & Work
+   Edit `pass` each day: make a hash with tools/hash.html and paste it here. */
+(function(){
+var S=APT.S,T=APT.T;
+var SECTIONS=[];
+
+/* ================= START HERE (15 min) ================= */
+SECTIONS.push({id:"start",t:"Start Here · What, Why & Our 12 Hours",small:"First 15 minutes",c:"gen",cards:[
+{type:"slide",id:"s1",tag:"START",min:"0–1 min",title:"Two Days. Twelve Hours. Seven Topics.",
+ html:"<p class='sub'>Before any formula — what is aptitude, why does it matter, and where are we going?</p>",
+ poll:{q:"Where have you already met today's topics?",o:["Bank / FD / loan EMI","Group project — splitting work","Phone on instalments","All of these!"],why:"Every option is right — you already live with these topics."},
+ cue:"“Every option is right. Interest and work are things you already live with. Today we make them fast and exact.”"},
+{type:"slide",id:"s2",tag:"START",min:"1–4 min",title:"What is Aptitude?",
+ html:"<p><b>Aptitude = how quickly and correctly you can think with numbers and logic under a clock.</b></p><div class='grid'><div class='tile'><b>🔢 Quantitative</b><br>Interest, work, speed, chances. <b>← our 12 hours</b></div><div class='tile'><b>🧩 Logical reasoning</b><br>Patterns, puzzles, arrangements.</div><div class='tile'><b>📝 Verbal</b><br>Reading, grammar, vocabulary.</div></div><div class='grid' style='margin-top:.6rem'><div class='tile'><b>School maths asks:</b> “Can you solve it?” No rush, one method.</div><div class='tile'><b>Aptitude asks:</b> “Can you solve it <u>correctly</u> in about a minute, with the smartest method?”</div></div><p>That is a <b>trainable skill</b>, like typing: a small set of ideas + practice = speed.</p>",
+ cue:"“Nobody is born fast at this. Fast people have just seen the pattern more times.”"},
+{type:"slide",id:"s3",tag:"START",min:"4–6 min",title:"Why should a B.Tech student care?",
+ html:"<div class='grid'><div class='tile'><b>🏢 Placements</b><br>Many campus drives open with an online aptitude round before technical or HR interviews.</div><div class='tile'><b>📚 Exams after B.Tech</b><br>Many higher-study and government recruitment exams have a quantitative section.</div><div class='tile'><b>💰 Your own money</b><br>Loans, EMIs, FDs — SI vs CI tells you what you really pay.</div><div class='tile'><b>👩‍💻 Engineering work</b><br>Splitting a sprint, estimating time, rates, chances — same ideas, new labels.</div></div><p><b>In a timed test, the winner is the one who recognises the pattern first and avoids the trap.</b></p>"},
+{type:"slide",id:"s4",tag:"START",min:"6–8 min",title:"Our 12-hour map",
+ html:T([["#","Topic","Hours","Day","In one line"],["1","Simple Interest","2","Day 1","Money that earns the same rent every year"],["2","Compound Interest","2","Day 1","Rent that also earns rent — the snowball"],["3","Time & Work","2","Day 1","People with different speeds on one job"],["4","Pipes & Cisterns","1","Day 2","Time & Work with water: fill (+), leak (−)"],["5","Time & Distance","2","Day 2","Speed × time = distance"],["6","Boats & Streams","1","Day 2","Time & Distance when water helps or fights"],["7","Permutations, Combinations & Probability","2","Day 2","Count the ways — then how likely"]])+
+ "<p><b>Linked pairs:</b> SI → CI · Time & Work → Pipes · Time & Distance → Boats · P&C → Probability.<br><b>One big idea behind almost everything:</b> rate × time = total.</p>",
+ cue:"“12 hours, but really only four families of ideas. Today we build two of them.”"},
+{type:"slide",id:"s5",tag:"START",min:"8–13 min",title:"Today in detail · three rooms",
+ html:"<div class='grid'><div class='tile' style='border-left:6px solid var(--si)'><b>🏠 Room 1 · Simple Interest</b><br><i>Picture:</i> renting your laptop for ₹800 every year — same every year.<br><i>Words:</i> Principal, Rate, Time, Interest, Amount.<br><i>By evening:</i> “Triples in 5 years — when 5 times?” in a minute.</div><div class='tile' style='border-left:6px solid var(--ci)'><b>⛄ Room 2 · Compound Interest</b><br><i>Picture:</i> a snowball — interest stays in and earns more.<br><i>Words:</i> compounded annually / half-yearly / quarterly.<br><i>By evening:</i> three fast tools (AB, Ratio, Tree) and when to use each.</div><div class='tile' style='border-left:6px solid var(--tw)'><b>🧱 Room 3 · Time & Work</b><br><i>Picture:</i> friends painting one wall at different speeds.<br><i>Words:</i> efficiency, total work, “bricks”.<br><i>By evening:</i> people joining and leaving — without traps.</div></div>",
+ poll:{q:"₹10,000 for 3 years at 10% a year. Which gives more money?",o:["Simple Interest","Compound Interest","Same","Depends"],why:"Locked in! SI gives ₹3,000. CI gives ₹1,000 + ₹1,100 + ₹1,210 = ₹3,310. The extra ₹310 is interest on interest."},
+ cue:"Don't reveal the three KEY sentences yet — students earn them in each room."},
+{type:"slide",id:"s6",tag:"START",min:"13–15 min",title:"How we learn today",
+ html:"<div class='grid'><div class='tile'><b>1 · Try first</b> on paper, with a timer.</div><div class='tile'><b>2 · 🧰 Tool cards</b> teach each method from zero, with a tiny example.</div><div class='tile'><b>3 · 🐞 Spot the Bug</b> — find the trap in a classmate's attempt.</div><div class='tile'><b>4 · Shortcut last</b> — only after the slow way makes sense.</div><div class='tile'><b>5 · 🔑 KEY</b> — one sentence per topic, from memory.</div></div><p>🚫 No calculators · 🙋 Wrong answers welcome · First: a 5-minute warm-up (no grades).</p>",
+ cue:"“Three warm-up questions. Five minutes. Go.” Start the DIAG_01 timer."}
+]});
+
+/* ================= ENTRY DIAGNOSTIC ================= */
+SECTIONS.push({id:"step-00",t:"Entry Diagnostic",small:"5 minutes · no grades",c:"gen",time:90,cards:[
+{id:"diag-01",tag:"DIAG_01",q:"Compute 15% of 800.",uses:["b-pct"],
+ idea:"% means “out of every 100”. 10% is easy (divide by 10) and 5% is half of 10%.",
+ steps:[S("Decode","15% of 800 means: for every 100 in 800, take 15.","% = per hundred."),
+  S("Slow way","800 has 8 hundreds → 8 × 15 = 120.","15 from each of the 8 hundreds."),
+  S("Shortcut","10% of 800 = 80; 5% = half of that = 40; 15% = 80 + 40 = 120.","Split any % into easy pieces.")],
+ a:"120",chk:"15/100 × 800 = 15 × 8 = 120",oops:"15 × 800 = 12,000 forgets “per hundred”. 15% of something is always smaller than the thing."},
+{id:"diag-02",tag:"DIAG_02",q:"Compute 1/10 + 1/15.",uses:["b-lcm"],
+ idea:"You can only add slices of the same size. Cut both into 30ths (30 is the smallest number both 10 and 15 divide).",
+ steps:[S("Decode","1/10 = one piece of a pizza cut into 10. 1/15 = one piece of a pizza cut into 15. Different sizes!"),
+  S("Slow way","Find a cut that works for both: multiples of 15 are 15, 30… and 10 divides 30. So cut into 30 pieces.","30 is the LCM of 10 and 15."),
+  S("Slow way","1/10 = 3/30 (×3 top and bottom) and 1/15 = 2/30 (×2).","Same value, smaller pieces."),
+  S("Slow way","3/30 + 2/30 = 5/30 = 1/6.","Same-size pieces: add the tops. Then divide top and bottom by 5.")],
+ a:"1/6",chk:"0.1 + 0.0667 ≈ 0.1667 = 1/6",oops:"1/10 + 1/15 = 2/25 (adding bottoms). Never add the bottoms.",
+ cue:"Keep 1/6 on the board — it returns in TW_R1_01."},
+{id:"diag-03",tag:"DIAG_03",q:"Divide ₹4,500 in the ratio 2 : 3.",uses:["b-ratio"],
+ idea:"2 : 3 means: each round, give ₹2 to the first and ₹3 to the second — 5 rupees per round.",
+ steps:[S("Decode","Ratio 2 : 3 → total parts = 2 + 3 = 5."),
+  S("Slow way","1 part = 4,500 ÷ 5 = 900.","Share the money into 5 equal parts."),
+  S("Slow way","First = 2 × 900 = 1,800; Second = 3 × 900 = 2,700.")],
+ a:"₹1,800 and ₹2,700",chk:"1,800 + 2,700 = 4,500 and 1,800 : 2,700 = 2 : 3",oops:"4,500 ÷ 2 and 4,500 ÷ 3 — those don't add back to 4,500."}
+]});
+
+/* ================= BASICS TOOLKIT ================= */
+SECTIONS.push({id:"basics",t:"Toolkit · Basics",small:"Use whichever the diagnostic showed is weak",c:"gen",cards:[
+{type:"tool",id:"b-pct",tag:"B1",title:"Percent ↔ fraction",q:"What does % really mean, and why do 1/7 and 14 2/7% mean the same thing?",
+ steps:[S("Decode","% = “per hundred”. 8% = 8 out of every 100 = 8/100 = 0.08."),
+  S("Try small","20% = 20/100 = 1/5. So “20% of something” = “one-fifth of it”.","Divide top and bottom by 20."),
+  S("Slow way","Going the other way: 1/7 as a % → 100 ÷ 7 = 14 remainder 2 → 14 2/7%.","A fraction × 100 gives the %."),
+  S("Pattern","Friendly pairs to know by heart:"+T([["Fraction","1/2","1/3","1/4","1/5","1/6","1/7","1/8","1/10","1/20"],["%","50","33⅓","25","20","16⅔","14 2/7","12½","10","5"]])),
+  S("Pattern","Mixed % into a fraction: 14 2/7 = (14 × 7 + 2)/7 = 100/7. Then ÷100 → 1/7.","A mixed number = whole × bottom + top, all over bottom.")],
+ try:{q:"Write 12½% as a fraction.",a:"12½ = 25/2. ÷100 → 25/200 = 1/8."},
+ rule:"% ↔ fraction: × 100 or ÷ 100. Memorise the table — it unlocks the CI Ratio tool."},
+{type:"tool",id:"b-lcm",tag:"B2",title:"LCM — the smallest common multiple",q:"How do we find a number that 12, 18 and 24 all divide?",
+ steps:[S("Decode","A multiple of 12: 12, 24, 36, 48… (12 × 1, 12 × 2, …). A common multiple is one that appears in every list."),
+  S("Slow way","List multiples of the BIGGEST number (24): 24, 48, 72…","Starting from the biggest is fastest."),
+  S("Slow way","Check each: 24 → 18 doesn't divide. 48 → 18 doesn't. 72 → 12 ✓ 18 ✓ → LCM = 72."),
+  S("Pattern","We use LCM for adding fractions and, in Time & Work, as the total number of “bricks”.")],
+ try:{q:"LCM of 8 and 12?",a:"Multiples of 12: 12, 24. 8 divides 24 → LCM = 24."},
+ rule:"LCM: walk up the multiples of the biggest number until all the others divide it."},
+{type:"tool",id:"b-ratio",tag:"B3",title:"Ratio parts",q:"What does a ratio like 3 : 2 tell us?",
+ steps:[S("Decode","3 : 2 means “for every 3 of the first, there are 2 of the second”. Think of “parts”, like mini-rupees."),
+  S("Try small","Split ₹50 in 3 : 2 → 5 parts → 1 part = 10 → ₹30 and ₹20."),
+  S("Pattern","Ratios can be scaled: 2.4 : 1.6 = 24 : 16 = 3 : 2 (multiply by 10, divide by 8).","Same relationship, simpler numbers."),
+  S("Pattern","If you know what the parts of ONE person equal, you know 1 part: “343 parts = ₹34,300” → 1 part = ₹100.")],
+ try:{q:"Split ₹7,200 in 5 : 4.",a:"9 parts → 1 part = 800 → ₹4,000 and ₹3,200."},
+ rule:"Ratio problems: add the parts → find 1 part → multiply."}
+]});
+
+/* ================= ROUND 1 · SIMPLE INTEREST ================= */
+SECTIONS.push({id:"si-r1",t:"Room 1 · Simple Interest",small:"Round 1 · Foundations",c:"si",time:180,cards:[
+{type:"tool",id:"si-t1",tag:"SI-TOOL 1",title:"Interest from zero",q:"What is simple interest, and where does I = P × R × T / 100 come from?",
+ steps:[S("Decode","<b>Principal (P)</b> = the money lent or deposited at the start. Example: ₹10,000."),
+  S("Decode","<b>Rate (R% p.a.)</b> = rupees of rent for every ₹100, every year. “p.a.” = per annum = per year. 8% p.a. → ₹8 per ₹100 per year."),
+  S("Try small","₹100 at 8% for 1 year → interest ₹8.","That's the definition of 8%."),
+  S("Try small","₹10,000 is 100 lots of ₹100 → interest = 100 × 8 = ₹800 per year."),
+  S("Slow way",T([["Year","Money the interest is on","Interest"],["1","10,000","800"],["2","10,000","800"],["3","10,000","800"],["Total","","2,400"]]),"Simple interest is always on the ORIGINAL ₹10,000, so it never changes."),
+  S("Pattern","One year = P × R / 100. For T years: <b>I = P × R × T / 100</b>.","“× R / 100” is just “R per hundred”."),
+  S("Pattern","<b>Amount (A)</b>, also called <b>Future Value (FV)</b> = P + I = what you hold at the end."),
+  S("Decode","Time must be in <b>years</b> because the rate is per year. Months → ÷ 12. 18 months = 1.5 years.")],
+ try:{q:"₹5,000 at 6% p.a. for 2 years. Interest and Amount?",a:"6% of 5,000 = 300 per year → I = ₹600, A = ₹5,600."},
+ rule:"I = P × R × T / 100 · A = P + I · Time in years."},
+{id:"si-r1-01",tag:"SI_R1_01",q:"An engineer deposits ₹10,000 at 8% p.a. simple interest for 18 months. Find the interest earned and the Future Value (FV).",uses:["si-t1"],
+ idea:"Same rent every year: 8% of ₹10,000 = ₹800 per year. The rate is per YEAR, so first turn 18 months into years.",
+ poll:{q:"18 months = how many years?",o:["18","1.5","1.8","0.18"],a:1,why:"18 ÷ 12 = 1.5."},
+ steps:[S("Decode","T = 18 ÷ 12 = 1.5 years.","Rate is per year, so time must be in years."),
+  S("Slow way","One year's interest = 8% of 10,000 = 800.","Same slice every year (simple interest)."),
+  S("Slow way","1.5 years → 800 + 400 = 1,200.","One full slice plus half a slice."),
+  S("Slow way","FV = 10,000 + 1,200 = 11,200.","Future Value = P + I."),
+  S("Check","Formula: 10,000 × 8 × 1.5 / 100 = 1,200 ✓")],
+ a:"I = ₹1,200 · FV = ₹11,200",oops:"Writing R = 8 instead of 8/100 gives ₹1,20,000. Using T = 18 gives 18 years of interest."},
+{type:"tool",id:"si-t2",tag:"SI-TOOL 2",title:"The 100% method (when P is hidden)",q:"What if the question hides the principal?",
+ steps:[S("Decode","Don't write “let P = x”. Call the unknown principal <b>100%</b> — the whole pizza.","Every % in an interest question is a % OF P, so P is the natural whole."),
+  S("Try small","Rate 10% for 3 years → total interest = 10 + 10 + 10 = 30% of P.","Simple interest adds the same slice each year."),
+  S("Try small","Suppose that 30% is ₹600. Then 1% = 600 ÷ 30 = 20.","Unit method: find ONE percent first."),
+  S("Try small","100% = 20 × 100 = 2,000. So P = ₹2,000."),
+  S("Check","2,000 × 10% × 3 = 600 ✓"),
+  S("Pattern","Recipe: total interest % = R × T → match it to the rupees given → find 1% → × 100.")],
+ try:{q:"SI at 5% p.a. for 4 years is ₹1,000. Find P.",a:"5 × 4 = 20% → 20% = 1,000 → 1% = 50 → P = ₹5,000."},
+ rule:"Unknown P = 100%. Total SI % = R × T."},
+{id:"si-r1-02",tag:"SI_R1_02",q:"The simple interest on a sum at 6.25% p.a. for 4 years is ₹3,200. Find the principal and the final amount.",uses:["si-t2"],
+ idea:"Call the principal 100%. Four slices of 6.25% each — how much is that in total?",
+ poll:{q:"Call P = 100%. Total interest % after 4 years?",o:["6.25%","4%","25%","10.25%"],a:2,why:"6.25 × 4 = 25 (simple interest adds equal slices)."},
+ steps:[S("Decode","P is unknown → P = 100%."),
+  S("Slow way","Total interest % = 6.25 × 4 = 25%.","4 equal yearly slices."),
+  S("Slow way","25% of P = ₹3,200.","That's what the question says."),
+  S("Slow way","1% = 3,200 ÷ 25 = 128 → P = 128 × 100 = 12,800."),
+  S("Slow way","Amount = 12,800 + 3,200 = 16,000."),
+  S("Shortcut","25% = 1/4 → P = 4 × 3,200 = 12,800 directly.","Friendly % ↔ fraction pair (Tool B1).")],
+ a:"P = ₹12,800 · Amount = ₹16,000",chk:"12,800 × 6.25% × 4 = 12,800 × 0.25 = 3,200",oops:"Treating ₹3,200 as the principal. Always ask: is this number the deposit or the rent?"},
+{type:"tool",id:"si-t3",tag:"SI-TOOL 3",title:"“Becomes k times”: track the interest",q:"“Becomes 3 times” — what actually grew?",
+ steps:[S("Decode","“Becomes 3 times” means the <b>Amount</b> = 3 × P."),
+  S("Decode","Interest = Amount − P = 3P − P = 2P = 200% of P.","The original P was already there at year 0; only 2P was earned."),
+  S("Try small",T([["Year","0","5","10"],["Amount (P = 100)","100","200","300"],["Interest","0","100","200"]]),"Example: P = 100 at 20% per year, so 20 is added every year."),
+  S("Pattern","When time doubles (5 → 10), the <b>Interest</b> doubles (100 → 200). The <b>Amount</b> does NOT (200 → 300).","Only a line that starts at 0 can be scaled. Interest starts at 0; Amount starts at 100."),
+  S("Pattern","Recipe: (1) turn each “k times” into interest = (k − 1) × 100%; (2) find % per year; (3) count years.")],
+ try:{q:"A sum doubles in 8 years at SI. When will it become 4 times?",a:"2× → interest 100% in 8 yrs = 12.5%/yr. 4× → interest 300% → 300 ÷ 12.5 = 24 years."},
+ rule:"k times → interest = (k − 1) × P. Scale the interest, never the Amount."},
+{id:"si-r1-03",tag:"SI_R1_03",q:"A sum of money triples (3×) in 5 years at simple interest. In how many years will it become 5 times (5×) at the same rate?",uses:["si-t3"],
+ idea:"Height vs growth: a plant going from 1 m to 3 m only GREW 2 m. Only the interest grows in a straight line.",
+ poll:{q:"In SI, which one grows in a straight line from zero?",o:["The Amount","The Interest","The Principal","The Rate"],a:1,why:"Interest starts at 0 and adds the same slice each year."},
+ steps:[S("Decode","P = 100%. 3× → Amount 300% → Interest = 300 − 100 = 200%."),
+  S("Slow way","200% in 5 years → 200 ÷ 5 = 40% per year.","Same slice every year."),
+  S("Slow way","5× → Amount 500% → Interest needed = 400%."),
+  S("Slow way","400 ÷ 40 = 10 years."),
+  S("Shortcut","Interest 2P took 5 years → 4P takes twice as long = 10 years.")],
+ a:"10 years",chk:"P = 100 at 40% × 10 = 400 interest → Amount 500 = 5× ✓",oops:"5 × 5/3 = 8⅓ scales the Amount (Bug B)."},
+{id:"si-r1-04",tag:"SI_R1_04",q:"At a certain simple interest rate, the simple interest on a sum in 10 years is 3/5 of the Amount (FV). Find the rate per annum.",uses:["b-ratio","si-t2"],
+ idea:"Read “3/5 of WHAT?” — of the Amount, not the principal. Amount = P + Interest.",
+ poll:{q:"The ‘5’ in 3/5 stands for the…",o:["Principal","Amount","Interest","Rate"],a:1,why:"“3/5 of the Amount” — the whole is the Amount."},
+ steps:[S("Decode","Amount = 5 parts, Interest = 3 parts.","The fraction's bottom is the Amount."),
+  S("Slow way","P = Amount − Interest = 5 − 3 = 2 parts."),
+  S("Slow way","Interest as a % of P = 3/2 × 100 = 150%.","Rate is always measured on P."),
+  S("Slow way","150% in 10 years → R = 15% p.a.")],
+ a:"15% p.a.",chk:"P = 200 at 15% × 10 = 300 interest; Amount = 500; 300/500 = 3/5 ✓",oops:"Setting P = 5 gives 6% (Bug C)."},
+{type:"bug",id:"bug-a",tag:"Attempt A · SI_R1_01",q:"I = P × R × T = 10,000 × 8 × 1.5 = ₹1,20,000.",
+ idea:"Sanity check: ₹1,20,000 interest on ₹10,000 in 18 months is 12 times your money.",
+ steps:[S("Fix","First wrong step: writing R = 8.","% means per hundred: 8% = 8/100."),S("Fix","10,000 × 8/100 × 1.5 = 1,200.")],
+ a:"Flawed → ₹1,200",cue:"BUG-01 (loud): “Earning twelve times your deposit fails the sanity check.”"},
+{type:"bug",id:"bug-b",tag:"Attempt B · SI_R1_03",q:"Since the sum becomes 3 times in 5 years, to become 5 times it will take 5 × 5/3 = 8 1/3 years.",
+ idea:"Silent bug — 8⅓ looks reasonable, so it fools people.",
+ steps:[S("Fix","First wrong step: scaling 3 → 5.","That scales the Amount, which starts at 1×, not 0."),S("Fix","Interest: +2P in 5 years → +4P in 10 years.")],
+ a:"Flawed → 10 years",cue:"BUG-02 (silent): “Only the added slice grows in a straight line.”"},
+{type:"bug",id:"bug-c",tag:"Attempt C · SI_R1_04",q:"Since SI = 3/5 of the Amount, let Principal = 5 and SI = 3. Then 3 = 5 × R × 10 / 100, so R = 6% p.a.",
+ idea:"The question says 3/5 of the Amount — not of the Principal.",
+ steps:[S("Fix","First wrong step: “let Principal = 5”. The 5 is the Amount."),S("Fix","P = 5 − 3 = 2 → 3 = 2 × R × 10 / 100 → R = 15%.")],
+ a:"Flawed → 15% p.a."},
+{type:"key",id:"key-si",tag:"KEY-SI",title:"Say it aloud, then reveal",
+ steps:[S("","Simple interest grows only on the original principal—every year adds the exact same slice: R% of P.")]}
+]});
+
+window.__D1=SECTIONS;
+})();
+(function(){
+var S=APT.S,T=APT.T,SECTIONS=window.__D1;
+
+/* ================= ROUND 1 · COMPOUND INTEREST ================= */
+SECTIONS.push({id:"ci-r1",t:"Room 2 · Compound Interest",small:"Round 1 · Foundations",c:"ci",time:180,cards:[
+{type:"tool",id:"ci-t1",tag:"CI-TOOL 0",title:"Compound interest from zero: the snowball table",q:"How is compound interest different from simple interest?",
+ steps:[S("Decode","“Compounded annually” = at the end of every year, the interest is <b>added into the pot</b>. Next year, interest is calculated on the bigger pot."),
+  S("Try small","₹1,000 at 10%. Year 1: 10% of 1,000 = 100 → pot becomes 1,100.","Year 1 is the same as SI."),
+  S("Slow way","Year 2: 10% of <b>1,100</b> = 110 → pot 1,210.","The ₹100 from year 1 is now inside the pot, so it earns 10% too (₹10 extra)."),
+  S("Slow way",T([["Year","Pot at start","Interest 10%","Pot at end","SI would give"],["1","1,000","100","1,100","100"],["2","1,100","110","1,210","100"],["3","1,210","121","1,331","100"]])),
+  S("Pattern","Each year the pot is multiplied by 1.1 (keep 100%, add 10%). Three years: 1,000 × 1.1 × 1.1 × 1.1 = 1,331."),
+  S("Pattern","Formula: A = P × (1 + R/100)<sup>T</sup>. The little T just means “multiply T times”. CI = A − P.")],
+ try:{q:"₹2,000 at 10% compounded annually for 2 years. CI?",a:"2,000 → 2,200 → 2,420 → CI = ₹420 (SI would be ₹400)."},
+ rule:"The slow table ALWAYS works. The three tools below (AB, Ratio, Tree) are faster ways to get the same numbers."},
+{id:"ci-r1-01",tag:"CI_R1_01",q:"Find the compound interest on ₹1,000 at 10% p.a. compounded annually for 2 years and for 3 years, and compare both with simple interest.",uses:["ci-t1"],
+ idea:"Snowball: the interest stays in the pot, so next year's 10% is on a bigger pot.",
+ poll:{q:"Year-2 interest is 10% of which pot?",o:["₹1,000","₹1,100","₹1,210","₹100"],a:1,why:"After year 1 the pot is 1,000 + 100 = 1,100."},
+ steps:[S("Slow way","Year 1: 10% of 1,000 = 100 → pot 1,100."),
+  S("Slow way","Year 2: 10% of 1,100 = 110 → pot 1,210.","Interest on the new pot."),
+  S("Slow way","Year 3: 10% of 1,210 = 121 → pot 1,331."),
+  S("Pattern","2 years: CI = 100 + 110 = 210 vs SI = 200 (extra ₹10)."),
+  S("Pattern","3 years: CI = 331 vs SI = 300 (extra ₹31). The gap grows every year.","Interest on interest keeps piling up.")],
+ a:"2 yrs: CI ₹210 vs SI ₹200 · 3 yrs: CI ₹331 vs SI ₹300",oops:"Adding 10% + 10% + 10% = 30% is SI thinking (Bug D)."},
+{type:"tool",id:"ci-t2",tag:"CI-TOOL 1",title:"AB tool (successive %): turn two years into one %",q:"Where does “a + b + ab/100” come from?",
+ steps:[S("Decode","Start with ₹100, so rupees and % are the same number."),
+  S("Slow way","Year 1 at a%: interest = a. Pot = 100 + a.","Example a = 10 → pot 110."),
+  S("Slow way","Year 2 at b%, on the NEW pot (100 + a): b% of 100 = <b>b</b>, plus b% of the first year's interest a = <b>a × b / 100</b>.","Example: 10% of 100 = 10, plus 10% of 10 = 1."),
+  S("Pattern","Total growth = <b>a + b + ab/100</b> %. Example: 10 + 10 + 1 = 21%. ₹100 → ₹121.","The ab/100 piece IS the interest on interest."),
+  S("Check","100 × 1.1 × 1.1 = 121 ✓"),
+  S("Pattern","3 years? Combine twice: (10, 10) → 21; then (21, 10) → 21 + 10 + 210/100 = 33.1%."),
+  S("Pattern","Works for different rates each year too: (10%, 20%) → 10 + 20 + 2 = 32%.")],
+ try:{q:"20% p.a. compounded for 2 years — total %?",a:"20 + 20 + (20 × 20)/100 = 44%. Check: 100 → 120 → 144 ✓."},
+ rule:"AB: a + b + ab/100. Best for whole-number rates over 2 years."},
+{id:"ci-r1-02",tag:"CI_R1_02",q:"Find the compound interest on ₹10,000 at 5% p.a. compounded annually for 2 years.",uses:["ci-t2"],
+ idea:"Two growths of 5% each. Use the AB tool: a + b + ab/100.",
+ poll:{q:"Clean whole-number rate, 2 years. Which tool fits?",o:["Tree","AB","Ratio","Plain SI"],a:1,why:"AB is fastest for two years at a whole-number rate."},
+ steps:[S("Shortcut","5 + 5 + (5 × 5)/100 = 10 + 0.25 = 10.25%.","The 0.25 is interest on the first year's interest."),
+  S("Slow way","10.25% of 10,000 = 1,025.","1% of 10,000 = 100, so 10.25% = 1,025."),
+  S("Check","10,000 → 10,500 → 11,025 → CI = 1,025 ✓")],
+ a:"₹1,025",oops:"Answering ₹1,000 (that's SI)."},
+{type:"tool",id:"ci-t3",tag:"CI-TOOL 2",title:"Ratio / Power tool: why 7 : 8 becomes 343 : 512",q:"How do we grow money by 14 2/7% for 3 years with no decimals?",
+ steps:[S("Decode","14 2/7% = 1/7 (see Tool B1). Meaning: every year the pot grows by <b>one-seventh of itself</b>."),
+  S("Try small","If the pot is ₹7, one-seventh is ₹1 → after a year it is ₹8.","So for ONE year, Start : End = 7 : 8. “Every 7 rupees become 8.”"),
+  S("Slow way","Now 3 years. Pick a start that 7 divides three times: 7 × 7 × 7 = 343."+T([["Year","Pot at start","+ 1/7 of pot","Pot at end"],["1","343","49","392"],["2","392","56","448"],["3","448","64","512"]])),
+  S("Pattern","343 = 7 × 7 × 7 and 512 = 8 × 8 × 8. Written 7³ and 8³ (“7 cubed”, “8 cubed”).","Each year multiplies by 8/7. Three years = × 8/7 × 8/7 × 8/7 — the three 7s on the bottom cancel the 343, leaving 8 × 8 × 8."),
+  S("Pattern","So for 3 years: Start : End = 7³ : 8³ = 343 : 512. For 2 years it would be 7² : 8² = 49 : 64."),
+  S("Pattern","General rule: rate = 1/n for T years → Start : End = n<sup>T</sup> : (n+1)<sup>T</sup>."+T([["n","5","6","7","8","9","10"],["n²","25","36","49","64","81","100"],["n³","125","216","343","512","729","1000"]])),
+  S("Shortcut","Use: find how many parts the principal is, get 1 part in rupees, then multiply.")],
+ try:{q:"₹6,400 at 12½% compounded annually for 2 years. Amount?",a:"12½% = 1/8 → 8 : 9 per year → 2 years: 64 : 81. 64 parts = 6,400 → 1 part = 100 → Amount = 8,100 (CI ₹1,700). Check: 6,400 → 7,200 → 8,100 ✓."},
+ rule:"Fraction rate 1/n → n : (n+1) per year → raise both to the power T."},
+{id:"ci-r1-03",tag:"CI_R1_03",q:"Find the Amount and compound interest on ₹34,300 at 14 2/7% p.a. compounded annually for 3 years.",uses:["b-pct","ci-t3"],
+ idea:"14 2/7% = 1/7. Each year every 7 rupees become 8. Three years → 7³ : 8³.",
+ poll:{q:"14 2/7% is a neat fraction (1/7). Which tool?",o:["Tree","AB","Ratio","Plain SI"],a:2,why:"Fraction rates → Ratio tool."},
+ steps:[S("Decode","14 2/7% = 100/7 % = 1/7.","Mixed number → improper fraction → ÷ 100."),
+  S("Slow way","One year: 7 → 8. Three years: 7³ : 8³ = 343 : 512.","Multiplying by 8/7 three times."),
+  S("Slow way","Principal = 343 parts = ₹34,300 → 1 part = ₹100.","The examiner chose 34,300 = 343 × 100 on purpose."),
+  S("Slow way","Amount = 512 parts = ₹51,200."),
+  S("Slow way","CI = 512 − 343 = 169 parts = ₹16,900."),
+  S("Check","34,300 → +4,900 = 39,200 → +5,600 = 44,800 → +6,400 = 51,200 ✓ (each step adds one-seventh)")],
+ a:"A = ₹51,200 · CI = ₹16,900",oops:"Stopping at 7 : 8 — that's only ONE year. Or multiplying 1.142857 three times (slow and error-prone)."},
+{type:"tool",id:"ci-t4",tag:"CI-TOOL 3",title:"Tree / Box tool: see each year's interest",q:"How can we read “interest in the 3rd year only” without the whole table?",
+ steps:[S("Try small","₹1,000 at 10%. The <b>base box</b> = 10% of P = 100. A base box appears EVERY year — it is the simple interest."),
+  S("Slow way","Year 1: just the base box → 100."),
+  S("Slow way","Year 2: a new base box (100) + 10% of last year's box (10% of 100 = 10) → 110.","Last year's interest is in the pot, so it earns too."),
+  S("Slow way","Year 3: base box (100) + child of the year-1 box (10) + child of the year-2 base box (10) + child of the year-2 small box (10% of 10 = 1) → 121."),
+  S("Pattern",T([["Year 1","Year 2","Year 3"],["100","100","100"],["","10","10"],["","","10"],["","","1"]]),"Rule: every box that exists makes ONE child next year, worth R% of itself."),
+  S("Pattern","<b>Top row = SI</b> (100 each year). <b>Everything below the top row = CI − SI</b> (interest on interest)."),
+  S("Check","100 + 110 + 121 = 331 — same as the snowball table ✓")],
+ try:{q:"₹5,000 at 10%. CI for the 2nd year only?",a:"Base box 500 + child of year 1 (10% of 500 = 50) = ₹550."},
+ rule:"Tree: one column per year. Use it for “Nth year only” and for CI − SI."},
+{id:"ci-r1-04",tag:"CI_R1_04",q:"On ₹15,000 at 20% p.a. compounded annually, find: (a) Total compound interest for 2 years. (b) Compound interest for the 3rd year only.",uses:["ci-t4"],
+ idea:"Tree: base box = 20% of 15,000 = 3,000. Every box makes a child worth 20% of itself next year.",
+ poll:{q:"“3rd year only” — which tool shows one year at a time?",o:["Tree","AB","Ratio","Plain SI"],a:0},
+ steps:[S("Slow way","Base box = 20% of 15,000 = 3,000.","This is the SI for one year."),
+  S("Slow way","Year 1 = 3,000. Year 2 = 3,000 + 20% of 3,000 (600) = 3,600."),
+  S("Slow way","(a) 2 years = 3,000 + 3,600 = 6,600."),
+  S("Slow way","Year 3 = 3,000 + 600 + 600 + 120 = 4,320.","Base box + child of yr-1 box + child of yr-2 base box + child of yr-2's 600 (20% of 600 = 120)."),
+  S("Slow way",T([["Year 1","Year 2","Year 3"],["3,000","3,000","3,000"],["","600","600"],["","","600"],["","","120"]])),
+  S("Check","After 2 years the pot = 15,000 + 6,600 = 21,600. 3rd-year interest = 20% of 21,600 = 4,320 ✓","Interest for one year is just R% of the pot at the start of that year.")],
+ a:"(a) ₹6,600 · (b) ₹4,320",oops:"Giving the 3-year total (10,920) for part (b)."},
+{type:"bug",id:"bug-d",tag:"Attempt D · CI_R1_01",q:"At 10% p.a. for 3 years, the total interest rate is 10% + 10% + 10% = 30%, so CI₃ = 30% of ₹1,000 = ₹300.",
+ idea:"That is simple interest wearing a compound-interest costume.",
+ steps:[S("Fix","First wrong step: adding 10 + 10 + 10.","In CI the base grows each year."),S("Fix","AB twice: (10,10) → 21; (21,10) → 33.1% → ₹331.")],
+ a:"Flawed → ₹331"},
+{type:"tool",id:"ci-method",tag:"METHOD SELECTOR",title:"Which tool: AB, Ratio or Tree?",q:"Look at the rate and what is asked, then pick.",
+ poll:{q:"12.5% for 3 years?",o:["Tree","AB","Ratio"],a:2,why:"12.5% = 1/8 → 8³ : 9³."},
+ steps:[S("Pattern",T([["You see…","Use","Why"],["Whole-number rate, 2 years","AB","a + b + ab/100 in one line"],["Neat fraction rate (1/5, 1/6, 1/7, 1/8, 1/10…)","Ratio","n<sup>T</sup> : (n+1)<sup>T</sup>, no decimals"],["“Nth year only” or “CI − SI”","Tree","Read one column or the boxes below the top row"],["Anything else / unsure","Slow table","Always works"]]))],
+ rule:"Rate type + what's asked → tool."},
+{type:"key",id:"key-ci",tag:"KEY-CI",title:"Say it aloud, then reveal",
+ steps:[S("","Compound interest adds last period's interest to the principal—every period scales the whole pot by (1 + r/n).")]}
+]});
+
+/* ================= ROUND 1 · TIME & WORK ================= */
+SECTIONS.push({id:"tw-r1",t:"Room 3 · Time & Work",small:"Round 1 · Foundations",c:"tw",time:180,cards:[
+{type:"tool",id:"tw-t1",tag:"TW-TOOL 1",title:"Work per day (rate)",q:"If A finishes a job in 10 days, how much does A do in one day?",
+ steps:[S("Decode","Assume everyone works at a steady speed. A finishes in 10 days → each day A does <b>1/10</b> of the job."),
+  S("Try small","Two painters, each paints a wall alone in 2 days. Each does 1/2 wall per day. Together: 1/2 + 1/2 = 1 wall per day → 1 day.","Speeds (work per day) add."),
+  S("Pattern","Together speed = 1/a + 1/b. Days together = 1 ÷ (together speed)."),
+  S("Decode","NEVER add days. 2 + 2 = 4 days would mean help made them slower.","Together must always be faster than the fastest person alone.")],
+ try:{q:"A takes 6 days, B takes 3 days. Together?",a:"1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2 per day → 2 days."},
+ rule:"Days → speed (1/days). Add speeds. Days = 1 ÷ speed."},
+{type:"tool",id:"tw-t2",tag:"TW-TOOL 2",title:"Bricks: why we may choose the total work",q:"The question never says how big the job is. Can we just pick a number?",
+ steps:[S("Decode","Yes. Only the TIMES are given, so the size of the job doesn't change the answer. Pick a size that makes the arithmetic easy."),
+  S("Try small","A 10 days, B 15 days. Say the wall has <b>30 bricks</b> (30 = LCM of 10 and 15, Tool B2).","Both 10 and 15 divide 30, so daily work is a whole number."),
+  S("Slow way","A lays 30 ÷ 10 = 3 bricks/day; B lays 30 ÷ 15 = 2/day; together 5/day → 30 ÷ 5 = 6 days."),
+  S("Check","Try 60 bricks instead: A 6, B 4, together 10 → 60 ÷ 10 = 6 days. Same answer!","The job size cancels out, so any size works — LCM just avoids fractions."),
+  S("Pattern","Recipe: total = LCM of the days → each person's bricks/day = total ÷ their days → work with whole numbers.")],
+ try:{q:"A 12 days, B 24 days. Together, using bricks?",a:"LCM 24 → A 2, B 1 → 3/day → 24 ÷ 3 = 8 days."},
+ rule:"Total work = LCM of the days. Speed = total ÷ days. Days = total ÷ speed."},
+{id:"tw-r1-01",tag:"TW_R1_01",q:"A completes a job in 10 days and B completes it in 15 days. How many days will they take working together?",uses:["tw-t1","tw-t2"],
+ idea:"A does 1/10 per day, B 1/15. Add the speeds — never the days.",
+ poll:{q:"Working together, we add…",o:["Their days","Their daily speeds","Their LCMs","Nothing — average"],a:1},
+ steps:[S("Slow way","Fractions: 1/10 + 1/15 = 1/6 (DIAG_02!) → 6 days."),
+  S("Shortcut","Bricks: total 30 → A 3, B 2 → 5/day → 6 days."),
+  S("Check","6 < 10 — faster than A alone ✓")],
+ a:"6 days",oops:"10 + 15 = 25 days (Bug E)."},
+{id:"tw-r1-02",tag:"TW_R1_02",q:"A, B, and C can finish a task alone in 12, 18, and 24 days respectively. A and B work together for 3 days, then both leave and C finishes the remaining work. How many days does C take?",uses:["b-lcm","tw-t2"],
+ idea:"Bricks: total = LCM(12, 18, 24). Then work done = speed × days.",
+ poll:{q:"Total bricks (LCM of 12, 18, 24)?",o:["36","54","72","144"],a:2},
+ steps:[S("Slow way","LCM: multiples of 24 → 24, 48, 72. 12 ✓ 18 ✓ → total = 72 bricks."),
+  S("Slow way","A = 72 ÷ 12 = 6/day; B = 72 ÷ 18 = 4/day; C = 72 ÷ 24 = 3/day."),
+  S("Slow way","A + B for 3 days = (6 + 4) × 3 = 30 bricks.","Work = speed × time."),
+  S("Slow way","Left = 72 − 30 = 42 bricks."),
+  S("Slow way","C alone: 42 ÷ 3 = 14 days."),
+  S("Check","3/12 + 3/18 + 14/24 = 3/12 + 2/12 + 7/12 = 1 whole job ✓")],
+ a:"14 days",oops:"Answering 17 (adding the first 3 days). The question asks C's days only."},
+{id:"tw-r1-03",tag:"TW_R1_03",q:"A completes 1/3 of a work in 7 days and B completes 2/7 of the same work in 10 days. In how many days can they complete the full work together?",uses:["tw-t2"],
+ idea:"First turn part-work into full-work days. Then use bricks.",
+ poll:{q:"Before any LCM, convert to…",o:["LCM of 7 and 10","Full-job days for each","Add 1/3 + 2/7","Average the days"],a:1},
+ steps:[S("Decode","A: 1/3 of the job in 7 days → the whole job (3 thirds) takes 3 × 7 = 21 days."),
+  S("Decode","B: 2/7 in 10 days → 1/7 in 5 days → whole job (7 sevenths) = 7 × 5 = 35 days.","Halve first to get ONE seventh."),
+  S("Slow way","LCM(21, 35) = 105 bricks. A = 5/day, B = 3/day → 8/day."),
+  S("Slow way","105 ÷ 8 = 13 1/8 days."),
+  S("Check","13⅛ < 21 ✓ (faster than A alone)")],
+ a:"13⅛ days",oops:"Taking the LCM of 7 and 10 — those are part-job days."},
+{type:"tool",id:"b-div",tag:"B4",title:"Dividing by a fraction",q:"What does 44 ÷ (22/5) mean?",
+ steps:[S("Try small","6 ÷ 1/2 = “how many halves fit in 6?” = 12.","Each whole holds 2 halves, 6 wholes hold 12."),
+  S("Pattern","So dividing by a fraction = multiplying by it flipped: 6 ÷ 1/2 = 6 × 2/1 = 12."),
+  S("Slow way","44 ÷ 22/5 = 44 × 5/22 = 2 × 5 = 10.")],
+ try:{q:"30 ÷ 3/4?",a:"30 × 4/3 = 40."},
+ rule:"÷ (a/b) = × (b/a)."},
+{id:"tw-r1-04",tag:"TW_R1_04",q:"P and Q together finish a job in 4 2/5 days, while R and S together finish it in 4 8/9 days. How many days will all four take together?",uses:["b-div","tw-t2"],
+ idea:"Write the mixed numbers as fractions: 22/5 and 44/9. Pick total work = 44 (a number both tops divide).",
+ poll:{q:"4 2/5 and 4 8/9 as fractions:",o:["22/5 and 44/9","4.4 and 4.9","5/22 and 9/44","42/5 and 48/9"],a:0},
+ steps:[S("Decode","4 2/5 = (4 × 5 + 2)/5 = 22/5. 4 8/9 = (4 × 9 + 8)/9 = 44/9."),
+  S("Decode","Total work: we'll divide it by 22/5 and 44/9, i.e. multiply by 5/22 and 9/44. Pick 44 so both come out whole.","LCM of the tops (22, 44) = 44."),
+  S("Slow way","P+Q per day = 44 ÷ 22/5 = 44 × 5/22 = 10."),
+  S("Slow way","R+S per day = 44 ÷ 44/9 = 44 × 9/44 = 9."),
+  S("Slow way","All four = 19 per day → 44 ÷ 19 = 2 6/19 days."),
+  S("Check","19 × 2 6/19 = 38 + 6 = 44 ✓")],
+ a:"2 6/19 days",oops:"Rounding 4 8/9 to 4.89 — fractions keep it exact."},
+{type:"bug",id:"bug-e",tag:"Attempt E · TW_R1_01",q:"A takes 10 days and B takes 15 days, so together they take 10 + 15 = 25 days.",
+ idea:"Loud bug: hiring a helper made the job 2½ times slower?",
+ steps:[S("Fix","First wrong step: adding days.","Days are not speeds."),S("Fix","Add speeds: 3 + 2 = 5 bricks/day of 30 → 6 days.")],
+ a:"Flawed → 6 days"},
+{type:"key",id:"key-tw",tag:"KEY-TW",title:"Say it aloud, then reveal",
+ steps:[S("","Work is rate times time; pick a divisible total-work number so every worker's daily output is a clean integer.")]}
+]});
+})();
+(function(){
+var S=APT.S,T=APT.T,SECTIONS=window.__D1;
+
+/* ================= ROUND 2 ================= */
+SECTIONS.push({id:"si-r2",t:"Simple Interest · Deeper",small:"Round 2 · Multi-condition",c:"si",time:240,cards:[
+{type:"tool",id:"si-t4",tag:"SI-TOOL 4",title:"Equal interest → cross-flip",q:"If 9% of A equals 20% of B, how do A and B compare?",
+ steps:[S("Decode","Equal interest in rupees. The part with the SMALLER rate must be the BIGGER amount to earn the same.","Low rent per rupee → need more rupees."),
+  S("Try small","Guess A = 20, B = 9 (swap the percentages). 9% of 20 = 1.8; 20% of 9 = 1.8. Equal ✓"),
+  S("Pattern","So A : B = 20 : 9 — the percentages swap places (“cross-flip”)."),
+  S("Pattern","For SI, each part's total % = R × T. Compare those totals, then cross-flip.")],
+ try:{q:"5% of X = 8% of Y. Ratio X : Y?",a:"Cross-flip → 8 : 5. Check: 5% of 8 = 0.4 = 8% of 5 ✓."},
+ rule:"r₁% of A = r₂% of B → A : B = r₂ : r₁."},
+{id:"si-r2-01",tag:"SI_R2_01",q:"Divide ₹43,500 into two parts so that the simple interest on the first part at 9% p.a. for 1 year equals the simple interest on the second part at 10% p.a. for 2 years.",uses:["si-t4","b-ratio"],
+ idea:"Total % for each part = R × T: 9% and 20%. Equal rupees of interest → cross-flip.",
+ steps:[S("Decode","Part 1 earns 9 × 1 = 9% of itself; Part 2 earns 10 × 2 = 20% of itself."),
+  S("Slow way","9% of P₁ = 20% of P₂ → P₁ : P₂ = 20 : 9.","Cross-flip (Tool SI-4)."),
+  S("Slow way","29 parts = 43,500 → 1 part = 1,500."),
+  S("Slow way","P₁ = 20 × 1,500 = 30,000; P₂ = 9 × 1,500 = 13,500."),
+  S("Check","9% of 30,000 = 2,700 and 20% of 13,500 = 2,700 ✓")],
+ a:"₹30,000 and ₹13,500",oops:"Writing 9 : 20 — then the interests wouldn't match."},
+{id:"si-r2-02",tag:"SI_R2_02",q:"Sohail invests ₹5,000 at 10% p.a. simple interest for t years. Had he invested the same sum at 15% p.a. simple interest for (t + 2) years, he would earn ₹2,000 more. Find t.",uses:["si-t2"],
+ idea:"Same ₹5,000 in both plans, so compare everything as a % of ₹5,000.",
+ poll:{q:"₹2,000 is what % of ₹5,000?",o:["20%","40%","4%","2%"],a:1},
+ steps:[S("Decode","Extra ₹2,000 out of ₹5,000 = 2/5 = 40%."),
+  S("Slow way","Plan 1 total % = 10 × t = 10t. Plan 2 total % = 15 × (t + 2) = 15t + 30.","The 15 multiplies BOTH t and 2."),
+  S("Slow way","Difference: (15t + 30) − 10t = 40 → 5t + 30 = 40 → 5t = 10 → t = 2."),
+  S("Check","Plan 1: 20% = ₹1,000. Plan 2: 15% × 4 = 60% = ₹3,000. Difference ₹2,000 ✓")],
+ a:"t = 2 years",oops:"Writing 15t + 2."}
+]});
+SECTIONS.push({id:"ci-r2",t:"Compound Interest · Deeper",small:"Round 2 · Multi-condition",c:"ci",time:240,cards:[
+{type:"tool",id:"ci-t5",tag:"CI-TOOL 4",title:"CI − SI difference, read from the Tree",q:"Where do D₂ = P(R/100)² and D₃ = D₂ × (300 + R)/100 come from?",
+ steps:[S("Try small","₹1,000 at 10%: the Tree (Tool 3)."+T([["Year 1","Year 2","Year 3"],["100","100","100"],["","10","10"],["","","10"],["","","1"]])),
+  S("Decode","Top row = SI. Everything below = CI − SI (the “difference”)."),
+  S("Pattern","2 years: only ONE box below the top row = 10 = 10% of 10% of 1,000.","So D₂ = P × (R/100) × (R/100) = P(R/100)²."),
+  S("Pattern","3 years: boxes below the top row = 10 (yr 2) + 10 + 10 + 1 (yr 3) = 31.","Three medium boxes (each = D₂ = 10) plus one tiny box (10% of 10 = D₂ × R/100)."),
+  S("Pattern","D₃ = 3 × D₂ + D₂ × R/100 = D₂ × (3 + R/100) = D₂ × (300 + R)/100.","Check with numbers: 10 × 3.1 = 31 ✓"),
+  S("Check","CI₃ − SI₃ = 331 − 300 = 31 ✓")],
+ try:{q:"₹2,000 at 10%. D₂ and D₃?",a:"D₂ = 2,000 × 0.1 × 0.1 = 20. D₃ = 20 × 3.1 = 62."},
+ rule:"D₂ = P(R/100)² · D₃ = D₂ × (300 + R)/100."},
+{id:"ci-r2-01",tag:"CI_R2_01",q:"(a) The difference between 2-year compound interest and simple interest on a sum at 15% p.a. is ₹1,944. Find the principal. (b) If the ratio of 3-year CI–SI difference to 2-year CI–SI difference is 25 : 8, find the rate of interest.",uses:["ci-t5"],
+ idea:"The difference is the boxes below the top row of the Tree. For 2 years: one box = R% of R% of P.",
+ steps:[S("Decode","(a) D₂ = P × (15/100)² = P × 225/10,000 = P × 9/400."),
+  S("Slow way","P × 9/400 = 1,944 → P = 1,944 × 400 ÷ 9 = 216 × 400 = 86,400.","1,944 ÷ 9 = 216."),
+  S("Check","15% of 86,400 = 12,960; 15% of 12,960 = 1,944 ✓","Year-2 child box."),
+  S("Decode","(b) D₃ : D₂ = (300 + R)/100 = 25/8."),
+  S("Slow way","300 + R = 2,500 ÷ 8 = 312.5 → R = 12.5%."),
+  S("Check","At 12.5%: D₃/D₂ = 3.125 = 25/8 ✓")],
+ a:"(a) ₹86,400 · (b) 12.5%",oops:"Forgetting to square the rate in (a)."},
+{type:"tool",id:"ci-t6",tag:"CI-TOOL 5",title:"Changing the period (half-yearly, quarterly, part-years)",q:"What changes when interest is added more than once a year?",
+ steps:[S("Decode","Two things change together: the <b>rate per period</b> and the <b>number of periods</b>."),
+  S("Pattern",T([["Compounded","Periods per year","Rate per period"],["Annually","1","R"],["Half-yearly","2","R ÷ 2"],["Quarterly","4","R ÷ 4"],["Every 8 months","1.5","R × 8/12"]])),
+  S("Try small","10% p.a. half-yearly for 1 year → 5%, twice → 5 + 5 + 0.25 = 10.25%.","AB tool."),
+  S("Decode","Why not 10% twice? That would be 21% in a year that promised 10% p.a."),
+  S("Pattern","Part-year with annual compounding (e.g. 2⅔ years): compound the 2 full years, then add the last ⅔ year ONCE at R × ⅔.","Interest is only added at year ends, so the part-year doesn't compound inside itself.")],
+ try:{q:"₹8,000 at 20% p.a. compounded half-yearly for 1 year. CI?",a:"10% twice → 21% → ₹1,680."},
+ rule:"Period changes → rate ÷ and periods × by the same factor."},
+{id:"ci-r2-02",tag:"CI_R2_02",q:"(a) Find the compound interest on ₹5,500 at 15% p.a. for 2 years when compounded 8-monthly. (b) Find the compound interest on ₹30,000 at 15% p.a. compounded annually for 2 2/3 years.",uses:["ci-t6"],
+ idea:"If the period changes, BOTH change: rate per period and number of periods.",
+ poll:{q:"8-monthly at 15% p.a. → rate per period?",o:["15%","7.5%","10%","5%"],a:2,why:"15 × 8/12 = 10."},
+ steps:[S("Decode","(a) Rate per 8 months = 15 × 8/12 = 10%. Periods = 24 months ÷ 8 = 3."),
+  S("Slow way","5,500 → 6,050 → 6,655 → 7,320.50.","+10% each period."),
+  S("Slow way","CI = 7,320.50 − 5,500 = 1,820.50."),
+  S("Decode","(b) 2 full years at 15%, then ⅔ year at 15 × ⅔ = 10% once."),
+  S("Slow way","30,000 × 1.15 = 34,500 → × 1.15 = 39,675 → × 1.10 = 43,642.50."),
+  S("Slow way","CI = 43,642.50 − 30,000 = 13,642.50.")],
+ a:"(a) ₹1,820.50 · (b) ₹13,642.50",oops:"Using 15% per 8-month period (Bug F)."},
+{type:"bug",id:"bug-f",tag:"Attempt F · half-yearly",q:"To find the compound interest on ₹4,000 at 10% p.a. compounded half-yearly for 1 year, there are 2 half-year periods, so apply 10% twice: 10 + 10 + (10 × 10)/100 = 21%, giving ₹840.",
+ idea:"21% in one year at “10% per year”? Too much.",
+ steps:[S("Fix","First wrong step: “apply 10% twice”.","Periods doubled but the rate wasn't halved."),S("Fix","5% twice → 10.25% → ₹410.")],
+ a:"Flawed → ₹410"}
+]});
+SECTIONS.push({id:"tw-r2",t:"Time & Work · Deeper",small:"Round 2 · Multi-condition",c:"tw",time:240,cards:[
+{type:"tool",id:"tw-t3",tag:"TW-TOOL 3",title:"Efficiency and time move opposite ways",q:"If A is 3 times as efficient as B, what about their days?",
+ steps:[S("Decode","Efficiency = work per day. 3 times as efficient = 3 times the work each day."),
+  S("Try small","B takes 9 days. A does 3× as much per day → needs 9 ÷ 3 = 3 days."),
+  S("Pattern","Efficiency A : B = 3 : 1 → Time A : B = 1 : 3 (flip).","More speed → fewer days."),
+  S("Pattern","“40% more efficient”: if B does 5/day, A does 5 + 40% of 5 = 7/day.")],
+ try:{q:"A is twice as efficient as B. B takes 20 days. Together?",a:"A = 10 days. Bricks 20: A 2, B 1 → 3/day → 6⅔ days."},
+ rule:"Efficiency ratio → flip → time ratio."},
+{type:"tool",id:"tw-t4",tag:"TW-TOOL 4",title:"Ghost work: someone leaves before the end",q:"How do we handle “leaves 3 days before the work is finished”?",
+ steps:[S("Decode","Two kinds of leaving. “Leaves AFTER k days” → we know exactly what they did: speed × k. Subtract it from the job."),
+  S("Decode","“Leaves k days BEFORE the end” → we don't know the end yet. Trick: pretend they stayed till the end, and ADD the work they didn't do (the “ghost work”)."),
+  S("Try small","Job = 15 bricks. A = 2/day, B = 1/day. B leaves 3 days before the end."),
+  S("Slow way","Ghost = B's missing 3 days = 3 × 1 = 3 bricks. Pretend job = 15 + 3 = 18."),
+  S("Slow way","Now both work the whole time: 18 ÷ (2 + 1) = 6 days."),
+  S("Check","A works 6 days = 12, B works 6 − 3 = 3 days = 3 → 15 ✓")],
+ try:{q:"Job 20 bricks. A 3/day, B 2/day. A leaves 2 days before the end. Days?",a:"Ghost 2 × 3 = 6 → 26 ÷ 5 = 5.2 days. Check: A 3.2 × 3 = 9.6, B 5.2 × 2 = 10.4 → 20 ✓."},
+ rule:"Leaves AFTER k days → subtract real work. Leaves k days BEFORE the end → ADD ghost work."},
+{id:"tw-r2-01",tag:"TW_R2_01",q:"Binny, Chetan, and David can complete a job in 24, 36, and 48 days respectively. All three start together, Chetan leaves after 6 days, and Binny leaves 4 days before completion. Find the total days to finish the job.",uses:["tw-t2","tw-t4"],
+ idea:"Chetan leaves AFTER 6 days → subtract his real work. Binny leaves 4 days BEFORE the end → add her ghost work.",
+ poll:{q:"Someone leaves k days BEFORE the end. Their missing work is…",o:["Subtracted","Added (ghost work)","Ignored","Doubled"],a:1},
+ steps:[S("Slow way","LCM(24, 36, 48) = 144 bricks. Binny 6, Chetan 4, David 3 per day."),
+  S("Slow way","Chetan's real work = 6 × 4 = 24 → left for the others: 144 − 24 = 120."),
+  S("Slow way","Binny's ghost = 4 × 6 = 24 → pretend job = 120 + 24 = 144."),
+  S("Slow way","Binny + David for the whole time: 144 ÷ (6 + 3) = 16 days."),
+  S("Check","Chetan 6 × 4 = 24 + Binny 12 × 6 = 72 + David 16 × 3 = 48 → 144 ✓")],
+ a:"16 days",oops:"Subtracting Binny's 24 (Bug G)."},
+{id:"tw-r2-02",tag:"TW_R2_02",q:"A is 3 times as efficient as B and takes 60 days less than B to complete a work. In how many days can they together finish half the work?",uses:["tw-t3"],
+ idea:"Efficiency 3 : 1 → time 1 : 3. The gap of 2 parts = 60 days.",
+ poll:{q:"Efficiency A : B = 3 : 1, so Time A : B = ?",o:["3 : 1","1 : 3","1 : 1","9 : 1"],a:1},
+ steps:[S("Slow way","Time A : B = 1 : 3. Difference = 3 − 1 = 2 parts = 60 days → 1 part = 30."),
+  S("Slow way","A = 30 days, B = 90 days."),
+  S("Slow way","Bricks 90: A 3/day, B 1/day → 4/day."),
+  S("Decode","HALF the work = 45 bricks → 45 ÷ 4 = 11¼ days.")],
+ a:"11¼ days",chk:"Whole job = 22.5 days → half = 11.25 ✓",oops:"Answering 22.5 (forgot “half”)."},
+{type:"bug",id:"bug-g",tag:"Attempt G · TW_R2_01",q:"Total work = 144 units (B = 6, C = 4, D = 3). Chetan leaves after 6 days (−24 units) and Binny leaves 4 days before completion (−24 units), so remaining work is 144 − 24 − 24 = 96 units.",
+ idea:"Binny did NOT do those 24 units — someone else had to.",
+ steps:[S("Fix","First wrong step: “−24” for Binny.","She was absent; the work still had to be done."),S("Fix","144 − 24 + 24 = 144 → 144 ÷ 9 = 16 days.")],
+ a:"Flawed → 16 days"}
+]});
+
+/* ================= ROUND 3 ================= */
+SECTIONS.push({id:"si-r3",t:"Simple Interest · Advanced",small:"Round 3 · Flex buffer",c:"si",time:240,cards:[
+{type:"tool",id:"si-t5",tag:"SI-TOOL 5",title:"Mixing two rates: the seesaw (alligation)",q:"Money split between 8% and 12% earns 9.6% overall. How much is at each?",
+ steps:[S("Slow way","Reliable way first. ₹10,000 all at 8% → ₹800. Actual interest ₹960 → ₹160 extra."),
+  S("Slow way","Each rupee moved from 8% to 12% earns 4% more. ₹160 ÷ 4% = ₹4,000 must be at 12%. The rest, ₹6,000, at 8%."),
+  S("Pattern","Seesaw picture: 9.6 sits between 8 and 12, CLOSER to 8 → more money at 8%."),
+  S("Shortcut",T([["8%","","12%"],["","9.6%",""],["12 − 9.6 = 2.4","","9.6 − 8 = 1.6"]])+"Money at 8% : money at 12% = 2.4 : 1.6 = 3 : 2.","Each side's share = its distance from the OTHER rate."),
+  S("Check","3 : 2 of 10,000 → 6,000 and 4,000 — same as the slow way ✓")],
+ try:{q:"₹20,000 split at 5% and 10%, total yearly interest ₹1,400. Parts?",a:"Average 7%. (10 − 7) : (7 − 5) = 3 : 2 → ₹12,000 at 5%, ₹8,000 at 10%. Check 600 + 800 = 1,400 ✓."},
+ rule:"Average rate in the middle; cross-subtract; bigger share goes to the closer rate."},
+{id:"si-r3-01",tag:"SI_R3_01",q:"₹10,000 is lent in two parts: one at 8% p.a. and the other at 12% p.a. simple interest. If the total annual interest is ₹960, find each part.",uses:["si-t5"],
+ idea:"Overall rate = 960 / 10,000 = 9.6%. Seesaw between 8% and 12%.",
+ steps:[S("Slow way","Average rate = 960 ÷ 10,000 × 100 = 9.6%."),
+  S("Shortcut","(12 − 9.6) : (9.6 − 8) = 2.4 : 1.6 = 3 : 2."),
+  S("Slow way","At 8%: 3/5 × 10,000 = 6,000; at 12%: 4,000."),
+  S("Check","480 + 480 = 960 ✓")],
+ a:"₹6,000 at 8% · ₹4,000 at 12%",oops:"Swapping the ratio. 9.6 is closer to 8, so more money is at 8%."},
+{id:"si-r3-02",tag:"SI_R3_02",q:"A person borrows a sum at 5% p.a. for the first 3 years, 9% p.a. for the next 5 years, and 15% p.a. beyond 8 years. If the total simple interest at the end of 12 years is ₹12,000, find the sum borrowed.",uses:["si-t2"],
+ idea:"SI slices just add up, slab by slab. P = 100%.",
+ steps:[S("Decode","“Beyond 8 years” up to 12 → 4 years at 15%."),
+  S("Slow way","Total % = 5 × 3 + 9 × 5 + 15 × 4 = 15 + 45 + 60 = 120%."),
+  S("Slow way","120% = 12,000 → 1% = 100 → P = 10,000."),
+  S("Check","1,500 + 4,500 + 6,000 = 12,000 ✓")],
+ a:"₹10,000",oops:"Using 12 years at 15%."}
+]});
+SECTIONS.push({id:"ci-r3",t:"Compound Interest · Advanced",small:"Round 3 · Flex buffer",c:"ci",time:240,cards:[
+{type:"tool",id:"ci-t7",tag:"CI-TOOL 6",title:"Equal time blocks multiply",q:"If money triples in 7 years at CI, what happens in 14 years?",
+ steps:[S("Decode","At CI, every equal stretch of time multiplies the pot by the SAME factor (Tool 0: × 1.1 each year)."),
+  S("Try small","₹1 → ₹3 in 7 years. Next 7 years: ₹3 × 3 = ₹9. Next: ₹27. Next: ₹81."),
+  S("Pattern","3 → 9 → 27 → 81 = 3¹, 3², 3³, 3⁴. 81× needs 4 blocks of 7 years = 28 years."),
+  S("Decode","Contrast with SI, where equal blocks ADD the same amount (Tool SI-3).")],
+ try:{q:"Doubles in 5 years at CI. When 8 times?",a:"8 = 2 × 2 × 2 → 3 blocks → 15 years."},
+ rule:"CI: k times in t years → kⁿ times in n × t years."},
+{id:"ci-r3-01",tag:"CI_R3_01",q:"(a) A sum triples (3×) in 7 years at compound interest; in how many years will it become 81 times (81×)? (b) ₹4,800 becomes ₹6,000 in 4 years at compound interest; what will it amount to in 12 years?",uses:["ci-t7"],
+ idea:"Each equal time block MULTIPLIES by the same factor.",
+ steps:[S("Slow way","(a) 81 = 3 × 3 × 3 × 3 → 4 tripling blocks × 7 years = 28 years."),
+  S("Decode","(b) Factor per 4-year block = 6,000 ÷ 4,800 = 5/4."),
+  S("Slow way","12 years = 3 blocks: 4,800 → 6,000 → 7,500 → 9,375.","× 5/4 each block."),
+  S("Check","4,800 × 125/64 = 75 × 125 = 9,375 ✓")],
+ a:"(a) 28 years · (b) ₹9,375",oops:"7 × 81/3 = 189 (Bug H)."},
+{id:"ci-r3-02",tag:"CI_R3_02",q:"(a) The compound interests for two consecutive years are ₹225 and ₹238.50. Find the rate of interest. (b) For a sum over 2 years, SI = ₹2,700 and CI = ₹2,781. Find the rate of interest.",uses:["ci-t4"],
+ idea:"Next year's interest = this year's interest + interest earned ON this year's interest (Tree: the child box).",
+ steps:[S("Decode","(a) Extra = 238.50 − 225 = 13.50. That extra is interest on last year's ₹225."),
+  S("Slow way","Rate = 13.50 ÷ 225 × 100 = 6%."),
+  S("Decode","(b) SI for 2 years = 2,700 → one year's base box = 1,350."),
+  S("Slow way","CI − SI = 81 = the year-2 child box = R% of 1,350 → R = 81 ÷ 1,350 × 100 = 6%."),
+  S("Check","P = 1,350 ÷ 6% = 22,500. 6% twice → 12.36% of 22,500 = 2,781 ✓")],
+ a:"(a) 6% · (b) 6%",oops:"Dividing 81 by 2,700 (the whole 2-year SI)."},
+{type:"bug",id:"bug-h",tag:"Attempt H · CI_R3_01(a)",q:"Since the sum becomes 3 times in 7 years, to become 81 times it will take 7 × 81/3 = 189 years.",
+ idea:"CI multiplies; it doesn't add.",
+ steps:[S("Fix","First wrong step: 81/3 — treats growth as a straight line."),S("Fix","3 → 9 → 27 → 81 = 4 blocks → 28 years.")],
+ a:"Flawed → 28 years"}
+]});
+SECTIONS.push({id:"tw-r3",t:"Time & Work · Advanced",small:"Round 3 · Flex buffer",c:"tw",time:240,cards:[
+{type:"tool",id:"tw-t5",tag:"TW-TOOL 5",title:"Negative work and repeating cycles",q:"What if someone breaks the work, or people take turns?",
+ steps:[S("Decode","A breaker does NEGATIVE work. Builder +4/day, breaker −1/day → together +3/day.","Tomorrow's Pipes & Cisterns: a leak is a breaker."),
+  S("Try small","12 bricks, net 3/day → 4 days."),
+  S("Decode","Turns (cycles): add up one whole cycle, see how many full cycles fit, then finish the leftover day by day."),
+  S("Try small","Total 20. A (3/day) on day 1, B (2/day) on day 2, repeat. One cycle = 5 in 2 days. 4 cycles = 20 in 8 days → exactly 8 days."),
+  S("Pattern","Always check: is there a leftover? If yes, see whose turn is next and how much of that day they need.")],
+ try:{q:"Total 22. Cycle A 3 then B 2. Days?",a:"4 cycles = 20 in 8 days, 2 left. Day 9 is A's: needs 2 of 3 → ⅔ day → 8⅔ days."},
+ rule:"Breakers are negative. Cycles: full cycles first, then the leftover."},
+{id:"tw-r3-01",tag:"TW_R3_01",q:"(a) X, Y, and Z take 36, 54, and 108 days respectively. X works alone on Day 1 and Day 2, and all three work on Day 3, repeating this 3-day cycle. Find the total days to finish. (b) A builds a wall in 8 days; B breaks it in 3 days. A works alone for 4 days, then B joins A for 2 days. How many days will A alone take to finish the remaining wall?",uses:["tw-t5"],
+ idea:"(a) Add one full cycle. (b) The breaker's work is negative.",
+ poll:{q:"In (b), the breaker's daily work is…",o:["Positive","Negative","Zero","Same as A"],a:1},
+ steps:[S("Slow way","(a) LCM 108: X 3, Y 2, Z 1 per day."),
+  S("Slow way","One cycle = Day 1 (3) + Day 2 (3) + Day 3 (3 + 2 + 1 = 6) = 12 in 3 days."),
+  S("Slow way","108 ÷ 12 = 9 full cycles, no leftover → 9 × 3 = 27 days."),
+  S("Slow way","(b) LCM(8, 3) = 24: A = +3/day, B = −8/day."),
+  S("Slow way","A alone 4 days: +12. Together 2 days: (3 − 8) × 2 = −10. Built so far = 2."),
+  S("Slow way","Left = 24 − 2 = 22 → A alone: 22 ÷ 3 = 7⅓ days.")],
+ a:"(a) 27 days · (b) 7⅓ days",oops:"Treating the breaker as positive work."},
+{type:"tool",id:"tw-t6",tag:"TW-TOOL 6",title:"Man-days and man-hours",q:"How do we compare teams with different sizes, hours and days?",
+ steps:[S("Decode","Work = people × hours per day × days. 4 men for 5 days = 20 man-days of work."),
+  S("Try small","If 4 men need 5 days, 10 men need 20 ÷ 10 = 2 days.","Same job → same man-days."),
+  S("Pattern","If two different teams finish the SAME job, their work is equal. That lets us compare one man with one woman.")],
+ try:{q:"6 men × 8 hours × 10 days = how many man-hours?",a:"480 man-hours."},
+ rule:"Same job → people × hours × days are equal."},
+{id:"tw-r3-02",tag:"TW_R3_02",q:"6 men working 8 hrs/day finish a job in 15 days; 10 women working 9 hrs/day finish it in 12 days. In how many days will 8 men and 6 women working 10 hrs/day finish twice the work?",uses:["tw-t6"],
+ idea:"Same job → men's man-hours = women's woman-hours. That gives the man : woman efficiency.",
+ steps:[S("Slow way","Men: 6 × 8 × 15 = 720 man-hours. Women: 10 × 9 × 12 = 1,080 woman-hours. Same job."),
+  S("Slow way","720 man-hours = 1,080 woman-hours → 1 man-hour = 1.5 woman-hours → efficiency M : W = 3 : 2."),
+  S("Slow way","Job = 720 × 3 = 2,160 units. Twice = 4,320."),
+  S("Slow way","New team per hour = 8 × 3 + 6 × 2 = 36; per day (10 h) = 360."),
+  S("Slow way","4,320 ÷ 360 = 12 days."),
+  S("Check","Women: 1,080 × 2 = 2,160 ✓")],
+ a:"12 days",oops:"Forgetting “twice the work”."}
+]});
+
+/* ================= EXIT ================= */
+SECTIONS.push({id:"step-08",t:"Exit Check",small:"Notebooks closed · 10 minutes",c:"gen",time:120,cards:[
+{id:"exit-01",tag:"EXIT_01",q:"Write the 3 core takeaway rules (one each for Simple Interest, Compound Interest, and Time & Work) in your own words from memory.",
+ steps:[S("","SI: the same slice of the original P every year."),S("","CI: the pot is multiplied by (1 + r/n) every period."),S("","T&W: work = rate × time; choose an LCM total so rates are whole numbers.")],a:"Any wording that keeps these three ideas"},
+{id:"exit-02",tag:"EXIT_02",q:"Which compound interest method (Tree, AB successive percentage, or Ratio/Cube) should you pick for 16 2/3% over 3 years, and why?",uses:["ci-method"],
+ poll:{q:"Commit to a method:",o:["Tree","AB","Ratio / Cube"],a:2},
+ steps:[S("","16⅔% = 1/6 → 6 becomes 7 each year → 6³ : 7³ = 216 : 343. Whole numbers, no decimals.")],a:"Ratio / Cube"},
+{id:"exit-03",tag:"EXIT_03",q:"Spot the hidden bug in this claim: “A sum doubles in 6 years at simple interest, so it becomes 4 times in 12 years.”",uses:["si-t3"],
+ steps:[S("","Doubles → interest = 1P in 6 years."),S("","4 times → interest needed = 3P → 3 × 6 = 18 years.")],a:"18 years, not 12 (scaled the Amount)"},
+{id:"exit-04",tag:"EXIT_04",q:"Find the compound interest on ₹4,000 at 10% p.a. compounded half-yearly for 1 year.",uses:["ci-t6"],
+ steps:[S("","Half-yearly: 5% per period, 2 periods."),S("","5 + 5 + 0.25 = 10.25% → 10.25% of 4,000 = 410.")],a:"₹410",oops:"₹840 (Bug F)."}
+]});
+
+/* ================= PRACTICE / HOMEWORK ================= */
+function hw(id,tag,title,q,uses,steps,a,chk,oops){return {id:id,tag:tag,title:title,q:q,uses:uses,steps:steps,a:a,chk:chk||"",oops:oops||""};}
+SECTIONS.push({id:"practice",t:"Practice · Simple Interest",small:"Homework",c:"si",time:240,cards:[
+hw("si-hw-01","SI_HW_01","Present Value","An engineering student wants ₹26,000 in 5 years for a laptop upgrade. If a bank offers 6% p.a. simple interest, what Present Value (PV) must she deposit today to reach her goal?",["si-t2"],
+ [S("Decode","Deposit today (PV) = 100%. Interest = 6 × 5 = 30%. Goal = 130% of PV."),S("Slow way","130% = 26,000 → 1% = 200 → PV = 20,000.")],"₹20,000","20,000 + 6,000 = 26,000 ✓","Taking 30% of 26,000 (the 30% is of PV)."),
+hw("si-hw-02","SI_HW_02","Rate = Time","A sum of money earns simple interest equal to 9/16 of the principal. If the numerical value of the rate of interest (% p.a.) is equal to the number of years, find the rate and the time.",["si-t1"],
+ [S("Decode","SI/P = R × T / 100 = 9/16, and R = T."),S("Slow way","T × T / 100 = 9/16 → T × T = 900/16 = 56.25."),S("Slow way","Which number times itself is 56.25? 7.5 × 7.5 = 56.25 → T = 7.5.","That's a “square root”.")],"7.5% for 7.5 years","7.5 × 7.5 = 56.25% = 9/16 ✓"),
+hw("si-hw-03","SI_HW_03","Months & Future Value","A startup deposits ₹18,000 at 7.5% p.a. simple interest for 2 years and 4 months. Find the interest earned and the Future Value (FV).",["si-t1"],
+ [S("Decode","2 years 4 months = 2 + 4/12 = 7/3 years."),S("Slow way","Total % = 7.5 × 7/3 = 17.5%."),S("Slow way","I = 17.5% of 18,000 = 3,150; FV = 21,150.")],"I = ₹3,150 · FV = ₹21,150","1,350 per year × 7/3 = 3,150 ✓","Using T = 2.4."),
+hw("si-hw-04","SI_HW_04","Multiples Over Time","A sum of money becomes 7/4 of itself in 6 years at simple interest. In how many years will it become 3 times itself at the same rate?",["si-t3"],
+ [S("Decode","Interest = 7/4 − 1 = 3/4 = 75% in 6 years → 12.5% per year."),S("Slow way","3 times → interest 200% → 200 ÷ 12.5 = 16 years.")],"16 years","","Scaling the Amount."),
+hw("si-hw-05","SI_HW_05","Split Principal","A sum of ₹25,000 is split into two parts: Part 1 is lent at 8% p.a. for 3 years, and Part 2 at 12% p.a. for 3 years. If the total simple interest earned is ₹7,800, find each part.",["si-t5"],
+ [S("Slow way","Per year: 7,800 ÷ 3 = 2,600 → average rate 10.4%."),S("Shortcut","(12 − 10.4) : (10.4 − 8) = 1.6 : 2.4 = 2 : 3."),S("Slow way","₹10,000 at 8%, ₹15,000 at 12%.")],"₹10,000 at 8% · ₹15,000 at 12%","(800 + 1,800) × 3 = 7,800 ✓")
+]});
+SECTIONS.push({id:"practice-ci",t:"Practice · Compound Interest",small:"Homework",c:"ci",time:240,cards:[
+hw("ci-hw-01","CI_HW_01","Effective Annual Yield","Two banks offer savings accounts: Bank X offers 8% p.a. compounded quarterly, while Bank Y offers 8.05% p.a. compounded semi-annually. Calculate the Effective Annual Yield for each (round to two decimal places; you may use (1.02)⁴ = 1.082432 and (1.04025)² = 1.082120) and state which bank gives the better return.",["ci-t6"],
+ [S("Decode","Effective yield = what you really earn in one year."),S("Slow way","X: 8 ÷ 4 = 2% per quarter, 4 quarters → 1.082432 → 8.24%."),S("Slow way","Y: 8.05 ÷ 2 = 4.025% per half, 2 halves → 1.082120 → 8.21%.")],"X 8.24% · Y 8.21% · Bank X","","Choosing Y because 8.05 > 8."),
+hw("ci-hw-02","CI_HW_02","Variable Annual Rates","A principal of ₹20,000 is invested at compound interest for 3 years where the annual rates are 10% for Year 1, 15% for Year 2, and 20% for Year 3. Find the final Amount and the total Compound Interest.",["ci-t1"],
+ [S("Slow way","20,000 × 1.10 = 22,000 → × 1.15 = 25,300 → × 1.20 = 30,360."),S("Slow way","CI = 30,360 − 20,000 = 10,360.")],"A = ₹30,360 · CI = ₹10,360","","Adding 45% (SI thinking)."),
+hw("ci-hw-03","CI_HW_03","Fractional Rate","Find the Compound Interest on ₹21,600 at 16 2/3% p.a. compounded annually for 3 years.",["ci-t3"],
+ [S("Decode","16⅔% = 1/6 → 6 : 7 per year → 3 years 216 : 343."),S("Slow way","216 parts = 21,600 → 1 part = 100 → CI = 127 × 100 = 12,700.")],"₹12,700","21,600 → 25,200 → 29,400 → 34,300 ✓"),
+hw("ci-hw-04","CI_HW_04","2-Year & 3-Year Difference","The difference between 2-year Compound Interest and Simple Interest on a certain sum at 12% p.a. is ₹1,080. Find the principal, and then find the 3-year CI–SI difference on the same sum at 12% p.a.",["ci-t5"],
+ [S("Slow way","D₂ = P × 0.12 × 0.12 = 0.0144P = 1,080 → P = 75,000."),S("Slow way","D₃ = 1,080 × (300 + 12)/100 = 1,080 × 3.12 = 3,369.60.")],"P = ₹75,000 · D₃ = ₹3,369.60","CI₃ 30,369.60 − SI₃ 27,000 = 3,369.60 ✓"),
+hw("ci-hw-05","CI_HW_05","Quarterly Compounding","Find the Compound Interest on ₹16,000 at 20% p.a. for 9 months when compounded quarterly.",["ci-t6"],
+ [S("Decode","Quarterly: 20 ÷ 4 = 5% per quarter. 9 months = 3 quarters."),S("Slow way","16,000 → 16,800 → 17,640 → 18,522 → CI = 2,522.")],"₹2,522","Ratio: 5% = 1/20 → 20³ : 21³ = 8,000 : 9,261 → × 2 → 18,522 ✓","Using 20% per quarter.")
+]});
+SECTIONS.push({id:"practice-tw",t:"Practice · Time & Work",small:"Homework",c:"tw",time:240,cards:[
+hw("tw-hw-01","TW_HW_01","Work & Wages","Arjun can finish a coding sprint in 12 days and Bhavya in 15 days. With the help of Charan, all three complete the sprint together in 5 days and are paid ₹9,000 in total. How much should Charan be paid?",["tw-t2"],
+ [S("Slow way","Bricks 60: Arjun 5, Bhavya 4 per day."),S("Slow way","Team needs 60 ÷ 5 = 12/day → Charan = 12 − 9 = 3/day."),S("Slow way","Charan's work = 3 × 5 = 15 of 60 = 1/4 → ₹2,250.","Pay follows work done.")],"₹2,250","3,750 + 3,000 + 2,250 = 9,000 ✓","₹3,000 each."),
+hw("tw-hw-02","TW_HW_02","Pairing Concept","P and Q together can complete a project in 12 days, while Q and R together can complete it in 16 days. P works alone for 5 days, then Q works alone for 7 days, and finally R finishes the remaining work in 13 days. In how many days can R alone complete the entire project?",["tw-t2"],
+ [S("Slow way","Bricks 48: P+Q = 4/day, Q+R = 3/day."),S("Decode","Regroup Q's 7 days as 5 + 2: P5 + Q5 = 5 days of (P+Q) = 20; Q2 + R2 = 2 days of (Q+R) = 6.","Make pairs we know."),S("Slow way","R's other 11 days = 48 − 26 = 22 → R = 2/day → R alone 48 ÷ 2 = 24 days.")],"24 days"),
+hw("tw-hw-03","TW_HW_03","Joining & Leaving","A, B, and C can complete a task in 15, 20, and 30 days respectively. All three start together, A leaves after 3 days, and B leaves 2 days before the task is completed. Find the total number of days taken to finish the task.",["tw-t4"],
+ [S("Slow way","Bricks 60: A 4, B 3, C 2."),S("Slow way","A leaves after 3 days → subtract 12 → 48."),S("Slow way","B leaves 2 days before the end → add ghost 6 → 54."),S("Slow way","B + C whole time: 54 ÷ 5 = 10⅘ days.")],"10⅘ days","12 + 26.4 + 21.6 = 60 ✓","Subtracting B's ghost."),
+hw("tw-hw-04","TW_HW_04","Efficiency Percentage","Kavya is 40% more efficient than Meera. If Meera alone can finish a design module in 35 days, in how many days can Kavya and Meera together finish the module?",["tw-t3"],
+ [S("Slow way","Meera 5/day → Kavya 5 + 2 = 7/day."),S("Slow way","Work = 5 × 35 = 175 → together 12/day → 175 ÷ 12 = 14 7/12 days.")],"14 7/12 days"),
+hw("tw-hw-05","TW_HW_05","Alternate Days","X can build a prototype in 16 days and Y can build it in 24 days. If they work on alternate days starting with X on Day 1, in how many days will the prototype be completed?",["tw-t5"],
+ [S("Slow way","Bricks 48: X 3, Y 2 → cycle 5 per 2 days."),S("Slow way","9 cycles = 45 in 18 days → 3 left."),S("Slow way","Day 19 is X's: 3 bricks → done exactly.")],"19 days","","48 ÷ 2.5 = 19.2 ignores whose turn the last day is.")
+]});
+SECTIONS.push({id:"reflection",t:"Written Reflection",small:"Homework",c:"gen",time:240,cards:[
+{id:"ref-01",tag:"REF_01",title:"Memory Palace Recall",q:"Write the three core KEY rules from Day 1 (one for Simple Interest, one for Compound Interest, one for Time & Work) in your own words without looking at your notes.",steps:[S("","Same slice of original P · pot × (1 + r/n) each period · rate × time with LCM bricks.")]},
+{id:"ref-02",tag:"REF_02",title:"Method Selection",q:"Suppose you are given a 3-year Compound Interest problem at 14 2/7% p.a. Which method—Tree/Box, Successive AB, or Ratio/Cube—would you pick, and why?",steps:[S("","Ratio/Cube: 14 2/7% = 1/7 → 7³ : 8³ = 343 : 512.")]},
+{id:"ref-03",tag:"REF_03",title:"Bug Spotting",q:"In TW_HW_01 (Work & Wages), why would splitting the ₹9,000 equally among Arjun, Bhavya, and Charan (₹3,000 each) be wrong even though all three worked for 5 days?",steps:[S("","Pay follows work done, not days present. Speeds 5 : 4 : 3 → ₹3,750 : ₹3,000 : ₹2,250.")]}
+]});
+
+APT.day({id:"day1",title:"Aptitude · Day 1",sub:"Simple Interest · Compound Interest · Time & Work",
+ pass:"a5ce14e41faa6f31099b02f501ed8a381ca5df529d833107e70ed03c3037031c",sections:SECTIONS});
+delete window.__D1;
+})();
+
+/* ===== END OF DAY FILE ===== */
+</script>
+</body>
+</html>

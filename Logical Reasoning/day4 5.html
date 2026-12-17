@@ -1,0 +1,3918 @@
+<!DOCTYPE html>
+<!-- Rebuilt and QA-corrected Day 4 website · 10 Dec 2026 -->
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aptitude · Day 4</title><style>:root{--bg:#f6f7fb;--card:#fff;--ink:#14213d;--mut:#5b6478;--line:#dfe3ec;--pri:#1d4ed8;--pri2:#e0e8ff;--clo:#0f766e;--cal:#7c3aed;--di:#c2410c;--gen:#1d4ed8;--ok:#15803d;--bad:#b91c1c;--warn:#a16207;--board:#16302b;--chalk:#f3f6f4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2e;--ink:#eef1f8;--mut:#a6aec2;--line:#2a3348;--pri:#7aa2ff;--pri2:#1e2a4a;--clo:#2dd4bf;--cal:#b794f6;--di:#fb923c;--gen:#7aa2ff;--ok:#4ade80;--bad:#f87171;--warn:#facc15;--board:#10231f}}
+[hidden]{display:none!important}*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px;overflow-wrap:anywhere}
+button,input{font:inherit}button{cursor:pointer}a{color:var(--pri)}:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.topin{max-width:1080px;margin:auto;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;padding:.5rem .8rem}
+.brand{font-weight:800;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:default}.grow{flex:1}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:.4rem .75rem;font-size:.9rem;min-height:40px}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.jump{display:flex;gap:.3rem}.jump input{width:7.5rem;padding:.35rem .5rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:.85rem}
+.bar{height:5px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--clo),var(--cal),var(--di));transition:width .3s}
+main{max-width:1080px;margin:auto;padding:1rem .8rem 5rem}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:.4rem 0 .1rem}.sub{color:var(--mut);margin:0 0 .6rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.8rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}.chip{font-size:.85rem;padding:.25rem .6rem;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--bg)}
+.sec{margin:2rem 0 .5rem;padding:.7rem 1rem;border-radius:12px;color:#fff;scroll-margin-top:70px}.sec small{display:block;opacity:.9;font-weight:600}.sec h2{margin:0;font-size:1.3rem}
+@media (prefers-color-scheme:dark){.sec{color:#0f1420}}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--pri);border-radius:14px;padding:.9rem 1rem;margin:.9rem 0;scroll-margin-top:75px;min-width:0}
+.card.tool{background:linear-gradient(135deg,var(--card) 75%,var(--pri2))}.card.bug{border-left-color:var(--bad)!important}
+.hdr{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+.tag{font-weight:800;font-size:.8rem;padding:.12rem .5rem;border-radius:6px;background:var(--pri2);color:var(--pri)}
+.kind{font-size:.75rem;font-weight:800;padding:.1rem .45rem;border-radius:99px;border:1px solid var(--line)}
+.lv-Easy{color:var(--ok)}.lv-Medium{color:var(--warn)}.lv-Hard{color:var(--di)}.lv-Tough{color:var(--bad)}
+.card h3{margin:.4rem 0 .2rem;font-size:1.2rem}.q{font-size:1.1rem;margin:.45rem 0 .6rem;font-weight:600}
+.uses{font-size:.88rem;color:var(--mut)}
+.fig{margin:.5rem 0;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}.fig svg{max-width:100%;height:auto}
+.draw path,.draw line,.draw polyline,.draw circle,.draw rect{stroke-dasharray:1200;stroke-dashoffset:1200;animation:dr 2.2s ease forwards}
+.draw .d2{animation-delay:.8s}.draw .d3{animation-delay:1.5s}.draw text{opacity:0;animation:fi .6s 1.8s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}
+.mcq{display:grid;gap:.45rem;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:.4rem 0}
+.mo{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:.55rem .7rem;text-align:left;min-height:46px}
+.mo b{display:inline-block;width:1.6rem}.mo.pick{border-color:var(--pri);background:var(--pri2)}
+.mo.right{border-color:var(--ok);background:rgba(21,128,61,.14)}.mo.wrong{border-color:var(--bad);background:rgba(185,28,28,.1)}
+.why{display:block;font-size:.8rem;color:var(--mut);margin-top:.15rem}
+.see{background:var(--pri2);border-radius:10px;padding:.6rem .8rem;margin:.4rem 0;animation:write .45s ease}.see b{color:var(--pri)}
+.board{background:var(--board);color:var(--chalk);border-radius:12px;padding:.8rem 1rem;margin:.6rem 0;font-family:"Segoe Print","Comic Sans MS","Chalkboard SE",ui-rounded,system-ui,sans-serif;min-height:3rem;overflow-x:auto}
+.board .ph{opacity:.7;font-style:italic;font-family:system-ui,sans-serif;font-size:.9rem;margin:.2rem 0}
+.line{display:grid;grid-template-columns:2rem 1fr;gap:.4rem;padding:.4rem 0;border-bottom:1px dashed rgba(255,255,255,.18);animation:write .45s ease}
+.line:last-child{border-bottom:0}.line .n{opacity:.7;font-weight:700}.line .m{font-size:1.08rem;min-width:0}
+.line .w{display:block;font-family:system-ui,sans-serif;font-size:.86rem;opacity:.85;margin-top:.15rem}.line .w::before{content:"why: ";font-weight:700}
+.stg{display:inline-block;font-family:system-ui,sans-serif;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:.05rem .4rem;border-radius:5px;margin-right:.4rem;background:#475569;color:#fff}
+.stg.decode{background:#2563eb}.stg.picture{background:#0891b2}.stg.story{background:#db2777}.stg.try{background:#15803d}.stg.slow{background:#475569}.stg.pattern{background:#7c3aed}.stg.formula{background:#7c3aed}.stg.shortcut{background:#c2410c}.stg.check{background:#0f766e}.stg.fix{background:#b91c1c}
+@keyframes write{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.tbl{overflow-x:auto;margin:.4rem 0}table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid var(--line);padding:.35rem .5rem;text-align:center}.board td,.board th{border-color:rgba(255,255,255,.3)}
+.ans{border:2px solid var(--ok);border-radius:10px;padding:.55rem .8rem;margin-top:.5rem}.ans b{color:var(--ok)}.chk{color:var(--mut);font-size:.92rem;margin-top:.2rem}
+.oops{border-left:4px solid var(--bad);padding:.35rem .6rem;margin-top:.45rem;background:rgba(185,28,28,.07);border-radius:0 8px 8px 0}.oops b{color:var(--bad)}
+.rule{border:2px solid var(--pri);border-radius:10px;padding:.55rem .8rem;margin-top:.5rem;font-weight:600}.rule b{color:var(--pri)}
+.try{border:2px dashed var(--ok);border-radius:10px;padding:.55rem .8rem;margin-top:.6rem}
+.row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.5rem}.cnt{color:var(--mut);font-size:.85rem}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.15rem;min-width:4.2rem;text-align:center;padding:.25rem .45rem;border-radius:8px;background:var(--bg)}
+.timer.low{color:var(--warn)}.timer.end{background:var(--bad);color:#fff;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.6}}
+.grid{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.tile{border:1px solid var(--line);border-radius:12px;padding:.75rem .85rem;background:var(--bg)}
+.poll{border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;margin-top:.7rem;background:var(--bg)}.poll .pq{font-weight:700;margin-bottom:.4rem}
+.opts{display:grid;gap:.45rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt{border:0;border-radius:10px;padding:.7rem;color:#fff;font-weight:700;text-align:left;min-height:48px}
+.opt:nth-child(4n+1){background:#c0263a}.opt:nth-child(4n+2){background:#1663c7}.opt:nth-child(4n+3){background:#b58105}.opt:nth-child(4n+4){background:#1f8a3b}
+.opt.right{outline:4px solid var(--ok)}.opt.wrong{outline:4px solid var(--bad);text-decoration:line-through}.opt.pick{outline:4px solid var(--ink)}
+.fb{min-height:1.3rem;font-weight:700;margin-top:.35rem}
+.tcue{display:none;margin:.5rem 0;border-left:4px solid var(--warn);padding:.45rem .7rem;background:rgba(161,98,7,.1);border-radius:0 8px 8px 0;font-size:.95rem}.tcue b{color:var(--warn)}
+body.teacher .tcue{display:block}body.teacher .card .rv{display:block!important}body.teacher .card .line{display:grid!important}
+body.teacher .card .ph,body.teacher .card .ctl,body.teacher .card .tbtn{display:none!important}
+.tbadge{display:none;position:fixed;bottom:.6rem;right:.6rem;z-index:30;background:var(--warn);color:#000;font-size:.75rem;font-weight:800;padding:.25rem .55rem;border-radius:6px}
+.tbadge button{font-size:.72rem;margin-left:.4rem;border:1px solid #000;background:#fff;border-radius:5px;padding:0 .35rem}body.teacher .tbadge{display:block}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:60;background:#111;color:#fff;padding:.5rem .9rem;border-radius:10px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:.92}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:1rem}
+.mbox{background:var(--card);color:var(--ink);border-radius:14px;padding:1rem;width:min(340px,100%);display:grid;gap:.6rem}
+.mbox input{padding:.55rem .6rem;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.mmsg{min-height:1.2rem;margin:0;color:var(--bad);font-weight:700}
+.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+body.proj{font-size:21px}body.proj .q{font-size:1.4rem}body.proj .line .m{font-size:1.32rem}body.proj main{max-width:1260px}
+@media (max-width:520px){body{font-size:16px}.jump input{width:6rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw *{stroke-dashoffset:0!important;opacity:1!important}}
+@media print{.top,.row,.tbadge{display:none!important}.rv{display:block!important}.line{display:grid!important}.card{break-inside:avoid}.board{background:#fff;color:#000}}
+.see.eli{background:rgba(219,39,119,.1);border-left:4px solid #db2777}.see.eli b{color:#db2777}.stg.proof{background:#0e7490}.teacherguide h2{margin:.1rem 0 .45rem;font-size:1.25rem}.teacherguide ul{margin:.35rem 0 .7rem;padding-left:1.25rem}.teacherguide .grid{margin-top:.5rem}
+</style></head><body>
+<script>/* Aptitude Site Engine v1.1 — adds MCQ options (distractor reasons), drawn figures with replay, clock & bar helpers */
+(function(){"use strict";var APT=window.APT=window.APT||{};
+APT.S=function(g,t,w){return {g:g,t:t,w:w||""};};
+APT.T=function(rows){return "<div class='tbl'><table>"+rows.map(function(r,i){return "<tr>"+r.map(function(c){return i?"<td>"+c+"</td>":"<th>"+c+"</th>";}).join("")+"</tr>";}).join("")+"</table></div>";};
+/* clock face with animated hands: h (0-11), m */
+APT.clock=function(h,m,label){var a=(h%12)*30+m*0.5,b=m*6,r=Math.PI/180;
+ function hand(ang,len){return [100+len*Math.sin(ang*r),100-len*Math.cos(ang*r)];}
+ var H=hand(a,48),M=hand(b,72),t="";for(var i=1;i<=12;i++){var p=hand(i*30,84);t+="<text x='"+p[0].toFixed(1)+"' y='"+(p[1]+5).toFixed(1)+"' text-anchor='middle' font-size='14' fill='currentColor'>"+i+"</text>";}
+ return "<svg class='draw' viewBox='0 0 200 220' width='200' role='img' aria-label='Clock "+(label||"")+"'><circle cx='100' cy='100' r='95' fill='none' stroke='currentColor' stroke-width='3'/>"+t+
+ "<line class='d2' x1='100' y1='100' x2='"+H[0].toFixed(1)+"' y2='"+H[1].toFixed(1)+"' stroke='#c2410c' stroke-width='6' stroke-linecap='round'/>"+
+ "<line class='d3' x1='100' y1='100' x2='"+M[0].toFixed(1)+"' y2='"+M[1].toFixed(1)+"' stroke='#2563eb' stroke-width='4' stroke-linecap='round'/><circle cx='100' cy='100' r='4' fill='currentColor'/>"+
+ (label?"<text x='100' y='214' text-anchor='middle' font-size='14' font-weight='700' fill='currentColor'>"+label+"</text>":"")+"</svg>";};
+/* grouped bar chart: series {name,color,vals}, cats, ymin(optional for truncated axis) */
+APT.bars=function(cats,series,ymax,ymin,title){ymin=ymin||0;var W=520,Hh=260,L=40,B=220,cw=(W-L-10)/cats.length,bw=cw/(series.length+1),s="";
+ for(var g=0;g<=4;g++){var v=ymin+(ymax-ymin)*g/4,y=B-(B-20)*g/4;s+="<line x1='"+L+"' x2='"+(W-5)+"' y1='"+y+"' y2='"+y+"' stroke='currentColor' stroke-opacity='.2'/><text x='"+(L-4)+"' y='"+(y+4)+"' font-size='11' text-anchor='end' fill='currentColor'>"+Math.round(v)+"</text>";}
+ cats.forEach(function(c,i){series.forEach(function(se,j){var v=se.vals[i],h=(B-20)*(v-ymin)/(ymax-ymin),x=L+i*cw+bw*(j+.5);
+  s+="<rect class='d2' x='"+x.toFixed(1)+"' y='"+(B-h).toFixed(1)+"' width='"+(bw*.9).toFixed(1)+"' height='"+h.toFixed(1)+"' fill='"+se.color+"' stroke='"+se.color+"'/><text x='"+(x+bw*.45).toFixed(1)+"' y='"+(B-h-3).toFixed(1)+"' font-size='10' text-anchor='middle' fill='currentColor'>"+v+"</text>";});
+  s+="<text x='"+(L+i*cw+cw/2).toFixed(1)+"' y='"+(B+16)+"' font-size='12' text-anchor='middle' fill='currentColor'>"+c+"</text>";});
+ var lg=series.map(function(se,j){return "<rect x='"+(L+j*90)+"' y='242' width='12' height='12' fill='"+se.color+"'/><text x='"+(L+j*90+16)+"' y='253' font-size='12' fill='currentColor'>"+se.name+"</text>";}).join("");
+ return "<svg class='draw' viewBox='0 0 "+W+" "+Hh+"' width='"+W+"' role='img' aria-label='"+(title||"bar chart")+"'><line x1='"+L+"' y1='20' x2='"+L+"' y2='"+B+"' stroke='currentColor'/><line x1='"+L+"' y1='"+B+"' x2='"+(W-5)+"' y2='"+B+"' stroke='currentColor'/>"+s+lg+"</svg>";};
+function sha256(ascii){function rr(v,a){return(v>>>a)|(v<<(32-a));}var mp=Math.pow,mw=mp(2,32),i,j,res="",words=[],bl=ascii.length*8,hash=[],k=[],pc=0,isC={};
+ for(var c=2;pc<64;c++){if(!isC[c]){for(i=0;i<313;i+=c)isC[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0;}}
+ ascii+="\x80";while(ascii.length%64-56)ascii+="\x00";for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return "";words[i>>2]|=j<<((3-i)%4)*8;}
+ words[words.length]=((bl/mw)|0);words[words.length]=bl;
+ for(j=0;j<words.length;){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+  for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+   var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+   var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0;}
+  for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0;}
+ for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:"")+b.toString(16);}return res;}
+APT.hash=function(s){return sha256(unescape(encodeURIComponent(String(s).trim())));};
+var D=null;function ready(f){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();}
+APT.day=function(d){D=d;ready(render);};
+var KIND={slide:"",tool:"🧰 TOOL",q:"",bug:"🐞 Spot the Bug",key:"🔑 KEY"},L="ABCDE";
+function fmt(s){s=Math.max(0,s|0);return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
+function col(c){return /^#|^rgb|^var/.test(c||"")?c:"var(--"+(c||"gen")+")";}
+function render(){var titles={},all=[];D.sections.forEach(function(s){s.cards.forEach(function(c){titles[c.id]=c.title||c.tag||c.id;all.push(c);});});
+ var h="<header class='top'><div class='topin'><span class='brand' id='brand'>"+D.title+"</span><span class='grow'></span><form class='jump' id='jf'><input id='ji' placeholder='jump: clo-e1' aria-label='Jump to card'><button class='btn' type='submit'>Go</button></form><button class='btn' type='button' id='teach' aria-haspopup='dialog' aria-pressed='false'>Teacher</button><button class='btn' type='button' id='all'>Show everything</button><button class='btn' type='button' id='hide'>Hide all</button></div><div class='bar'><i id='barf'></i></div></header>";
+ h+="<main><h1>"+D.title+"</h1><p class='sub'>"+(D.sub||"")+"</p><div class='panel'>"+(D.howto||"")+"</div>"+(D.teacherHelp?"<div class='panel tcue teacherguide'>"+D.teacherHelp+"</div>":"")+"<div class='panel'><div class='chips'>"+D.sections.map(function(s){return "<a class='chip' href='#"+s.id+"'>"+s.t+"</a>";}).join("")+"</div></div>";
+ D.sections.forEach(function(s){h+="<div class='sec' id='"+s.id+"' style='background:"+col(s.c)+"'>"+(s.small?"<small>"+s.small+"</small>":"")+"<h2>"+s.t+"</h2></div>";s.cards.forEach(function(c){h+=card(c,s,titles);});});
+ h+="<p class='sub' style='text-align:center;margin-top:2rem'><a href='#'>Back to top ↑</a></p></main><div class='tbadge'>TEACHER VIEW · double-tap title to hide<button type='button' id='forget'>Forget password</button></div><div class='toast' id='toast' role='status'></div>";
+ h+="<div class='modal' id='pw' hidden><form class='mbox' id='pwf'><b>Teacher view</b><span class='sub'>Unlock teaching cues, answers and the beginner-teacher guide.</span><input type='password' id='pwi' autocomplete='current-password' placeholder='Teacher password' aria-label='Teacher password'><div class='row' style='margin:0'><button class='btn' type='button' id='pwc'>Cancel</button><button class='btn pri' type='submit'>Unlock</button></div><p class='mmsg' id='pwm' aria-live='polite'></p></form></div>";
+ document.body.innerHTML=h;document.title=D.title;wire();}
+function card(c,s,titles){var type=c.type||"q",h="<article class='card "+type+"' id='"+c.id+"' style='border-left-color:"+col(c.c||s.c)+"'>";
+ h+="<div class='hdr'>"+(c.tag?"<span class='tag'>"+c.tag+"</span>":"")+(KIND[type]?"<span class='kind'>"+KIND[type]+"</span>":"")+(c.lv?"<span class='kind lv-"+c.lv+"'>"+c.lv+"</span>":"")+(c.min?"<span class='kind'>"+c.min+"</span>":"")+"</div>";
+ if(c.title)h+="<h3>"+c.title+"</h3>";if(c.q)h+="<div class='q'>"+c.q+"</div>";if(c.html)h+="<div>"+c.html+"</div>";
+ if(c.fig)h+="<div class='fig'>"+c.fig+"</div><div class='row' style='justify-content:center;margin-top:0'><button type='button' class='btn' data-a='replay'>↻ Replay drawing</button></div>";
+ if(c.opts)h+="<div class='mcq'>"+c.opts.map(function(o,i){return "<button type='button' class='mo' data-i='"+i+"'><b>"+L[i]+"</b>"+o.t+"<span class='why rv' data-k='"+(1e3)+"' hidden>"+(i===c.ans?"✔ correct":"✘ "+(o.why||""))+"</span></button>";}).join("")+"</div>";
+ if(c.uses&&c.uses.length)h+="<div class='uses'>🧰 Uses: "+c.uses.map(function(u){return "<a href='#"+u+"'>"+(titles[u]||u)+"</a>";}).join(" · ")+"</div>";
+ var cue="";if(type==="q"||type==="bug"){cue+="<b>ASK:</b> "+(type==="bug"?"“Correct or flawed? Find the FIRST wrong line.”":"“What's your first move?”")+" <b>WAIT</b> 20–30 s.";if(c.idea)cue+="<br><b>IF STUCK, HINT:</b> "+c.idea;if(c.oops)cue+="<br><b>WATCH FOR:</b> "+c.oops;}
+ if(type==="tool")cue+="<b>TEACH:</b> Reveal one line at a time; ask the class to predict each next line. Then do the Try-it live.";
+ if(c.cue)cue+=(cue?"<br>":"")+"<b>SAY:</b> "+c.cue;if(cue)h+="<div class='tcue'>"+cue+"</div>";
+ if(c.poll)h+=poll(c.poll);
+ var t=c.time!=null?c.time:(type==="q"?(s.time||180):type==="bug"?90:0);
+ if(t)h+="<div class='row'><span class='timer' data-s='"+t+"'>"+fmt(t)+"</span><button type='button' class='btn' data-a='tgo'>Start / Pause</button><button type='button' class='btn' data-a='tp'>+30s</button><button type='button' class='btn' data-a='trs'>Reset Timer</button></div>";
+ var steps=c.steps||[],hasIdea=(!!c.idea||!!c.eli5)&&type!=="slide",n=steps.length+(hasIdea?1:0);
+ if(n){if(c.eli5&&type!=="slide")h+="<div class='see eli rv' data-k='1' hidden><b>🧒 ELI5: </b>"+c.eli5+"</div>";if(c.idea&&type!=="slide")h+="<div class='see rv' data-k='1' hidden><b>"+(type==="bug"?"🔎 Look: ":"💡 The idea: ")+"</b>"+c.idea+"</div>";
+  h+="<div class='board' aria-live='polite'><p class='ph'>"+(t?"Start the timer and try it on paper first. ":"")+"Press Next ▶ to reveal.</p>";var off=hasIdea?1:0;
+  steps.forEach(function(x,i){h+="<div class='line rv' data-k='"+(i+1+off)+"' hidden><span class='n'>"+(i+1)+".</span><span class='m'>"+(x.g?"<span class='stg "+x.g.toLowerCase().split(" ")[0]+"'>"+x.g+"</span>":"")+x.t+(x.w?"<span class='w'>"+x.w+"</span>":"")+"</span></div>";});h+="</div>";}
+ var end="";if(c.a)end+="<div class='ans'><b>✔ Answer: </b>"+(c.opts?L[c.ans]+" — ":"")+c.a+(c.chk?"<div class='chk'>Check: "+c.chk+"</div>":"")+"</div>";
+ if(c.oops)end+="<div class='oops'><b>⚠ Common mistake: </b>"+c.oops+"</div>";if(c.rule)end+="<div class='rule'><b>📌 Remember: </b>"+c.rule+"</div>";
+ if(end)h+="<div class='rv end' data-k='"+n+"' hidden>"+end+"</div>";
+ if(c.try)h+="<div class='try'><b>✍️ Try it yourself:</b> "+c.try.q+"<div class='row'><button type='button' class='btn tbtn' data-a='try'>Show answer</button></div><div class='ta rv' hidden>"+c.try.a+"</div></div>";
+ if(n)h+="<div class='row ctl'><button type='button' class='btn pri' data-a='next'>Next ▶</button><button type='button' class='btn' data-a='full'>Show all</button><button type='button' class='btn' data-a='reset'>Reset</button><span class='cnt'></span></div>";
+ h+="<div class='row' style='justify-content:space-between'><button type='button' class='btn' data-a='prev'>← Prev card</button><button type='button' class='btn' data-a='nextcard'>Next card →</button></div>";
+ return h+"</article>";}
+function poll(p){var h="<div class='poll' data-a='"+(p.a==null?"":p.a)+"'><div class='pq'>🎯 "+p.q+"</div><div class='opts'>";p.o.forEach(function(o,k){h+="<button type='button' class='opt' data-o='"+k+"'>"+o+"</button>";});return h+"</div><div class='fb' aria-live='polite' data-why='"+String(p.why||"").replace(/'/g,"&#39;")+"'></div></div>";}
+function wire(){var cards=[].slice.call(document.querySelectorAll(".card")),st={},timers={},streak=0;
+ function N(c){var m=0;c.querySelectorAll(".rv[data-k]").forEach(function(e){var k=+e.dataset.k;if(k<1e3)m=Math.max(m,k);});return m;}
+ function paint(c){var k=st[c.id]||0,n=N(c);if(!n)return;c.querySelectorAll(".rv[data-k]").forEach(function(e){var kk=+e.dataset.k;e.hidden=kk>=1e3?k<n:kk>k;});
+  var done=k>=n||document.body.classList.contains("teacher"),mo=c.querySelectorAll(".mo"),ans=+(c.dataset.ans||-1);mo.forEach(function(b,i){b.classList.toggle("right",done&&i===ans);b.classList.toggle("wrong",done&&i!==ans&&b.classList.contains("pick"));});
+  var ph=c.querySelector(".ph");if(ph)ph.hidden=k>0;var cn=c.querySelector(".cnt");if(cn)cn.textContent=k===0?"Nothing revealed":done?"All revealed":"Step "+k+" of "+n;var nb=c.querySelector("[data-a=next]");if(nb)nb.disabled=done;}
+ function step(c,d){st[c.id]=Math.max(0,Math.min(N(c),(st[c.id]||0)+d));paint(c);}
+ D.sections.forEach(function(s){s.cards.forEach(function(c){if(c.opts){var el=document.getElementById(c.id);el.dataset.ans=c.ans;}});});cards.forEach(paint);
+ function go(c,d){var i=cards.indexOf(c)+d;if(i>=0&&i<cards.length){cards[i].scrollIntoView({block:"start"});history.replaceState(null,"","#"+cards[i].id);}}
+ function tAct(c,a){var el=c.querySelector(".timer");if(!el)return;var s=timers[c.id]||(timers[c.id]={left:+el.dataset.s,init:+el.dataset.s,run:null});
+  function p(){el.textContent=s.left<=0?"Time!":fmt(s.left);el.classList.toggle("low",s.left>0&&s.left<=15);el.classList.toggle("end",s.left<=0);}
+  if(a==="tgo"){if(s.run){clearInterval(s.run);s.run=null;}else{if(s.left<=0)s.left=s.init;s.run=setInterval(function(){s.left--;p();if(s.left<=0){clearInterval(s.run);s.run=null;}},1000);}}else if(a==="tp"){s.left=Math.min(3600,s.left+30);p();}else{if(s.run)clearInterval(s.run);s.run=null;s.left=s.init;p();}}
+ document.querySelector("main").addEventListener("click",function(e){var o=e.target.closest(".opt");
+  if(o){var pl=o.closest(".poll"),a=pl.dataset.a,fb=pl.querySelector(".fb");pl.querySelectorAll(".opt").forEach(function(x){x.classList.remove("right","wrong","pick");});
+   if(a===""){o.classList.add("pick");fb.textContent=fb.dataset.why||"Locked in!";}else{pl.querySelectorAll(".opt")[+a].classList.add("right");var ok=+o.dataset.o===+a;if(!ok)o.classList.add("wrong");streak=ok?streak+1:0;fb.textContent=(ok?"✅ Correct! 🔥 streak "+streak+". ":"❌ Not quite. ")+(fb.dataset.why||"");}return;}
+  var m=e.target.closest(".mo");if(m){var cc=m.closest(".card");cc.querySelectorAll(".mo").forEach(function(x){x.classList.toggle("pick",x===m);});paint(cc);return;}
+  var b=e.target.closest("button");if(!b)return;var c=b.closest(".card");if(!c)return;var a2=b.dataset.a;
+  if(a2==="next")step(c,1);else if(a2==="full"){st[c.id]=N(c);paint(c);}else if(a2==="reset"){st[c.id]=0;c.querySelectorAll(".mo").forEach(function(x){x.classList.remove("pick");});paint(c);}
+  else if(a2==="prev")go(c,-1);else if(a2==="nextcard")go(c,1);
+  else if(a2==="replay"){c.querySelectorAll(".fig svg").forEach(function(sv){var cl=sv.cloneNode(true);sv.parentNode.replaceChild(cl,sv);});}
+  else if(a2==="try"){var ta=c.querySelector(".ta");ta.hidden=!ta.hidden;b.textContent=ta.hidden?"Show answer":"Hide answer";}else tAct(c,a2);});
+ document.getElementById("all").addEventListener("click",function(){cards.forEach(function(c){st[c.id]=N(c);paint(c);});});
+ document.getElementById("hide").addEventListener("click",function(){cards.forEach(function(c){st[c.id]=0;paint(c);});});
+ document.getElementById("jf").addEventListener("submit",function(e){e.preventDefault();var i=document.getElementById("ji"),v=i.value.trim().toLowerCase().replace(/_/g,"-");var el=document.getElementById(v);if(el){el.scrollIntoView({block:"start"});history.replaceState(null,"","#"+v);}else{i.value="";i.placeholder="Not found";}});
+ var q=location.search;if(/[?&](p=1|mode=projector)/.test(q))document.body.classList.add("proj");
+ if(location.hash){var tg=document.getElementById(location.hash.slice(1));if(tg)setTimeout(function(){tg.scrollIntoView({block:"start"});},50);}
+ var bar=document.getElementById("barf");window.addEventListener("scroll",function(){var y=window.scrollY+120,k=0;cards.forEach(function(c,i){if(c.offsetTop<=y)k=i+1;});bar.style.width=(k/cards.length*100)+"%";},{passive:true});
+ function pick(){var best=null;for(var i=0;i<cards.length;i++){var t=cards[i].getBoundingClientRect().top;if(t<=160)best=cards[i];else{if(!best)best=cards[i];break;}}return best;}
+ document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;if(e.key==="Escape"){document.getElementById("pw").hidden=true;return;}
+  if(e.shiftKey&&(e.key==="P"||e.key==="p")){document.body.classList.toggle("proj");return;}if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"&&e.key!==" ")return;if(e.target.tagName==="BUTTON"&&e.key===" ")return;
+  var c=pick();if(!c)return;e.preventDefault();step(c,e.key==="ArrowLeft"?-1:1);});
+ teacher();}
+function teacher(){var KEY="apt-t-"+D.id,body=document.body,toastEl=document.getElementById("toast"),teachBtn=document.getElementById("teach"),tt;
+ function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("on");},1500);}
+ function saved(){try{return localStorage.getItem(KEY);}catch(e){return null;}}function save(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY);}catch(e){}}
+ function on(x,quiet){body.classList.toggle("teacher",x);if(teachBtn){teachBtn.textContent=x?"Teacher: ON":"Teacher";teachBtn.setAttribute("aria-pressed",x?"true":"false");}document.querySelectorAll(".card").forEach(function(c){var a=+(c.dataset.ans||-1);c.querySelectorAll(".mo").forEach(function(b,i){b.classList.toggle("right",x&&i===a);});});if(!quiet)toast(x?"Teacher view ON":"Teacher view OFF");}
+ var m=document.getElementById("pw"),f=document.getElementById("pwf"),inp=document.getElementById("pwi"),msg=document.getElementById("pwm");
+ function ask(){m.hidden=false;msg.textContent="";inp.value="";setTimeout(function(){inp.focus();},30);}
+ document.getElementById("pwc").addEventListener("click",function(){m.hidden=true;});m.addEventListener("click",function(e){if(e.target===m)m.hidden=true;});teachBtn.addEventListener("click",function(){if(body.classList.contains("teacher"))on(false);else if(saved()===D.pass)on(true);else ask();});
+ f.addEventListener("submit",function(e){e.preventDefault();if(APT.hash(inp.value)===D.pass){save(D.pass);m.hidden=true;on(true);}else{msg.textContent="Wrong password";f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");inp.select();}});
+ document.getElementById("forget").addEventListener("click",function(){save(null);on(false,true);toast("Password forgotten on this device");});
+ var taps=[];document.getElementById("brand").addEventListener("click",function(){var now=Date.now();taps=taps.filter(function(t){return now-t<600;});taps.push(now);
+  if(taps.length>=2){taps=[];if(body.classList.contains("teacher"))on(false);else if(saved()===D.pass)on(true);else ask();}});}
+})();
+</script>
+<script>APT.day({
+"id": "day4",
+"title": "Aptitude · Day 4",
+"sub": "Clocks · Calendar · Data Interpretation",
+"pass": "c91aaed5f6b0942956596b63a9619f155518271a59dc41d096c583d63d701e83",
+"howto": "<b>How to use:</b> Start the timer → try on paper → tap an option to lock it → press <b>Next ▶</b> to reveal the idea and each line of working. After the last line the correct option turns green and every wrong option shows the mistake behind it. 🧰 TOOL cards teach each method from zero.",
+"teacherHelp": "<h2>Beginner-teacher guide for an advanced or mixed class</h2><div class='grid'><div class='tile'><b>Before students arrive</b><ul><li>Open this file and test Teacher view, timers, Next, Show all and the projector.</li><li>Put 30° per hour mark, 6°/min, 0.5°/min and a 7-day cycle on the board.</li><li>Decide whether calculators are allowed. Keep paper, pencils and one visible clock face ready.</li></ul></div><div class='tile'><b>Teach in this order</b><ol><li>Concrete picture or story.</li><li>One small numerical example.</li><li>Formula only after students explain the pattern.</li><li>Easy check before Medium/Hard/Tough.</li></ol></div><div class='tile'><b>Managing advanced students</b><ul><li>Ask them to justify a method, find a second route, or explain why a distractor is tempting.</li><li>Give extension prompts quietly; do not let fast answers remove thinking time from beginners.</li><li>Use pair roles: Solver explains; Checker tests assumptions and units.</li></ul></div><div class='tile'><b>If the class gets stuck</b><ul><li>Clocks: draw both hand positions before using a formula.</li><li>Calendar: reduce every count mod 7 and mark which February is crossed.</li><li>DI: circle the base/denominator and write units before calculating.</li><li>If foundations are weak, finish the TOOL and Easy cards; treat Tough cards as optional stretch.</li></ul></div></div><p><b>Teacher rule:</b> reveal one line at a time. Ask “What changed?”, “What is the base?”, and “How can we check?” before showing the next line.</p>",
+"sections": [
+{
+"id": "start",
+"t": "Orientation · What, why & today's plan",
+"small": "10 minutes",
+"c": "gen",
+"cards": [
+{
+"type": "slide",
+"id": "o1",
+"tag": "START",
+"min": "0–3 min",
+"title": "Day 4: numbers that move in circles",
+"html": "<div class='grid'><div class='tile'><b>🕐 Clocks (2h)</b><br>Two hands racing round one track. Find angles, meeting times, fast/slow clocks.</div><div class='tile'><b>📅 Calendar (2h)</b><br>Weeks repeat every 7 days. Find the weekday of any date — past or future — without a calendar.</div><div class='tile'><b>📊 Data Interpretation (2h)</b><br>Read tables and charts like a detective: totals, %, growth, averages, traps.</div></div><p><b>The one idea linking Clocks and Calendar:</b> things that go round in a cycle — only the <b>leftover</b> after full cycles matters. 9 days later = 1 week + <b>2</b> days.</p>",
+"poll": {
+"q": "Where do these show up in real life?",
+"o": [
+"Placement tests",
+"Planning schedules / deadlines",
+"Reading reports & dashboards",
+"All of these"
+],
+"why": "All of them — DI especially is on almost every placement test."
+},
+"cue": "“Today is about cycles and data. No new formulas to fear — every rule is built from a tiny example first.”"
+},
+{
+"type": "slide",
+"id": "o-pre",
+"tag": "BEFORE CLASS",
+"min": "Read before class",
+"title": "Beginner readiness: what to bring and what to remember",
+"html": "<div class='grid'><div class='tile'><b>Bring</b><br>Notebook, pencil, eraser and a simple calculator only if your teacher permits it.</div><div class='tile'><b>Know</b><br>Multiplication tables, fractions such as 1/2 and 1/4, division with remainders, and basic percentages.</div><div class='tile'><b>Quick picture</b><br>A full turn is 360°. A week has 7 days. Percentage means ‘out of 100’.</div><div class='tile'><b>Do not pre-memorise</b><br>The site derives every clock and calendar rule. Focus on the picture, the base value and the units.</div></div><p><b>Two-minute self-check:</b> Can you do 360 ÷ 12, find 100 mod 7, and change 18/72 to a percentage? If not, complete the Warm-up slowly before moving on.</p><p><b>During class:</b> Try first, then reveal. Write one line per step. It is normal to use the ELI5 explanation before the formula.</p>",
+"cue": "Ask beginners to attempt the three self-checks. Pair anyone who is unsure with a patient checker; do not start with Tough cards."
+},
+{
+"type": "slide",
+"id": "o2",
+"tag": "START",
+"min": "3–7 min",
+"title": "Why these three matter",
+"html": "<div class='grid'><div class='tile'><b>Speed</b> — each Easy question should take ~1 minute once you know the tool.</div><div class='tile'><b>Traps</b> — tests set wrong options from common mistakes (forgetting the hour hand moves, forgetting leap years, using the wrong total). Today we name every trap.</div><div class='tile'><b>Engineering</b> — cycles (scheduling, cron jobs) and dashboards are daily work.</div></div>"
+},
+{
+"type": "slide",
+"id": "o3",
+"tag": "START",
+"min": "7–10 min",
+"title": "How today runs",
+"html": "<div class='tbl'><table><tr><th>Block</th><th>Minutes</th></tr><tr><td>Orientation</td><td>10</td></tr><tr><td>Day 3 recap</td><td>15</td></tr><tr><td>Warm-up</td><td>10</td></tr><tr><td>Clocks: tools + Easy → Tough</td><td>110</td></tr><tr><td>Calendar: tools + Easy → Tough</td><td>100</td></tr><tr><td>Data Interpretation: tools + Easy → Tough</td><td>100</td></tr><tr><td>Exit check</td><td>15</td></tr><tr><td>Total</td><td>360</td></tr></table></div><p>Every question: <b>timer → try on paper → pick an option → reveal line by line</b>. Wrong options each come from a real mistake — after reveal you'll see which one.</p>",
+"cue": "Breaks fit inside topic blocks. If behind, skip the Tough questions — they are optional stretch."
+}
+]
+},
+{
+"id": "recap",
+"t": "Day 3 Recap",
+"small": "15 minutes · quick checks",
+"c": "gen",
+"time": 90,
+"cards": [
+{
+"type": "slide",
+"id": "rc0",
+"tag": "RECAP",
+"title": "Day 3 in four lines",
+"html": "<div class='grid'><div class='tile'><b>Syllogisms</b> — draw circles. A conclusion follows only if it is true in <i>every</i> possible drawing.</div><div class='tile'><b>Seating</b> — fix one person first, then strongest clues. Facing the centre: their left = your right on paper? (check!)</div><div class='tile'><b>Mirror images</b> — a vertical mirror swaps left ↔ right, keeps top/bottom.</div><div class='tile'><b>Data Sufficiency</b> — test I alone, then II alone, then together. Don't solve — just ask “is the answer fixed?”</div></div>"
+},
+{
+"id": "rc1",
+"tag": "RC1",
+"lv": "Easy",
+"q": "Statements: All pens are books. Some books are cups. Conclusion: Some pens are cups. Does it follow?",
+"opts": [
+{
+"t": "Follows only if all cups are books",
+"why": "added an extra statement not given"
+},
+{
+"t": "Follows",
+"why": "took ‘some books are cups’ as if it touches the pens part"
+},
+{
+"t": "Cannot be drawn as circles",
+"why": "every syllogism can be drawn"
+},
+{
+"t": "Does not follow",
+"why": ""
+}
+],
+"idea": "Draw pens inside books. Put cups touching books — can you draw it so cups miss the pens?",
+"steps": [
+{
+"g": "Picture",
+"t": "Draw a big circle BOOKS, a smaller PENS circle inside it.",
+"w": ""
+},
+{
+"g": "Picture",
+"t": "Draw CUPS overlapping BOOKS only in the part outside PENS.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Both statements are true in that drawing, but no pen is a cup → the conclusion fails in at least one drawing.",
+"w": ""
+}
+],
+"a": "Does not follow",
+"oops": "Assuming “some” overlaps the part you want.",
+"eli5": "Think of three groups of things as circles. ‘Some books are cups’ only promises SOME overlap — it might be in the part with no pens.",
+"ans": 3
+},
+{
+"id": "rc2",
+"tag": "RC2",
+"lv": "Easy",
+"q": "A, B, C, D sit in a row facing north. B is to the immediate right of A. D is at one end. C is not next to D. Who is at the other end from D?",
+"opts": [
+{
+"t": "B",
+"why": "placed B to A's left"
+},
+{
+"t": "C",
+"why": ""
+},
+{
+"t": "D",
+"why": "D is the end we started from"
+},
+{
+"t": "A",
+"why": "forgot C cannot be next to D"
+}
+],
+"idea": "Facing north, ‘right’ = right on your paper. Try D at each end.",
+"steps": [
+{
+"g": "Slow way",
+"t": "Try D at the left end: D _ _ _. C can't be in seat 2. A-B must be together (B right of A).",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "D, A, B, C → C not next to D ✓, B right of A ✓.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Try D at the right end: _ _ _ D. Seat 3 can't be C; A B must be adjacent → A B C D puts C next to D ✗; C A B D ✓ → other end is C again.",
+"w": ""
+}
+],
+"a": "C",
+"eli5": "Sit four friends in a line. Put the fussy ones first (D at an end), then fit the rest around the rules.",
+"ans": 1
+},
+{
+"id": "rc3",
+"tag": "RC3",
+"lv": "Easy",
+"q": "A clock shows 3:00. What time does its image in a vertical mirror show?",
+"fig": APT.clock(3,0,'3:00'),
+"opts": [
+{
+"t": "9:00",
+"why": ""
+},
+{
+"t": "12:15",
+"why": "swapped the hands"
+},
+{
+"t": "3:00",
+"why": "forgot the mirror swaps left/right"
+},
+{
+"t": "6:00",
+"why": "flipped top/bottom instead"
+}
+],
+"idea": "Mirror time = (12:00 − given time) mod 12 hours. If you use 11:60 subtraction, first treat 12 as 0 and normalise the result.",
+"steps": [
+{
+"g": "Picture",
+"t": "The hour hand points right (3). In a vertical mirror, right becomes left → it points at 9.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "12:00 − 3:00 = 9:00.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Minute hand at 12 stays at 12 (top stays top).",
+"w": ""
+}
+],
+"a": "9:00",
+"eli5": "Stand in front of a mirror and raise your right hand — the mirror shows a left hand. Clock hands flip left↔right the same way.",
+"ans": 0
+},
+{
+"id": "rc4",
+"tag": "RC4",
+"lv": "Easy",
+"q": "What is x? (I) x² = 16. (II) x < 0.",
+"opts": [
+{
+"t": "II alone is enough",
+"why": "many negative numbers"
+},
+{
+"t": "I alone is enough",
+"why": "x could be 4 or −4"
+},
+{
+"t": "Both together are needed",
+"why": ""
+},
+{
+"t": "Even both are not enough",
+"why": "I and II together leave only −4"
+}
+],
+"idea": "Test each statement alone: does it give exactly ONE value?",
+"steps": [
+{
+"g": "Slow way",
+"t": "I alone: x = 4 or −4 → two answers → not enough.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "II alone: any negative number → not enough.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Together: −4 only → enough.",
+"w": ""
+}
+],
+"a": "Both together are needed",
+"eli5": "Data Sufficiency asks only “can I get ONE answer?” — not what the answer is.",
+"ans": 2
+}
+]
+},
+{
+"id": "warm",
+"t": "Warm-up",
+"small": "10 minutes · basics we need today",
+"c": "gen",
+"time": 60,
+"cards": [
+{
+"id": "w1",
+"tag": "W1",
+"q": "What is the remainder when 100 is divided by 7?",
+"opts": [
+{
+"t": "3",
+"why": "computed 7×14 as 97"
+},
+{
+"t": "2",
+"why": ""
+},
+{
+"t": "1",
+"why": "used 99 instead of 100"
+},
+{
+"t": "14",
+"why": "gave the quotient, not the remainder"
+}
+],
+"idea": "Largest multiple of 7 not above 100.",
+"steps": [
+{
+"g": "Slow way",
+"t": "7 × 14 = 98.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "100 − 98 = 2.",
+"w": ""
+}
+],
+"a": "2",
+"eli5": "Remainder = what's left after making full groups. 100 sweets in bags of 7 → 14 bags, 2 sweets left.",
+"ans": 1
+},
+{
+"id": "w2",
+"tag": "W2",
+"q": "What is 18 out of 72 as a percentage?",
+"opts": [
+{
+"t": "40%",
+"why": "divided 72 by 18 and wrote ×10"
+},
+{
+"t": "4%",
+"why": "72/18 = 4"
+},
+{
+"t": "25%",
+"why": ""
+},
+{
+"t": "18%",
+"why": "used 18 as the %"
+}
+],
+"idea": "Part ÷ whole × 100.",
+"steps": [
+{
+"g": "Slow way",
+"t": "18 / 72 = 1/4.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "1/4 × 100 = 25%.",
+"w": ""
+}
+],
+"a": "25%",
+"eli5": "Percent = out of 100. 18 out of 72 is the same as 25 out of 100.",
+"ans": 2
+},
+{
+"id": "w3",
+"tag": "W3",
+"q": "A number grows from 80 to 100. What is the percentage increase?",
+"opts": [
+{
+"t": "25%",
+"why": ""
+},
+{
+"t": "125%",
+"why": "gave new ÷ old, not the increase"
+},
+{
+"t": "80%",
+"why": "divided 80 by 100"
+},
+{
+"t": "20%",
+"why": "divided the change by the NEW value 100"
+}
+],
+"idea": "% change = change ÷ ORIGINAL × 100.",
+"steps": [
+{
+"g": "Slow way",
+"t": "Change = 100 − 80 = 20.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "20 / 80 × 100 = 25%.",
+"w": "Always divide by the starting value."
+}
+],
+"a": "25%",
+"oops": "Dividing by the new value gives 20%.",
+"eli5": "Growth is always compared with where you STARTED. 80 grew by 20, and 20 is a quarter of 80.",
+"ans": 0
+}
+]
+},
+{
+"id": "clocks",
+"t": "Clocks",
+"small": "2 hours · tools then Easy → Tough",
+"c": "clo",
+"time": 180,
+"cards": [
+{
+"type": "tool",
+"id": "clo-t1",
+"tag": "CLO-TOOL 1",
+"title": "How fast does each hand move?",
+"q": "Why does the hour hand move 0.5° every minute?",
+"fig": APT.clock(3,0,'3:00 → 90°'),
+"steps": [
+{
+"g": "Decode",
+"t": "A full circle = 360°. The dial has 12 hour marks, so one hour mark = 360 ÷ 12 = 30°.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Minute hand: one full circle (360°) in 60 min → <b>6° per minute</b>.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Hour hand: one hour mark (30°) in 60 min → <b>0.5° per minute</b>.",
+"w": "It creeps slowly — at 3:30 it is halfway between 3 and 4, not on 3."
+},
+{
+"g": "Story",
+"t": "Two runners on a round track: the minute-runner does 6°/min, the hour-runner 0.5°/min. The fast one gains <b>5.5° every minute</b>.",
+"w": ""
+},
+{
+"g": "Try small",
+"t": "At 3:00: hour hand at 3 × 30 = 90°, minute hand at 0° → angle 90°.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "Minute hand: full circle 360° in 60 min → 360 ÷ 60 = 6° per min.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "Hour hand: full circle in 12 h = 720 min → 360 ÷ 720 = 0.5° per min.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "Relative speed = 6 − 0.5 = 5.5° per min (both move clockwise, so subtract).",
+"w": ""
+}
+],
+"rule": "Minute hand 6°/min · Hour hand 0.5°/min · Gap closes at 5.5°/min.",
+"eli5": "A clock is a round race track with two runners. The minute runner is fast, the hour runner is slow. Every minute the fast one gets 5.5° further ahead.",
+"try": {
+"q": "How many degrees does the hour hand move in 20 minutes?",
+"a": "20 × 0.5 = 10°."
+}
+},
+{
+"type": "tool",
+"id": "clo-t2",
+"tag": "CLO-TOOL 2",
+"title": "Angle at any time: |30H − 5.5M|",
+"q": "Where does the formula come from?",
+"fig": APT.clock(7,20,'7:20'),
+"steps": [
+{
+"g": "Slow way",
+"t": "Hour hand position at H:M = 30H + 0.5M (from 12, clockwise).",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Minute hand position = 6M.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Gap = |30H + 0.5M − 6M| = <b>|30H − 5.5M|</b>.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "We use | | because we only want the size of the gap, not which hand is ahead. The two angles between the hands add to 360°, so the smaller = the result or 360 − result.",
+"w": ""
+},
+{
+"g": "Try small",
+"t": "7:20 → |210 − 110| = 100°.",
+"w": ""
+},
+{
+"g": "Pattern",
+"t": "If the result is more than 180°, the smaller angle = 360° − result.",
+"w": "Two angles always add to 360°; tests usually want the smaller one."
+}
+],
+"rule": "Angle = |30H − 5.5M|; if > 180°, take 360° − it.",
+"eli5": "Find where each runner is (in degrees from 12), then subtract to get the gap.",
+"try": {
+"q": "Angle at 2:30?",
+"a": "|60 − 165| = 105°."
+}
+},
+{
+"type": "tool",
+"id": "clo-t3",
+"tag": "CLO-TOOL 3",
+"title": "When do hands make a given angle?",
+"q": "Between H and H+1 o'clock, how do we find every time the smaller angle is θ?",
+"steps": [
+{
+"g": "Decode",
+"t": "At H:M, directed separation = hour position − minute position = <b>30H − 5.5M</b> degrees.",
+"w": "Using a directed separation prevents us from losing a solution when one hand passes 12."
+},
+{
+"g": "Formula",
+"t": "Solve <b>30H − 5.5M = ±θ + 360k</b>, where k is an integer.",
+"w": "The ± covers either hand being ahead; 360k covers full-turn wraparound."
+},
+{
+"g": "Check",
+"t": "Keep only answers with <b>0 ≤ M &lt; 60</b> for the requested hour.",
+"w": "A negative minute or M ≥ 60 belongs outside that hour."
+},
+{
+"g": "Pattern",
+"t": "For a smaller angle 0° ≤ θ ≤ 180°, the ±θ equation already represents raw separations θ and 360° − θ.",
+"w": "This is why the complete equation is safer than using only (30H ± θ)/5.5."
+},
+{
+"g": "Try small",
+"t": "Coincide between 4 and 5: 120 − 5.5M = 0 + 360k. k = 0 gives M = 120/5.5 = 21 9/11; other k values fall outside 0–60.",
+"w": "So the time is 4:21 9/11."
+},
+{
+"g": "Proof",
+"t": "Meeting to meeting, the relative position changes by a full 360°: 360 ÷ 5.5 = 720/11 = 65 5/11 min. Therefore there are 11 meetings in 12 hours.",
+"w": ""
+},
+{
+"g": "Pattern",
+"t": "Per 12 hours: hands coincide 11 times, are opposite 11 times, and are at right angles 22 times. Per day: 22, 22 and 44.",
+"w": "They meet every 720/11 minutes, not every 60."
+}
+],
+"rule": "Complete method: 30H − 5.5M = ±θ + 360k; keep 0 ≤ M &lt; 60.",
+"eli5": "The fast hand can be ahead or behind, and either hand may have crossed 12. The ± and 360k keep every valid case.",
+"try": {
+"q": "When are the hands together between 2 and 3?",
+"a": "60/5.5 = 10 10/11 → 2:10 10/11."
+}
+},
+{
+"type": "tool",
+"id": "clo-t4",
+"tag": "CLO-TOOL 4",
+"title": "Fast and slow clocks",
+"q": "A clock gains 5 min every hour. How do we find the true time?",
+"steps": [
+{
+"g": "Decode",
+"t": "‘Gains 5 min per hour’: in 60 real minutes it shows 65 minutes.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "So shown : real = 65 : 60. If it shows 130 min, real = 130 × 60/65 = 120 min.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "A runner who takes 65 steps while you take 60 — count his steps, convert with the ratio.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Two clocks drifting apart: add their errors per hour if opposite (one gains, one loses).",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "The faulty clock runs at a steady rate, so shown time ÷ real time is always the same: 65/60.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "So real = shown × 60/65. In general, if a clock loses L minutes per real hour, real = shown × 60/(60 − L). For a 5-minute loss, use 60/55.",
+"w": ""
+}
+],
+"rule": "Real = shown × (real per hour ÷ shown per hour).",
+"eli5": "A fast clock is like a friend who counts 65 when only 60 seconds have passed. To find the real time, scale his count back down.",
+"try": {
+"q": "A clock loses 10 min per hour. It shows 5 hours have passed. Real time passed?",
+"a": "Shows 50 per 60 real → real = 300 × 60/50 = 360 min = 6 h."
+}
+},
+{
+"id": "clo-e1",
+"tag": "CLO_E1",
+"lv": "Easy",
+"q": "What is the smaller angle between the hands at 3:40?",
+"fig": APT.clock(3,40,'3:40'),
+"uses": [
+"clo-t2"
+],
+"opts": [
+{
+"t": "230°",
+"why": "gave the larger angle"
+},
+{
+"t": "110°",
+"why": "gave the hour hand's position (110°), not the angle"
+},
+{
+"t": "150°",
+"why": "ignored the hour hand's movement: |90 − 240|"
+},
+{
+"t": "130°",
+"why": ""
+}
+],
+"poll": {
+"q": "First move?",
+"o": [
+"30H − 5.5M",
+"6M only",
+"30H only",
+"Count marks"
+],
+"a": 0
+},
+"idea": "Hour hand isn't on 3 — it has moved 40 × 0.5 = 20° past 3.",
+"steps": [
+{
+"g": "Picture",
+"t": "Minute hand at 8 (240°). Hour hand 2/3 of the way from 3 to 4 (90 + 20 = 110°).",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "|30×3 − 5.5×40| = |90 − 220| = 130°.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "240 − 110 = 130° ✓ and it is less than 180°, so it is the smaller angle.",
+"w": ""
+}
+],
+"a": "130°",
+"oops": "Forgetting the hour hand moves → 150°.",
+"eli5": "At 3:40 the short hand has slid two-thirds of the way from 3 to 4 — it isn't sitting on 3.",
+"ans": 3
+},
+{
+"id": "clo-e2",
+"tag": "CLO_E2",
+"lv": "Easy",
+"q": "What is the smaller angle between the hands at 9:15?",
+"fig": APT.clock(9,15,'9:15'),
+"uses": [
+"clo-t2"
+],
+"opts": [
+{
+"t": "180°",
+"why": "placed the hour hand exactly on 9"
+},
+{
+"t": "172.5°",
+"why": ""
+},
+{
+"t": "82.5°",
+"why": "used 5.5M only"
+},
+{
+"t": "187.5°",
+"why": "took the larger side"
+}
+],
+"idea": "Formula gives more than 180°? Take 360 minus it.",
+"steps": [
+{
+"g": "Formula",
+"t": "|30×9 − 5.5×15| = |270 − 82.5| = 187.5°.",
+"w": ""
+},
+{
+"g": "Pattern",
+"t": "187.5 > 180 → smaller angle = 360 − 187.5 = 172.5°.",
+"w": ""
+},
+{
+"g": "Picture",
+"t": "Minute hand at 3, hour hand a little past 9 → just under a straight line.",
+"w": ""
+}
+],
+"a": "172.5°",
+"eli5": "The hands make two angles that add to a full circle (360°). We want the smaller one.",
+"ans": 1
+},
+{
+"id": "clo-e3",
+"tag": "CLO_E3",
+"lv": "Easy",
+"q": "How many degrees does the minute hand turn from 10:10 to 10:55, and how many does the hour hand turn?",
+"uses": [
+"clo-t1"
+],
+"opts": [
+{
+"t": "270° and 22.5°",
+"why": ""
+},
+{
+"t": "225° and 22.5°",
+"why": "used 5° per minute"
+},
+{
+"t": "270° and 45°",
+"why": "used 1° per minute for the hour hand"
+},
+{
+"t": "45° and 270°",
+"why": "swapped the hands"
+}
+],
+"idea": "45 minutes pass. Minute 6°/min, hour 0.5°/min.",
+"steps": [
+{
+"g": "Slow way",
+"t": "Time passed = 45 min.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Minute hand: 45 × 6 = 270°.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Hour hand: 45 × 0.5 = 22.5°.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Ratio 270 : 22.5 = 12 : 1 — the minute hand is always 12× faster ✓",
+"w": ""
+}
+],
+"a": "270° and 22.5°",
+"eli5": "Fast runner moves 6° a minute, slow runner 0.5° a minute. Multiply by the minutes that passed.",
+"ans": 0
+},
+{
+"id": "clo-m1",
+"tag": "CLO_M1",
+"lv": "Medium",
+"q": "At what exact time between 4 and 5 o'clock are the hands together?",
+"uses": [
+"clo-t3"
+],
+"opts": [
+{
+"t": "4:24",
+"why": "used 6° only: 120/5"
+},
+{
+"t": "4:22 2/11",
+"why": "divided by 5.5 wrongly (122/5.5)"
+},
+{
+"t": "4:20",
+"why": "assumed the hour hand stays on 4"
+},
+{
+"t": "4:21 9/11",
+"why": ""
+}
+],
+"idea": "At 4:00 the minute hand is 120° behind; it gains 5.5° per minute.",
+"steps": [
+{
+"g": "Story",
+"t": "Two runners on a round track. At 4:00 the hour-runner stands on 4 → 4 × 30 = 120° ahead of the minute-runner (on 12).",
+"w": "Both start from these positions when the clock strikes 4."
+},
+{
+"g": "Decode",
+"t": "“Hands together” = both runners at the same spot = gap 0°.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "<div class='tbl'><table><tr><th>Time</th><th>Minute hand (6°/min)</th><th>Hour hand (120° + 0.5°/min)</th><th>Gap</th></tr><tr><td>4:00</td><td>0°</td><td>120°</td><td>120°</td></tr><tr><td>4:10</td><td>60°</td><td>125°</td><td>65°</td></tr><tr><td>4:20</td><td>120°</td><td>130°</td><td>10°</td></tr><tr><td>4:22</td><td>132°</td><td>131°</td><td>−1° (passed!)</td></tr></table></div>",
+"w": "So they meet a little after 4:21."
+},
+{
+"g": "Pattern",
+"t": "Every minute the gap shrinks by 6 − 0.5 = <b>5.5°</b>. Check: 120 → 65 in 10 min = 55° = 10 × 5.5 ✓",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Minutes needed = gap ÷ 5.5 = 120 ÷ 5.5 = 1200 ÷ 55 = <b>240/11</b>.",
+"w": "Multiply top and bottom by 10 to remove the decimal, then divide by 5."
+},
+{
+"g": "Slow way",
+"t": "240 ÷ 11 = 21 remainder 9 → <b>21 9/11 minutes</b> (about 21 min 49 s).",
+"w": "A mixed number: whole part 21, leftover 9 out of 11."
+},
+{
+"g": "Check",
+"t": "Hour hand: 120 + 0.5 × 240/11 = 120 + 120/11 ≈ 130.9°. Minute hand: 6 × 240/11 = 1440/11 ≈ 130.9° → same ✓",
+"w": ""
+},
+{
+"g": "Shortcut",
+"t": "Meeting time after H o'clock = 30H × 2/11 minutes → 120 × 2/11 = 240/11 ✓",
+"w": ""
+}
+],
+"a": "4:21 9/11",
+"eli5": "At 4 o'clock the slow runner is 120° ahead. The fast runner closes 5.5° each minute. How many minutes to close 120°?",
+"ans": 3
+},
+{
+"id": "clo-m2",
+"tag": "CLO_M2",
+"lv": "Medium",
+"q": "How many times in a full day (24 hours) are the hands of a clock at right angles?",
+"uses": [
+"clo-t3"
+],
+"opts": [
+{
+"t": "44",
+"why": ""
+},
+{
+"t": "48",
+"why": "assumed twice every hour (2 × 24)"
+},
+{
+"t": "22",
+"why": "counted only 12 hours"
+},
+{
+"t": "24",
+"why": "once per hour"
+}
+],
+"idea": "Not twice every hour — some hours share a right angle.",
+"steps": [
+{
+"g": "Decode",
+"t": "Right angle = hands 90° apart, with the minute hand either ahead or behind.",
+"w": ""
+},
+{
+"g": "Try small",
+"t": "Watch one lap starting at 12:00 (hands together). Gap grows 5.5°/min.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "<div class='tbl'><table><tr><th>Gap reached</th><th>Meaning</th><th>Time</th></tr><tr><td>90°</td><td>right angle (minute ahead)</td><td>12:16 4/11</td></tr><tr><td>180°</td><td>opposite</td><td>12:32 8/11</td></tr><tr><td>270°</td><td>right angle (minute 90° behind)</td><td>12:49 1/11</td></tr><tr><td>360°</td><td>together again</td><td>1:05 5/11</td></tr></table></div>",
+"w": "Each time = gap ÷ 5.5."
+},
+{
+"g": "Pattern",
+"t": "Between one meeting and the next, there are exactly <b>2</b> right angles (at 90° and 270°).",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Meetings come every 360 ÷ 5.5 = 65 5/11 min, so in 12 h (720 min): 720 ÷ 65 5/11 = <b>11</b> laps.",
+"w": "Not 12 — the hands meet less often than once an hour."
+},
+{
+"g": "Formula",
+"t": "12 h → 11 × 2 = 22 right angles. 24 h → <b>44</b>.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "Why not 48 (2 per hour × 24)? The right angle at exactly 3:00 is shared by the 2–3 and 3–4 hours; same at 9:00. That removes 2 per 12 h → 4 per day: 48 − 4 = 44 ✓",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Same logic: opposite 22 times a day, together 22 times a day.",
+"w": ""
+}
+],
+"a": "44",
+"eli5": "In 12 hours the hands meet 11 times. Between two meetings they make a right angle twice.",
+"ans": 0
+},
+{
+"id": "clo-m3",
+"tag": "CLO_M3",
+"lv": "Medium",
+"q": "At what time between 2 and 3 o'clock do the hands point in opposite directions?",
+"uses": [
+"clo-t3"
+],
+"opts": [
+{
+"t": "2:40",
+"why": "ignored the hour hand's movement: (60+180)/6"
+},
+{
+"t": "2:45",
+"why": "assumed 180° at quarter to"
+},
+{
+"t": "2:10 10/11",
+"why": "that is when they coincide (θ = 0°)"
+},
+{
+"t": "2:43 7/11",
+"why": ""
+}
+],
+"idea": "Minute hand must gain 60° (to catch up) + 180° (to get opposite).",
+"steps": [
+{
+"g": "Story",
+"t": "At 2:00 the hour-runner is 2 × 30 = 60° ahead of the minute-runner.",
+"w": ""
+},
+{
+"g": "Decode",
+"t": "Opposite = 180° apart. Minute hand can't be 180° <i>behind</i> (gap is only 60°), so it must catch up and then get 180° <i>ahead</i>.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Gain needed = 60° (catch up) + 180° (go ahead) = <b>240°</b>.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Minutes = 240 ÷ 5.5 = 480/11 = <b>43 7/11</b>.",
+"w": "480 ÷ 11 = 43 remainder 7."
+},
+{
+"g": "Picture",
+"t": "At 2:43 the hour hand is a bit past 2 (~81.8°) and the minute hand is between 8 and 9 (~261.8°) → a straight line through the centre.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Angle formula: |30 × 2 − 5.5 × 480/11| = |60 − 240| = 180° ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "2:40 is the trap: it assumes the hour hand stays on 2. In 43 min it moves 21.8°.",
+"w": ""
+}
+],
+"a": "2:43 7/11",
+"eli5": "To point opposite, the minute hand must first catch up (60°), then run half a lap ahead (180°).",
+"ans": 3
+},
+{
+"id": "clo-h1",
+"tag": "CLO_H1",
+"lv": "Hard",
+"q": "Between 5 and 6 o'clock, at which two times are the hands at right angles?",
+"uses": [
+"clo-t3"
+],
+"opts": [
+{
+"t": "5:15 and 5:45",
+"why": "assumed right angles at quarter past/to"
+},
+{
+"t": "5:10 10/11 only",
+"why": "forgot the ‘ahead’ case"
+},
+{
+"t": "5:10 10/11 and 5:43 7/11",
+"why": ""
+},
+{
+"t": "5:43 7/11 and 6:16 4/11",
+"why": "second time is outside 5–6"
+}
+],
+"idea": "Two cases: minute hand 90° behind, and 90° ahead.",
+"steps": [
+{
+"g": "Story",
+"t": "At 5:00 the hour-runner is 5 × 30 = 150° ahead of the minute-runner.",
+"w": ""
+},
+{
+"g": "Decode",
+"t": "Right angle = 90° apart. Two ways: minute hand 90° BEHIND (still chasing) or 90° AHEAD (after passing).",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Case 1 (behind): gap must shrink from 150° to 90° → gain 60°.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "M = 60 ÷ 5.5 = 120/11 = <b>10 10/11</b> → 5:10 10/11.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Case 2 (ahead): gain 150° to catch up + 90° more = 240°.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "M = 240 ÷ 5.5 = 480/11 = <b>43 7/11</b> → 5:43 7/11.",
+"w": ""
+},
+{
+"g": "Picture",
+"t": "5:10 → minute hand near 2, hour hand just past 5 (3 marks = 90°). 5:43 → minute hand near 9, hour hand near 6 (3 marks again).",
+"w": ""
+},
+{
+"g": "Check",
+"t": "5:10 10/11: |150 − 5.5 × 120/11| = |150 − 60| = 90° ✓. 5:43 7/11: |150 − 240| = 90° ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "5:15 and 5:45 assume the hour hand sits still on 5.",
+"w": ""
+}
+],
+"a": "5:10 10/11 and 5:43 7/11",
+"eli5": "A right angle can happen twice in an hour: once before the minute hand passes, once after.",
+"ans": 2
+},
+{
+"id": "clo-h2",
+"tag": "CLO_H2",
+"lv": "Hard",
+"q": "A clock is set right at 8:00 AM. It gains 5 minutes every hour. What is the true time when this clock shows 4:00 PM the same day?",
+"uses": [
+"clo-t4"
+],
+"opts": [
+{
+"t": "3:25 PM",
+"why": "subtracted 5 min × 7 hours = 35 min"
+},
+{
+"t": "3:23 1/13 PM",
+"why": ""
+},
+{
+"t": "4:40 PM",
+"why": "added the gain instead of removing it"
+},
+{
+"t": "3:20 PM",
+"why": "subtracted 5 min × 8 hours = 40 min"
+}
+],
+"idea": "Shown 65 min = real 60 min.",
+"steps": [
+{
+"g": "Decode",
+"t": "Gains 5 min per hour → in 60 real minutes it SHOWS 65 minutes. It runs ahead.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "A friend who walks 65 steps while you walk 60. When he has walked 480 steps, you have walked fewer.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Shown time passed: 8 AM → 4 PM = 8 h = <b>480 min</b>.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Real = shown × 60/65 = 480 × 12/13 = 5760/13 = <b>443 1/13 min</b>.",
+"w": "60/65 simplifies to 12/13."
+},
+{
+"g": "Slow way",
+"t": "443 1/13 min = 7 h 23 1/13 min.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "8:00 AM + 7 h 23 1/13 min = <b>3:23 1/13 PM</b>.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Real 443 1/13 min = 7.385 h → gains 5 × 7.385 ≈ 36.9 min → shows 443.1 + 36.9 = 480 ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "“8 hours × 5 = 40 min → 3:20” counts the clock's hours, not real hours — the clock's 8 hours are only 7.38 real hours.",
+"w": ""
+}
+],
+"a": "3:23 1/13 PM",
+"oops": "Subtracting 40 min uses ‘clock hours’, not real hours.",
+"eli5": "The fast clock shows 65 minutes for every 60 real minutes. Shrink its 8 hours back to real hours.",
+"ans": 1
+},
+{
+"id": "clo-h3",
+"tag": "CLO_H3",
+"lv": "Hard",
+"q": "In a faulty clock the hands coincide every 64 minutes (true time). How much does the clock gain in a day?",
+"uses": [
+"clo-t3",
+"clo-t4"
+],
+"opts": [
+{
+"t": "32 8/11 min",
+"why": ""
+},
+{
+"t": "24 min",
+"why": "assumed 1 min per hour × 24"
+},
+{
+"t": "22 1/2 min",
+"why": "used 65 − 64 = 1 min per meeting"
+},
+{
+"t": "1 5/11 min",
+"why": "gave the gain per 64 minutes, not per day"
+}
+],
+"idea": "A correct clock's hands meet every 65 5/11 min. This clock's hands do that ‘clock work’ in only 64 real min.",
+"steps": [
+{
+"g": "Decode",
+"t": "A CORRECT clock's hands meet every 360 ÷ 5.5 = <b>65 5/11 min</b> (Tool 3).",
+"w": ""
+},
+{
+"g": "Story",
+"t": "The hands of this clock complete that same ‘meeting lap’ in only 64 real minutes → the clock is running fast.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "So in 64 real minutes the clock SHOWS 65 5/11 minutes.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Gain per 64 real minutes = 65 5/11 − 64 = <b>1 5/11 = 16/11 min</b>.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Number of 64-minute blocks in a day = 1440 ÷ 64 = <b>22.5</b>.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Gain per day = 16/11 × 22.5 = 360/11 = <b>32 8/11 min</b>.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Ratio check: shown/real = (720/11)/64 = 45/44 → in 1440 real min it shows 1440 × 45/44 = 1472.7 → gain 32.7 ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "Meeting every 64 < 65 5/11 means FAST, not slow. Never use 60 as the normal meeting time.",
+"w": ""
+}
+],
+"a": "32 8/11 min",
+"eli5": "In a correct clock the hands meet every 65 5/11 minutes. Here they meet sooner, so this clock is running fast.",
+"ans": 0
+},
+{
+"id": "clo-x1",
+"tag": "CLO_T1",
+"lv": "Tough",
+"q": "A watch set right at 9:00 AM Monday loses 15 minutes every 24 hours (uniformly). What is the true time when it shows 6:00 PM on Wednesday?",
+"uses": [
+"clo-t4"
+],
+"opts": [
+{
+"t": "5:24 PM Wednesday",
+"why": "subtracted instead of adding"
+},
+{
+"t": "6:36 PM Wednesday",
+"why": ""
+},
+{
+"t": "6:15 PM Wednesday",
+"why": "added only one day's 15 min"
+},
+{
+"t": "6:00 PM Wednesday",
+"why": "assumed the watch shows true time"
+}
+],
+"idea": "It shows 1425 min while 1440 real min pass.",
+"steps": [
+{
+"g": "Decode",
+"t": "Loses 15 min per 24 h → in 1440 real min it SHOWS 1425 min. It falls behind.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Shown time passed: Mon 9 AM → Wed 6 PM = 2 days + 9 h = 57 h = <b>3420 min</b>.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Real = 3420 × 1440/1425 = 3420 × 96/95 = <b>3456 min</b>.",
+"w": "1440/1425 simplifies to 96/95; 3420 ÷ 95 = 36."
+},
+{
+"g": "Slow way",
+"t": "3456 min = 57 h 36 min.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Mon 9:00 AM + 57 h 36 min = <b>Wed 6:36 PM</b>.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "A slow watch is like a lazy friend: when it says 6:00, the real time is already later.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "In 3456 real min it loses 3456 × 15/1440 = 36 min → shows 3456 − 36 = 3420 ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "Adding only 15 min ignores that 2.4 days passed (2.4 × 15 = 36).",
+"w": ""
+}
+],
+"a": "6:36 PM Wednesday",
+"oops": "A losing watch is BEHIND, so true time is later than shown.",
+"eli5": "A slow watch falls behind 15 minutes a day. After 2.4 days it is 36 minutes behind.",
+"ans": 1
+},
+{
+"id": "clo-x2",
+"tag": "CLO_T2",
+"lv": "Tough",
+"q": "Between 3 and 4 o'clock, at what time are the two hands equally far from the 12 mark, on opposite sides of it?",
+"uses": [
+"clo-t1"
+],
+"opts": [
+{
+"t": "3:16 4/11",
+"why": "found when the hands coincide instead"
+},
+{
+"t": "3:45",
+"why": "assumed the minute hand mirrors the 3 exactly (at 9)"
+},
+{
+"t": "3:41 7/13",
+"why": ""
+},
+{
+"t": "3:41 7/11",
+"why": "used 5.5 instead of 6.5 for the combined speed"
+}
+],
+"idea": "Measure both hands from 12: hour hand clockwise, minute hand anticlockwise. They must be equal.",
+"steps": [
+{
+"g": "Decode",
+"t": "Measure from 12. Hour hand goes clockwise: 90 + 0.5M degrees. Minute hand at 6M clockwise → its distance from 12 going ANTICLOCKWISE is 360 − 6M.",
+"w": ""
+},
+{
+"g": "Picture",
+"t": "Imagine a mirror standing on the 12–6 line: the minute hand must be the mirror image of the hour hand.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Equal distances: 90 + 0.5M = 360 − 6M.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "6M + 0.5M = 360 − 90 → 6.5M = 270.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "M = 270 ÷ 6.5 = 540/13 = <b>41 7/13</b> → 3:41 7/13.",
+"w": "540 ÷ 13 = 41 remainder 7."
+},
+{
+"g": "Story",
+"t": "Here the hands move TOWARD each other around the 12 (like two people walking toward a meeting point), so their speeds ADD: 6 + 0.5 = 6.5, not 5.5.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Hour hand 90 + 20.77 = 110.77°. Minute hand 6 × 41.54 = 249.23° → 360 − 249.23 = 110.77° ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "3:45 forgets the hour hand has moved off 3; 41 7/11 uses the chasing speed 5.5.",
+"w": ""
+}
+],
+"a": "3:41 7/13",
+"eli5": "Put a mirror along the 12–6 line. The two hands must be mirror images, so they walk TOWARD each other: speeds add.",
+"ans": 2
+},
+{
+"id": "clo-x3",
+"tag": "CLO_T3",
+"lv": "Tough",
+"q": "The hands are at right angles at exactly 3:00. When is the NEXT time they are at right angles?",
+"uses": [
+"clo-t3"
+],
+"opts": [
+{
+"t": "3:32 8/11",
+"why": ""
+},
+{
+"t": "4:05 5/11",
+"why": "jumped to the next hour's first right angle"
+},
+{
+"t": "3:49 1/11",
+"why": "aimed for 180° instead of 90° ahead"
+},
+{
+"t": "3:30",
+"why": "assumed half an hour later"
+}
+],
+"idea": "At 3:00 the minute hand is 90° behind. Next: it must pass the hour hand and get 90° AHEAD.",
+"steps": [
+{
+"g": "Decode",
+"t": "At 3:00 the minute hand is 90° BEHIND the hour hand — that is the first right angle.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "For the NEXT right angle, the minute runner must close the 90° gap AND pull 90° ahead: total gain 180°.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "M = 180 ÷ 5.5 = 360/11 = <b>32 8/11</b> → 3:32 8/11.",
+"w": ""
+},
+{
+"g": "Picture",
+"t": "At 3:32 the minute hand is just past 6, the hour hand just past 3 — three marks apart.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "|90 − 5.5 × 360/11| = |90 − 180| = 90° ✓",
+"w": ""
+},
+{
+"g": "Pattern",
+"t": "Right angles come every 180 ÷ 5.5 = 32 8/11 min — handy for “how many right angles” questions.",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "3:30 is not a right angle: |90 − 165| = 75°.",
+"w": ""
+}
+],
+"a": "3:32 8/11",
+"eli5": "Right now the fast runner is 90° behind. For the next right angle it must get 90° ahead: 180° to make up.",
+"ans": 0
+},
+{
+"id": "clo-x4",
+"tag": "CLO_T4",
+"lv": "Tough",
+"q": "A clock gains 3 minutes every hour. It is set right at 12:00 noon. When this clock shows 3:00 PM the same day, what is the actual (smaller) angle between the hands of a CORRECT clock at that moment?",
+"fig": APT.clock(3,0,'Fast clock shows 3:00'),
+"uses": [
+"clo-t2",
+"clo-t4"
+],
+"opts": [
+{
+"t": "139.5°",
+"why": "subtracted 3 × 3 = 9 min to get 2:51"
+},
+{
+"t": "222 6/7°",
+"why": "gave the larger angle"
+},
+{
+"t": "137 1/7°",
+"why": ""
+},
+{
+"t": "90°",
+"why": "used the angle on the fast clock (3:00)"
+}
+],
+"idea": "Two jobs: (1) find the true time, (2) find the angle at that true time.",
+"eli5": "The fast clock is like a friend who always says it's later than it really is. First work out the real time, then look at a correct clock at that real time.",
+"steps": [
+{
+"g": "Decode",
+"t": "Gains 3 min per hour → in 60 real minutes it SHOWS 63 minutes.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Shown time passed: 12:00 → 3:00 = 180 min.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Real time passed = 180 × 60/63 = 180 × 20/21 = 3600/21 = <b>171 3/7 min</b>.",
+"w": "60/63 simplifies to 20/21."
+},
+{
+"g": "Slow way",
+"t": "True time = 12:00 + 171 3/7 min = <b>2:51 3/7</b>.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Angle = |30 × 2 − 5.5 × 51 3/7| = |60 − 282 6/7| = 222 6/7°.",
+"w": "5.5 × 360/7 = 1980/7 = 282 6/7."
+},
+{
+"g": "Slow way",
+"t": "More than 180° → smaller angle = 360 − 222 6/7 = <b>137 1/7°</b>.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Hour hand at 2:51 3/7 = 60 + 0.5 × 51.43 ≈ 85.7°; minute hand = 6 × 51.43 ≈ 308.6° → difference 222.9° → smaller 137.1° ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "Subtracting 9 min uses clock hours; the clock's 3 hours are only 2.857 real hours.",
+"w": ""
+}
+],
+"a": "137 1/7°",
+"oops": "Forgetting to convert to real time, or giving the larger angle.",
+"ans": 2
+},
+{
+"type": "bug",
+"id": "clo-bug",
+"tag": "Spot the Bug",
+"q": "Attempt: “At 6:30 the hour hand is on 6 and the minute hand is on 6, so the angle is 0°.”",
+"idea": "Where is the hour hand at 6:30 really?",
+"steps": [
+{
+"g": "Fix",
+"t": "First wrong step: ‘hour hand on 6’. It has moved 30 × 0.5 = 15°.",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "Hour hand = 180 + 15 = 195°; minute hand = 180°. Angle = |195 − 180| = 15°.",
+"w": ""
+}
+],
+"a": "Flawed → 15°",
+"eli5": "At 6:30 the short hand is halfway between 6 and 7, not on 6."
+},
+{
+"type": "key",
+"id": "key-clo",
+"tag": "KEY-CLO",
+"title": "Clock rule",
+"steps": [
+{
+"g": "",
+"t": "Minute hand 6°/min, hour hand 0.5°/min; the gap changes 5.5°/min — angle = |30H − 5.5M|.",
+"w": ""
+}
+]
+}
+]
+},
+{
+"id": "calendar",
+"t": "Calendar",
+"small": "2 hours · tools then Easy → Tough",
+"c": "cal",
+"time": 180,
+"cards": [
+{
+"type": "tool",
+"id": "cal-t1",
+"tag": "CAL-TOOL 1",
+"title": "Odd days: only the leftover matters",
+"q": "Why does 15 Aug 2025 (Friday) make 15 Aug 2026 a Saturday?",
+"steps": [
+{
+"g": "Decode",
+"t": "Weekdays repeat every 7 days. Full weeks don't change the weekday — only the <b>leftover days</b> (called <b>odd days</b>) do.",
+"w": ""
+},
+{
+"g": "Try small",
+"t": "9 days after Monday = 1 week + 2 → Monday + 2 = Wednesday.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Normal year = 365 days = 52 weeks + 1 → shifts the weekday by 1.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Leap year = 366 days = 52 weeks + 2 → shifts by 2.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "A 7-seat merry-go-round: spin it 365 seats and you end up 1 seat further on.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "15 Aug 2025 → 15 Aug 2026 crosses Feb 2026 (28 days, not leap) → +1 → Friday + 1 = Saturday.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "365 = 7 × 52 + 1 → after 52 full weeks, 1 day is left over.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "366 = 7 × 52 + 2 → 2 days left over.",
+"w": ""
+}
+],
+"rule": "Odd days = days mod 7. Normal year +1, leap year +2.",
+"eli5": "Weekdays go round in a circle of 7. After full weeks you're back where you started; only the leftover days move you.",
+"try": {
+"q": "1 Jan 2025 is Wednesday. What is 1 Jan 2026?",
+"a": "2025 is not leap → +1 → Thursday."
+}
+},
+{
+"type": "tool",
+"id": "cal-t2",
+"tag": "CAL-TOOL 2",
+"title": "Leap year rules and century odd days",
+"q": "Is 1900 a leap year? Why is 2000 one?",
+"steps": [
+{
+"g": "Decode",
+"t": "Leap if divisible by 4 — BUT century years (ending 00) must be divisible by 400.",
+"w": ""
+},
+{
+"g": "Try small",
+"t": "2024 ✓ (÷4). 1900 ✗ (century, not ÷400). 2000 ✓ (÷400). 2100 ✗.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "100 years = 76 normal + 24 leap → odd days = 76×1 + 24×2 = 124 → 124 mod 7 = <b>5</b>.",
+"w": ""
+},
+{
+"g": "Pattern",
+"t": "Measured cumulatively from the start of a Gregorian 400-year cycle: 100 years → 5, 200 → 10 mod 7 = 3, 300 → 15 mod 7 = 1, and 400 years → 20 + 1 (the 400th year is leap) = 21 → <b>0</b>.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "Earth takes about 365.2425 days to go round the Sun. Adding a leap day every 4 years gives 365.25 — slightly too much.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "Skipping the leap day in 3 out of every 4 century years removes that excess: 365 + 1/4 − 3/400 = 365.2425 ✓",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "100 years: 100 ÷ 4 = 25 multiples of 4, minus the century (not leap) = 24 leap years, 76 normal → 24×2 + 76 = 124 = 7 × 17 + 5 → 5.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Month odd days (non-leap): Jan 3, Feb 0, Mar 3, Apr 2, May 3, Jun 2, Jul 3, Aug 3, Sep 2, Oct 3, Nov 2, Dec 3. (Feb = 1 in a leap year.)",
+"w": "31 days = 3 odd, 30 days = 2, 28 days = 0."
+}
+],
+"rule": "Century leap only if ÷400. From the start of a 400-year Gregorian cycle: 100 y → 5, 200 → 3, 300 → 1, 400 → 0 odd days.",
+"eli5": "Every 4th year gets an extra day (29 Feb). Century years are special: only every 4th century gets it.",
+"try": {
+"q": "Odd days in 200 years?",
+"a": "2 × 5 = 10 → 10 mod 7 = 3."
+}
+},
+{
+"type": "tool",
+"id": "cal-t3",
+"tag": "CAL-TOOL 3",
+"title": "Weekday of any date (from 1 Jan, year 1)",
+"q": "How do we find the weekday of 26 January 1950?",
+"steps": [
+{
+"g": "Decode",
+"t": "Count total odd days from the start of year 1 up to the date. 0 = Sunday, 1 = Monday, … 6 = Saturday.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "1600 years → 0. 300 years → 1. Next 49 years: 12 leap + 37 normal → 24 + 37 = 61 → 61 mod 7 = 5.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Jan 1950 up to the 26th: 26 → 26 mod 7 = 5.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Total = 0 + 1 + 5 + 5 = 11 → 11 mod 7 = 4 → <b>Thursday</b>.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Republic Day 1950 was a Thursday ✓ (known date).",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "1 January of year 1 was a Monday. Counting that day as 1 odd day gives 1 → Monday, so the code 0 = Sunday, 1 = Monday … works.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "Adding odd days up to and including the date tells us how far we've moved from that start.",
+"w": ""
+}
+],
+"rule": "Total odd days from year 1 → mod 7 → 0 = Sunday.",
+"eli5": "Count every leftover day from the very first day ever, then see where you land on the 7-day circle.",
+"try": {
+"q": "Odd days in 49 years (with 12 leap years)?",
+"a": "12×2 + 37×1 = 61 → 61 mod 7 = 5."
+}
+},
+{
+"type": "tool",
+"id": "cal-t4",
+"tag": "CAL-TOOL 4",
+"title": "When does a calendar repeat?",
+"q": "Two years share a calendar when…",
+"steps": [
+{
+"g": "Decode",
+"t": "Same starting weekday AND same type (both leap or both normal).",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "From 2023 (normal, starts Sunday), add odd days year by year until the total is a multiple of 7 and the year type matches.",
+"w": ""
+},
+{
+"g": "Pattern",
+"t": "Usually: normal year after a leap year → +6 or +11; leap year → +28.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "If 1 January falls on the same weekday, every date up to 28 Feb falls on the same weekday too.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "From 1 March on, dates match only if both years have the same February length — hence ‘same leap type’.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Always verify by counting — the century rule (2100!) can break the pattern.",
+"w": ""
+}
+],
+"rule": "Same first weekday + same leap type → same calendar.",
+"eli5": "Two years look identical if they start on the same weekday and both have (or both don't have) 29 Feb."
+},
+{
+"id": "cal-e1",
+"tag": "CAL_E1",
+"lv": "Easy",
+"q": "15 August 2025 is a Friday. What day is 15 August 2026?",
+"uses": [
+"cal-t1"
+],
+"opts": [
+{
+"t": "Saturday",
+"why": ""
+},
+{
+"t": "Thursday",
+"why": "went backwards"
+},
+{
+"t": "Friday",
+"why": "forgot the leftover day"
+},
+{
+"t": "Sunday",
+"why": "treated 2026 as a leap year (+2)"
+}
+],
+"idea": "One year forward. Does the stretch include a 29 February?",
+"steps": [
+{
+"g": "Slow way",
+"t": "Aug 2025 → Aug 2026 contains Feb 2026 (28 days).",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "365 days → 1 odd day.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Friday + 1 = Saturday.",
+"w": ""
+}
+],
+"a": "Saturday",
+"eli5": "One normal year = 52 weeks + 1 day. So the same date next year moves one weekday forward.",
+"ans": 0
+},
+{
+"id": "cal-e2",
+"tag": "CAL_E2",
+"lv": "Easy",
+"q": "In the first 300 years of a Gregorian 400-year cycle, how many odd days are there?",
+"uses": [
+"cal-t2"
+],
+"opts": [
+{
+"t": "5",
+"why": "gave 100 years' value"
+},
+{
+"t": "1",
+"why": ""
+},
+{
+"t": "15",
+"why": "didn't divide by 7"
+},
+{
+"t": "0",
+"why": "gave 400 years' value"
+}
+],
+"idea": "Count leap and normal years in the first 300 years of the 400-year cycle.",
+"steps": [
+{
+"g": "Slow way",
+"t": "In years 1–300, leap years are multiples of 4 except 100, 200 and 300: 75 − 3 = <b>72 leap years</b>.",
+"w": "Year 400 is outside this 300-year block."
+},
+{
+"g": "Slow way",
+"t": "Normal years = 300 − 72 = <b>228</b>.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Odd-day count = 72×2 + 228×1 = 372; 372 mod 7 = <b>1</b>.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Cumulative cycle table: 100→5, 200→3, 300→1 ✓",
+"w": ""
+}
+],
+"a": "1",
+"eli5": "The first 300 years contain 72 leap years and 228 normal years. Their leftover days total 372, which is two days short of 53 full weeks: remainder 1.",
+"ans": 1
+},
+{
+"id": "cal-e3",
+"tag": "CAL_E3",
+"lv": "Easy",
+"q": "Which one of these is a leap year?",
+"uses": [
+"cal-t2"
+],
+"opts": [
+{
+"t": "1900",
+"why": "forgot the century rule"
+},
+{
+"t": "2026",
+"why": "not divisible by 4"
+},
+{
+"t": "2100",
+"why": "forgot the century rule"
+},
+{
+"t": "2000",
+"why": ""
+}
+],
+"idea": "Century years need ÷400.",
+"steps": [
+{
+"g": "Slow way",
+"t": "1900 ÷ 400 ✗, 2100 ÷ 400 ✗, 2026 ÷ 4 ✗.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "2000 ÷ 400 = 5 ✓.",
+"w": ""
+}
+],
+"a": "2000",
+"eli5": "A century year is a leap year only if 400 divides it.",
+"ans": 3
+},
+{
+"id": "cal-m1",
+"tag": "CAL_M1",
+"lv": "Medium",
+"q": "What day of the week was 26 January 1950?",
+"uses": [
+"cal-t3"
+],
+"opts": [
+{
+"t": "Thursday",
+"why": ""
+},
+{
+"t": "Saturday",
+"why": "counted 300 years as 3 odd days instead of 1"
+},
+{
+"t": "Wednesday",
+"why": "forgot the 300-year odd day"
+},
+{
+"t": "Friday",
+"why": "counted 13 leap years in 1901–1949 (1900 is not leap)"
+}
+],
+"idea": "Up to 1949: 1600 → 0, 300 → 1, then 49 years.",
+"steps": [
+{
+"g": "Decode",
+"t": "Count odd days from 1 Jan of year 1 up to the date. Then 0 = Sun, 1 = Mon, 2 = Tue, 3 = Wed, 4 = Thu, 5 = Fri, 6 = Sat.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Split: 1949 complete years + 26 days of January 1950. And 1949 = 1600 + 300 + 49.",
+"w": "Use big blocks we already know from Tool 2."
+},
+{
+"g": "Slow way",
+"t": "1600 years = 4 × 400 → <b>0</b> odd days.",
+"w": "Every 400 years is exactly whole weeks."
+},
+{
+"g": "Slow way",
+"t": "300 years → 3 × 5 = 15 → 15 − 14 = <b>1</b>.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "1901–1949: leap years 1904, 1908 … 1948 → (1948 − 1904) ÷ 4 + 1 = <b>12</b>; normal years 49 − 12 = 37. Odd days = 12 × 2 + 37 = 61 → 61 − 56 = <b>5</b>.",
+"w": "Count the leap years carefully — 1900 is NOT one."
+},
+{
+"g": "Slow way",
+"t": "26 days of January → 26 − 21 = <b>5</b>.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Total = 0 + 1 + 5 + 5 = 11 → 11 − 7 = 4 → <b>Thursday</b>.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Second route: 1 Jan 1950 was a Sunday. 26 Jan is 25 days later = 3 weeks + 4 → Sunday + 4 = Thursday ✓",
+"w": ""
+}
+],
+"a": "Thursday",
+"eli5": "Break 1949 years into big blocks we already know (1600, 300, 49), then add the January days.",
+"ans": 0
+},
+{
+"id": "cal-m2",
+"tag": "CAL_M2",
+"lv": "Medium",
+"q": "1 March of a year is a Monday. The next year is a leap year. What day is 1 March of the next year?",
+"uses": [
+"cal-t1"
+],
+"opts": [
+{
+"t": "Tuesday",
+"why": "ignored that the new 29 Feb falls inside the stretch"
+},
+{
+"t": "Monday",
+"why": "forgot to shift"
+},
+{
+"t": "Wednesday",
+"why": ""
+},
+{
+"t": "Thursday",
+"why": "added 3"
+}
+],
+"idea": "1 Mar → 1 Mar crosses February of the NEXT year.",
+"steps": [
+{
+"g": "Picture",
+"t": "Draw the timeline: 1 Mar (this year) → … → 28 Feb, 29 Feb (next year) → 1 Mar (next year).",
+"w": ""
+},
+{
+"g": "Decode",
+"t": "Which February sits inside the stretch? This year's February is BEFORE the start. Next year's February is INSIDE.",
+"w": "The leap day only counts if 29 Feb lies between the two dates."
+},
+{
+"g": "Slow way",
+"t": "Next year is leap → its February has 29 days → the stretch is 366 days.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "366 = 52 × 7 + 2 → <b>2</b> odd days.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Monday + 2 = <b>Wednesday</b>.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "Contrast: 1 Jan → 1 Jan of the next year would contain THIS year's February instead. So always ask “which 29 Feb is inside my stretch?”",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Real example: 1 Mar 2023 = Wednesday, 1 Mar 2024 = Friday → +2 ✓ (2024 is leap).",
+"w": ""
+}
+],
+"a": "Wednesday",
+"oops": "The leap day matters only if 29 Feb lies inside the stretch.",
+"eli5": "Only count a 29 Feb if it lies BETWEEN the two dates.",
+"ans": 2
+},
+{
+"id": "cal-m3",
+"tag": "CAL_M3",
+"lv": "Medium",
+"q": "Which year will have exactly the same calendar as 2023?",
+"uses": [
+"cal-t4"
+],
+"opts": [
+{
+"t": "2029",
+"why": "stopped at +6 without checking the leap years in between"
+},
+{
+"t": "2034",
+"why": ""
+},
+{
+"t": "2028",
+"why": "2028 is a leap year"
+},
+{
+"t": "2051",
+"why": "added 28"
+}
+],
+"idea": "2023: normal year, starts on Sunday. Add odd days until the total is 0 mod 7.",
+"steps": [
+{
+"g": "Decode",
+"t": "Same calendar needs BOTH: (1) 1 January on the same weekday, (2) same type — both normal or both leap.",
+"w": ""
+},
+{
+"g": "Decode",
+"t": "Why both? A leap year has 29 Feb, which shifts every date from March onward.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "<div class='tbl'><table><tr><th>Year</th><th>Odd days</th><th>Running total (mod 7)</th></tr><tr><td>2023</td><td>1</td><td>1</td></tr><tr><td>2024 (leap)</td><td>2</td><td>3</td></tr><tr><td>2025</td><td>1</td><td>4</td></tr><tr><td>2026</td><td>1</td><td>5</td></tr><tr><td>2027</td><td>1</td><td>6</td></tr><tr><td>2028 (leap)</td><td>2</td><td>1</td></tr><tr><td>2029</td><td>1</td><td>2</td></tr><tr><td>2030</td><td>1</td><td>3</td></tr><tr><td>2031</td><td>1</td><td>4</td></tr><tr><td>2032 (leap)</td><td>2</td><td>6</td></tr><tr><td>2033</td><td>1</td><td>0 ✓</td></tr></table></div>",
+"w": "Running total after a year = how far the NEXT year's 1 Jan has shifted."
+},
+{
+"g": "Pattern",
+"t": "Total becomes 0 after 2033 → 1 Jan 2034 is on the same weekday as 1 Jan 2023 (Sunday).",
+"w": ""
+},
+{
+"g": "Check",
+"t": "2034 is not divisible by 4 → normal, like 2023 ✓",
+"w": ""
+},
+{
+"g": "Shortcut",
+"t": "Rule of thumb: a year that is 2nd or 3rd after a leap year repeats after 11 years; the 1st after a leap year repeats after 6. 2023 is 3rd after 2020 → 2023 + 11 = 2034 ✓",
+"w": "Always confirm with the table — century years can break the rule."
+},
+{
+"g": "Fix",
+"t": "2029 is the trap: 2023 + 6 only works for the year just after a leap year.",
+"w": ""
+}
+],
+"a": "2034",
+"eli5": "Keep adding each year's leftover days until you've gone round the 7-day circle exactly.",
+"ans": 1
+},
+{
+"id": "cal-h1",
+"tag": "CAL_H1",
+"lv": "Hard",
+"q": "How many Mondays are there in the year 2028?",
+"uses": [
+"cal-t2"
+],
+"opts": [
+{
+"t": "52",
+"why": ""
+},
+{
+"t": "54",
+"why": "added both extra days"
+},
+{
+"t": "51",
+"why": "subtracted the extra days"
+},
+{
+"t": "53",
+"why": "assumed a leap year always has 53 Mondays"
+}
+],
+"idea": "2028 is leap (366 = 52 weeks + 2). Which two weekdays get 53? 1 Jan 2028 is Saturday.",
+"steps": [
+{
+"g": "Decode",
+"t": "Is 2028 leap? 2028 ÷ 4 = 507 ✓ → 366 days.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "366 = 52 × 7 + 2 → every weekday appears 52 times, plus 2 extra days.",
+"w": ""
+},
+{
+"g": "Decode",
+"t": "The 2 extra days are the first two weekdays of the year (days 365 and 366 repeat days 1 and 2).",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "1 Jan 2028 is Saturday → extra days are Saturday and Sunday → those occur 53 times.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Monday is not one of them → <b>52 Mondays</b>.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "52 full weeks is like 52 complete rounds of a 7-seat game; only the 2 people who start get an extra turn.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Find 1 Jan 2028 from 2024 (Monday): 2024 +2, 2025 +1, 2026 +1, 2027 +1 → +5 → Saturday ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "“Leap year → 53 of every day” is false; only 2 weekdays get the extra one.",
+"w": ""
+}
+],
+"a": "52",
+"eli5": "366 days = 52 weeks + 2 days. Only the first two weekdays of the year get a 53rd turn.",
+"ans": 0
+},
+{
+"id": "cal-h2",
+"tag": "CAL_H2",
+"lv": "Hard",
+"q": "Today is Tuesday. What day will it be after 3¹⁰⁰ days?",
+"opts": [
+{
+"t": "Wednesday",
+"why": "took 3¹⁰⁰ mod 7 as 1"
+},
+{
+"t": "Tuesday",
+"why": "assumed it's a multiple of 7"
+},
+{
+"t": "Saturday",
+"why": ""
+},
+{
+"t": "Friday",
+"why": "used 3 mod 7 = 3 only"
+}
+],
+"idea": "Only 3¹⁰⁰ mod 7 matters. Find the pattern of powers of 3 mod 7.",
+"steps": [
+{
+"g": "Decode",
+"t": "Only 3¹⁰⁰ mod 7 matters (full weeks don't change the weekday).",
+"w": ""
+},
+{
+"g": "Try small",
+"t": "Remainders of powers of 3 when divided by 7:<div class='tbl'><table><tr><th>Power</th><th>3¹</th><th>3²</th><th>3³</th><th>3⁴</th><th>3⁵</th><th>3⁶</th><th>3⁷</th></tr><tr><td>Value</td><td>3</td><td>9</td><td>27</td><td>81</td><td>243</td><td>729</td><td>2187</td></tr><tr><td>÷7 remainder</td><td>3</td><td>2</td><td>6</td><td>4</td><td>5</td><td>1</td><td>3</td></tr></table></div>",
+"w": ""
+},
+{
+"g": "Pattern",
+"t": "At 3⁶ the remainder is 1 → the cycle restarts. The remainders repeat every 6 powers.",
+"w": "Multiplying by something with remainder 1 is like multiplying by 1."
+},
+{
+"g": "Slow way",
+"t": "100 ÷ 6 = 16 remainder 4 → 3¹⁰⁰ behaves like 3⁴ → remainder <b>4</b>.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Tuesday + 4 = <b>Saturday</b>.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "Like a clock with 7 hours: you only care where the hand stops, not how many laps it ran.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "3⁹⁶ = (3⁶)¹⁶ → remainder 1; 3¹⁰⁰ = 3⁹⁶ × 3⁴ → 1 × 4 = 4 ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "“3 mod 7 = 3, so +3” ignores the power.",
+"w": ""
+}
+],
+"a": "Saturday",
+"eli5": "Powers of 3 leave remainders 3, 2, 6, 4, 5, 1 when divided by 7, then repeat. Find where 100 lands in that cycle.",
+"ans": 2
+},
+{
+"id": "cal-h3",
+"tag": "CAL_H3",
+"lv": "Hard",
+"q": "A 31-day month begins on a Wednesday. Which weekdays occur 5 times in it?",
+"opts": [
+{
+"t": "Wednesday only",
+"why": "forgot 31 = 28 + 3"
+},
+{
+"t": "Friday, Saturday, Sunday",
+"why": "counted from the end"
+},
+{
+"t": "Wednesday, Thursday",
+"why": "used a 30-day month"
+},
+{
+"t": "Wednesday, Thursday, Friday",
+"why": ""
+}
+],
+"idea": "31 = 4 weeks + 3 extra days. The extra days are the first three days.",
+"steps": [
+{
+"g": "Decode",
+"t": "31 days = 4 weeks (28) + 3 extra days.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Days 1–28: every weekday exactly 4 times.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Days 29, 30, 31 are 28 days after days 1, 2, 3 → same weekdays: Wed, Thu, Fri.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Those three weekdays occur <b>5</b> times: Wednesday, Thursday, Friday.",
+"w": ""
+},
+{
+"g": "Picture",
+"t": "<div class='tbl'><table><tr><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th><th>Mon</th><th>Tue</th></tr><tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>29</td><td>30</td><td>31</td><td></td><td></td><td></td><td></td></tr></table></div>",
+"w": ""
+},
+{
+"g": "Check",
+"t": "5 + 5 + 5 + 4 × 4 = 31 ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "For a 30-day month only 2 weekdays get 5; for February (28) none.",
+"w": ""
+}
+],
+"a": "Wednesday, Thursday, Friday",
+"eli5": "31 days = 4 full weeks + 3 extra days. Those 3 extra weekdays come 5 times.",
+"ans": 3
+},
+{
+"id": "cal-x1",
+"tag": "CAL_T1",
+"lv": "Tough",
+"q": "Which year will have the same calendar as 2024?",
+"uses": [
+"cal-t4"
+],
+"opts": [
+{
+"t": "2052",
+"why": ""
+},
+{
+"t": "2048",
+"why": "added 24 years"
+},
+{
+"t": "2030",
+"why": "ignored that it must also be leap"
+},
+{
+"t": "2035",
+"why": "2035 is not leap"
+}
+],
+"idea": "Must be a leap year AND start on the same weekday (Monday).",
+"steps": [
+{
+"g": "Decode",
+"t": "2024 is a leap year starting Monday. We need another LEAP year starting Monday.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Each 4-year block (1 leap + 3 normal) shifts by 2 + 1 + 1 + 1 = <b>5</b> odd days.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "<div class='tbl'><table><tr><th>Leap year</th><th>Shift from 2024</th><th>1 Jan weekday</th></tr><tr><td>2028</td><td>5</td><td>Saturday</td></tr><tr><td>2032</td><td>10 → 3</td><td>Thursday</td></tr><tr><td>2036</td><td>15 → 1</td><td>Tuesday</td></tr><tr><td>2040</td><td>20 → 6</td><td>Sunday</td></tr><tr><td>2044</td><td>25 → 4</td><td>Friday</td></tr><tr><td>2048</td><td>30 → 2</td><td>Wednesday</td></tr><tr><td>2052</td><td>35 → 0</td><td>Monday ✓</td></tr></table></div>",
+"w": ""
+},
+{
+"g": "Pattern",
+"t": "5 × k must be a multiple of 7 → k = 7 → 28 years.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "No century year (like 2100) lies between 2024 and 2052, so the 28-year rule is safe.",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "2030 or 2035 start on Monday? Doesn't matter — they aren't leap years.",
+"w": ""
+}
+],
+"a": "2052",
+"eli5": "Every 4 years the calendar slides 5 days. After 7 such slides (28 years) it's back to the start.",
+"ans": 0
+},
+{
+"id": "cal-x2",
+"tag": "CAL_T2",
+"lv": "Tough",
+"q": "1 January 2026 is a Thursday. How many times does the 13th of a month fall on a Friday in 2026?",
+"uses": [
+"cal-t1",
+"cal-t2"
+],
+"opts": [
+{
+"t": "2",
+"why": "treated 2026 as a leap year"
+},
+{
+"t": "3",
+"why": ""
+},
+{
+"t": "4",
+"why": "also counted January"
+},
+{
+"t": "1",
+"why": "assumed it happens at most once a year"
+}
+],
+"idea": "Find the weekday of 13 January, then shift month by month using each month's odd days.",
+"steps": [
+{
+"g": "Decode",
+"t": "13 Jan = 1 Jan + 12 days → 12 mod 7 = 5 → Thursday + 5 = <b>Tuesday</b>.",
+"w": ""
+},
+{
+"g": "Decode",
+"t": "Friday is Tuesday + 3. So we need months whose 13th is shifted by <b>3</b> from January's 13th.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Each month shifts the next month's 13th by that month's odd days (Jan 3, Feb 0, Mar 3, Apr 2, May 3, Jun 2, Jul 3, Aug 3, Sep 2, Oct 3, Nov 2; 2026 is not leap).",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "<div class='tbl'><table><tr><th>Month</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th></tr><tr><td>Shift</td><td>0</td><td>3</td><td>3</td><td>6</td><td>1</td><td>4</td><td>6</td><td>2</td><td>5</td><td>0</td><td>3</td><td>5</td></tr></table></div>",
+"w": "Running total of the previous months' odd days, mod 7."
+},
+{
+"g": "Pattern",
+"t": "Shift 3 appears in Feb, Mar, Nov → <b>3</b> Friday-13ths.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "Feb has 0 odd days, so March copies February exactly — that's why they come as a pair.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "13 Feb 2026 = 13 Jan + 31 days → +3 → Friday ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "If 2026 were leap, Feb would add 1 and the answer changes to 2 — always check the leap year.",
+"w": ""
+}
+],
+"a": "3 (February, March, November)",
+"eli5": "Find the weekday of 13 January, then slide month by month by each month's leftover days.",
+"ans": 1
+},
+{
+"id": "cal-x3",
+"tag": "CAL_T3",
+"lv": "Tough",
+"q": "A meeting happens every 10 days. The 1st meeting is on Monday 1 January 2029. On what day and date is the 20th meeting?",
+"opts": [
+{
+"t": "Wednesday, 10 July 2029",
+"why": "added 2 odd days"
+},
+{
+"t": "Tuesday, 9 July 2029",
+"why": "counted June as 31 days"
+},
+{
+"t": "Tuesday, 10 July 2029",
+"why": ""
+},
+{
+"t": "Friday, 20 July 2029",
+"why": "used 20 gaps (200 days) instead of 19"
+}
+],
+"idea": "20th meeting = 19 gaps after the first.",
+"steps": [
+{
+"g": "Decode",
+"t": "Meetings every 10 days, starting with meeting 1 on 1 Jan 2029 (Monday).",
+"w": ""
+},
+{
+"g": "Story",
+"t": "Fence-post: 2 meetings → 1 gap; 20 meetings → <b>19 gaps</b>.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Days after 1 Jan = 19 × 10 = 190.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "190 mod 7 = 190 − 189 = 1 → Monday + 1 = <b>Tuesday</b>.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Date: Jan 31 + Feb 28 + Mar 31 + Apr 30 + May 31 + Jun 30 = 181 days takes us to 1 July (day 182 counting 1 Jan as day 1).",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "1 Jan + 190 days = day 191 of the year → 191 − 181 = <b>10 July</b>.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Day 191: 191 − 1 = 190 days after 1 Jan ✓; 2029 not leap ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "20 × 10 = 200 days uses 20 gaps → 20 July and the wrong weekday.",
+"w": ""
+}
+],
+"a": "Tuesday, 10 July 2029",
+"oops": "Using 20 gaps instead of 19.",
+"eli5": "20 posts in a fence have only 19 gaps between them. 20 meetings → 19 gaps of 10 days.",
+"ans": 2
+},
+{
+"id": "cal-x4",
+"tag": "CAL_T4",
+"lv": "Tough",
+"q": "Which of the following weekdays can never be the last day of a century?",
+"uses": [
+"cal-t2",
+"cal-t3"
+],
+"opts": [
+{
+"t": "Wednesday",
+"why": "Wednesday happens: 31 Dec 2200 (200 years → 3)"
+},
+{
+"t": "Friday",
+"why": "Friday happens: 31 Dec 2100 (100 years → 5)"
+},
+{
+"t": "Monday",
+"why": "Monday happens: 31 Dec 2300 (300 years → 1 odd day)"
+},
+{
+"t": "Tuesday",
+"why": ""
+}
+],
+"idea": "The last day of a century = total odd days in 100, 200, 300 or 400 years.",
+"eli5": "Every century ends after a fixed number of ‘leftover days’. There are only four kinds of century endings, so only four weekdays are possible.",
+"steps": [
+{
+"g": "Decode",
+"t": "The last day of the first 100 years has weekday = odd days in 100 years (0 = Sun, 1 = Mon …). Same for 200, 300, 400.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "From Tool 2: 100 years → 5, 200 → 3, 300 → 1, 400 → 0.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Weekdays: 5 = Friday, 3 = Wednesday, 1 = Monday, 0 = Sunday.",
+"w": ""
+},
+{
+"g": "Pattern",
+"t": "After 400 years the pattern repeats (400 years = 0 odd days), so these are the ONLY four possibilities.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Never: Tuesday, Thursday, Saturday. Among the options → <b>Tuesday</b>.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Real calendar: 31 Dec 2000 Sunday, 2100 Friday, 2200 Wednesday, 2300 Monday ✓",
+"w": ""
+}
+],
+"a": "Tuesday",
+"oops": "Thinking any weekday is possible.",
+"ans": 3
+},
+{
+"type": "bug",
+"id": "cal-bug",
+"tag": "Spot the Bug",
+"q": "Attempt: “1900 is divisible by 4, so it is a leap year and has 366 days.”",
+"idea": "Century years need one more test.",
+"steps": [
+{
+"g": "Fix",
+"t": "First wrong step: applying only ÷4 to a century year.",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "1900 ÷ 400 is not whole → not leap → 365 days.",
+"w": ""
+}
+],
+"a": "Flawed → 1900 is not a leap year",
+"eli5": "1900 ends in 00, so it needs the 400 test — and fails it."
+},
+{
+"type": "key",
+"id": "key-cal",
+"tag": "KEY-CAL",
+"title": "Calendar rule",
+"steps": [
+{
+"g": "",
+"t": "Only odd days (days mod 7) move the weekday: normal year +1, leap year +2; century leap only if ÷400.",
+"w": ""
+}
+]
+}
+]
+},
+{
+"id": "di",
+"t": "Data Interpretation",
+"small": "2 hours · tools then Easy → Tough",
+"c": "di",
+"time": 180,
+"cards": [
+{
+"type": "tool",
+"id": "di-t1",
+"tag": "DI-TOOL 1",
+"title": "Read before you calculate",
+"q": "What should you read first on any table or chart?",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"fig": APT.bars(['CSE','ECE','EEE','MECH'],[{name:'2022',color:'#0f766e',vals:[120,90,60,40]},{name:'2023',color:'#7c3aed',vals:[150,99,54,50]},{name:'2024',color:'#c2410c',vals:[180,108,72,45]}],200,0,'Placement offers by branch'),
+"steps": [
+{
+"g": "Decode",
+"t": "Title (what is counted), units (offers, ₹ lakh, %), rows/columns or axes, legend (which colour = which year).",
+"w": ""
+},
+{
+"g": "Decode",
+"t": "Axis start: does the y-axis start at 0? If not, bar heights mislead.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "A chart is a witness statement — check who, what and the units before believing it.",
+"w": ""
+},
+{
+"g": "Try small",
+"t": "In 2023, how many ECE offers? Row ECE, column 2023 → 99.",
+"w": ""
+}
+],
+"rule": "Title → units → labels → axis start → THEN calculate.",
+"eli5": "Before using a chart, read its labels like reading a question twice — what is counted, in what units, and where does the scale start?"
+},
+{
+"type": "tool",
+"id": "di-t2",
+"tag": "DI-TOOL 2",
+"title": "Percent of total, % change, percentage points",
+"q": "Three different ‘percentages’ — which is which?",
+"steps": [
+{
+"g": "Formula",
+"t": "<b>Share</b> = part ÷ total × 100. (CSE's share of 2024 offers.)",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "Call the old value 100%. The new value is (new ÷ old) × 100%.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "Increase = that − 100% = (new − old) ÷ old × 100%. That's why we always divide by the OLD value.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "<b>% change</b> = (new − old) ÷ old × 100. (Growth of CSE.)",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "<b>Percentage points</b> = difference between two percentages. 40% → 45% is +5 points but +12.5%.",
+"w": ""
+},
+{
+"g": "Try small",
+"t": "80 → 100: change 20, % change 20/80 = 25%.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "Your marks went from 40% to 45%: you improved by 5 points, and by 12.5% of your old score.",
+"w": ""
+}
+],
+"rule": "Share uses the total; % change uses the OLD value; points subtract percentages.",
+"eli5": "Share = your slice of the whole pizza. % change = how much your own slice grew compared with before. Points = simply subtract two percentages.",
+"try": {
+"q": "A share rises from 20% to 25%. Points change? % change?",
+"a": "+5 points; 5/20 = +25%."
+}
+},
+{
+"type": "tool",
+"id": "di-t3",
+"tag": "DI-TOOL 3",
+"title": "Weighted averages",
+"q": "Why isn't the average of averages correct?",
+"steps": [
+{
+"g": "Try small",
+"t": "10 students averaged 6, 30 students averaged 8. Average of averages = 7. Wrong!",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Total = 10×6 + 30×8 = 300 marks over 40 students = 7.5.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "A bigger group pulls the average harder — like more people on one side of a seesaw.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "Weighted average = Σ(count × value) ÷ Σ(count).",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "Average = total ÷ count, so total of a group = count × its average.",
+"w": ""
+},
+{
+"g": "Proof",
+"t": "Combined average = (n₁a₁ + n₂a₂ + …) ÷ (n₁ + n₂ + …). The simple average (a₁ + a₂)/2 is right only when n₁ = n₂.",
+"w": ""
+}
+],
+"rule": "Multiply each value by its count, add, divide by total count.",
+"eli5": "A big group counts more. Mixing 10 students and 30 students isn't 50-50.",
+"try": {
+"q": "20 items at ₹5 and 5 items at ₹10. Average price?",
+"a": "(100 + 50) ÷ 25 = ₹6."
+}
+},
+{
+"id": "di-e1",
+"tag": "DI_E1",
+"lv": "Easy",
+"q": "What is the total number of offers in 2024?",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"uses": [
+"di-t1"
+],
+"opts": [
+{
+"t": "353",
+"why": "added the 2023 column"
+},
+{
+"t": "415",
+"why": "added MECH as 55"
+},
+{
+"t": "405",
+"why": ""
+},
+{
+"t": "395",
+"why": "misread EEE 2024 as 62"
+}
+],
+"idea": "Add the 2024 column.",
+"steps": [
+{
+"g": "Slow way",
+"t": "180 + 108 + 72 + 45.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "180 + 108 = 288; 72 + 45 = 117; 288 + 117 = 405.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Add in another order: 45 + 72 + 108 + 180 = 405 ✓",
+"w": ""
+}
+],
+"a": "405",
+"eli5": "Add the four numbers in the 2024 column.",
+"ans": 2
+},
+{
+"id": "di-e2",
+"tag": "DI_E2",
+"lv": "Easy",
+"q": "What percentage of 2024 offers came from CSE? (one decimal)",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"uses": [
+"di-t2"
+],
+"opts": [
+{
+"t": "42.5%",
+"why": "used the 2023 share"
+},
+{
+"t": "44.4%",
+"why": ""
+},
+{
+"t": "18.0%",
+"why": "used 180 ÷ 1000"
+},
+{
+"t": "50.0%",
+"why": "CSE growth 2022→24, not its share"
+}
+],
+"idea": "Share = CSE 2024 ÷ total 2024.",
+"steps": [
+{
+"g": "Slow way",
+"t": "Total 2024 = 405 (DI_E1).",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "180 ÷ 405 × 100 = 44.44…%.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "180/405 = 4/9 ≈ 0.444 ✓",
+"w": ""
+}
+],
+"a": "44.4%",
+"eli5": "CSE's offers out of all offers, turned into ‘out of 100’.",
+"ans": 1
+},
+{
+"id": "di-e3",
+"tag": "DI_E3",
+"lv": "Easy",
+"q": "What is the ratio of ECE offers to EEE offers in 2022?",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"uses": [
+"di-t1"
+],
+"opts": [
+{
+"t": "3 : 2",
+"why": ""
+},
+{
+"t": "11 : 6",
+"why": "used 2023 values (99 : 54)"
+},
+{
+"t": "3 : 1",
+"why": "used ECE : MECH"
+},
+{
+"t": "2 : 3",
+"why": "reversed the order asked"
+}
+],
+"idea": "ECE 2022 : EEE 2022, then simplify.",
+"steps": [
+{
+"g": "Slow way",
+"t": "90 : 60.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Divide by 30 → 3 : 2.",
+"w": ""
+}
+],
+"a": "3 : 2",
+"eli5": "Ratio = compare two numbers by dividing both by the same thing until they're small.",
+"ans": 0
+},
+{
+"id": "di-m1",
+"tag": "DI_M1",
+"lv": "Medium",
+"q": "By what percentage did CSE offers grow from 2022 to 2024?",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"fig": APT.bars(['CSE','ECE','EEE','MECH'],[{name:'2022',color:'#0f766e',vals:[120,90,60,40]},{name:'2023',color:'#7c3aed',vals:[150,99,54,50]},{name:'2024',color:'#c2410c',vals:[180,108,72,45]}],200,0,'Placement offers by branch'),
+"uses": [
+"di-t2"
+],
+"opts": [
+{
+"t": "20%",
+"why": "used only 2023 → 2024"
+},
+{
+"t": "33.3%",
+"why": "divided the change by the 2024 value"
+},
+{
+"t": "50%",
+"why": ""
+},
+{
+"t": "60 offers",
+"why": "gave the change, not the %"
+}
+],
+"idea": "% change uses the OLD value (2022).",
+"steps": [
+{
+"g": "Decode",
+"t": "“Grew by what percentage” = % change. Base = the STARTING year, 2022.",
+"w": ""
+},
+{
+"g": "Picture",
+"t": "On the chart, CSE goes 120 → 180. The extra piece on top is 60.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "A ticket price rises from ₹120 to ₹180. You compare the ₹60 rise with what it used to cost (₹120).",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Change = 180 − 120 = <b>60</b>.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "% change = 60 ÷ 120 × 100 = <b>50%</b>.",
+"w": ""
+},
+{
+"g": "Shortcut",
+"t": "New ÷ old = 180 ÷ 120 = 1.5 → 1.5 − 1 = 0.5 = 50%.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "120 + 50% of 120 = 120 + 60 = 180 ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "60 ÷ 180 = 33.3% divides by the NEW value — the most common DI trap.",
+"w": ""
+}
+],
+"a": "50%",
+"eli5": "Grew from 120 to 180: the extra 60 is half of where it started → 50%.",
+"ans": 2
+},
+{
+"id": "di-m2",
+"tag": "DI_M2",
+"lv": "Medium",
+"q": "Which branch had the highest percentage growth from 2023 to 2024?",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"fig": APT.bars(['CSE','ECE','EEE','MECH'],[{name:'2022',color:'#0f766e',vals:[120,90,60,40]},{name:'2023',color:'#7c3aed',vals:[150,99,54,50]},{name:'2024',color:'#c2410c',vals:[180,108,72,45]}],200,0,'Placement offers by branch'),
+"uses": [
+"di-t2"
+],
+"opts": [
+{
+"t": "EEE",
+"why": ""
+},
+{
+"t": "MECH",
+"why": "misread the direction (it fell)"
+},
+{
+"t": "ECE",
+"why": "picked steady growth"
+},
+{
+"t": "CSE",
+"why": "picked the biggest change in NUMBER (+30)"
+}
+],
+"idea": "Compute each % change from 2023.",
+"steps": [
+{
+"g": "Decode",
+"t": "Find each branch's % growth 2023 → 2024, base = 2023. Then pick the largest.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "<div class='tbl'><table><tr><th>Branch</th><th>2023</th><th>2024</th><th>Change</th><th>% change</th></tr><tr><td>CSE</td><td>150</td><td>180</td><td>+30</td><td>30/150 = 20%</td></tr><tr><td>ECE</td><td>99</td><td>108</td><td>+9</td><td>9/99 ≈ 9.1%</td></tr><tr><td>EEE</td><td>54</td><td>72</td><td>+18</td><td>18/54 ≈ 33.3%</td></tr><tr><td>MECH</td><td>50</td><td>45</td><td>−5</td><td>−5/50 = −10%</td></tr></table></div>",
+"w": ""
+},
+{
+"g": "Shortcut",
+"t": "As fractions: 1/5, 1/11, 1/3, −1/10. Biggest is 1/3 → <b>EEE</b>.",
+"w": "Fractions are faster to compare than decimals."
+},
+{
+"g": "Picture",
+"t": "On the chart, EEE dips in 2023 and jumps in 2024 — a small bar growing a lot.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "A ₹54 pocket-money rising by ₹18 is a bigger jump for that student than ₹150 rising by ₹30.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "54 × 4/3 = 72 ✓ (a 1/3 increase).",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "CSE has the biggest NUMBER change (+30) but not the biggest %.",
+"w": ""
+}
+],
+"a": "EEE",
+"oops": "Biggest number change ≠ biggest % change.",
+"eli5": "A small number growing a bit can be a bigger % jump than a big number growing a lot.",
+"ans": 0
+},
+{
+"id": "di-m3",
+"tag": "DI_M3",
+"lv": "Medium",
+"q": "What is the average number of ECE offers per year over the three years?",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"uses": [
+"di-t1"
+],
+"opts": [
+{
+"t": "297",
+"why": "gave the total, not the average"
+},
+{
+"t": "108",
+"why": "took the last year"
+},
+{
+"t": "94.5",
+"why": "averaged only 2022 and 2023"
+},
+{
+"t": "99",
+"why": ""
+}
+],
+"idea": "Add three years, divide by 3.",
+"steps": [
+{
+"g": "Decode",
+"t": "Average = total ÷ number of values.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "90 + 99 + 108 = 297.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "297 ÷ 3 = <b>99</b>.",
+"w": ""
+},
+{
+"g": "Picture",
+"t": "Balance: 90 is 9 below 99, 108 is 9 above 99 → they cancel, so 99 is the centre.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "Three friends have 90, 99 and 108 chocolates and share equally → 99 each.",
+"w": ""
+},
+{
+"g": "Shortcut",
+"t": "When numbers go up in equal steps (+9, +9), the average is the middle one.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "99 × 3 = 297 ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "297 is the TOTAL, not the average.",
+"w": ""
+}
+],
+"a": "99",
+"eli5": "Share equally among three years.",
+"ans": 3
+},
+{
+"id": "di-h1",
+"tag": "DI_H1",
+"lv": "Hard",
+"q": "If CSE offers keep growing at the same yearly rate as 2023→2024 for two more years, about how many CSE offers will there be in 2026?",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"uses": [
+"di-t2"
+],
+"opts": [
+{
+"t": "216",
+"why": "grew only one year"
+},
+{
+"t": "259",
+"why": ""
+},
+{
+"t": "270",
+"why": "used the 2022→24 growth (×1.5)"
+},
+{
+"t": "252",
+"why": "added 20% of 180 twice (simple growth)"
+}
+],
+"idea": "Growth 2023→24 = 20%. Compound it twice — like Day 1 CI!",
+"steps": [
+{
+"g": "Decode",
+"t": "“Same yearly rate as 2023→2024”: find that rate first.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Rate = (180 − 150) ÷ 150 = 30/150 = <b>20%</b>.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "Day 1 snowball: each year's growth is on the NEW, bigger number.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "2025: 180 + 20% of 180 = 180 + 36 = 216.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "2026: 216 + 20% of 216 = 216 + 43.2 = 259.2 ≈ <b>259</b>.",
+"w": ""
+},
+{
+"g": "Shortcut",
+"t": "AB tool from Day 1: 20 + 20 + (20×20)/100 = 44% → 180 × 1.44 = 259.2 ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "180 + 36 + 36 = 252 is simple growth (forgets growth on growth).",
+"w": ""
+}
+],
+"a": "259",
+"eli5": "Growth on growth, like Day 1's snowball: the second 20% is on a bigger number.",
+"ans": 1
+},
+{
+"id": "di-h2",
+"tag": "DI_H2",
+"lv": "Hard",
+"q": "In 2024 the average packages were: CSE ₹8 lakh, ECE ₹6 lakh, EEE ₹5 lakh, MECH ₹4 lakh. What is the average package of all 2024 offers? (two decimals)",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"uses": [
+"di-t3"
+],
+"opts": [
+{
+"t": "₹6.49 lakh",
+"why": ""
+},
+{
+"t": "₹6.41 lakh",
+"why": "weighted with the 2023 offer counts"
+},
+{
+"t": "₹5.75 lakh",
+"why": "averaged the four packages without weights"
+},
+{
+"t": "₹6.80 lakh",
+"why": "left MECH out of both totals"
+}
+],
+"idea": "Weight each package by its number of offers.",
+"steps": [
+{
+"g": "Decode",
+"t": "Average package of ALL offers → each branch counts as many times as it has offers (weighted average, Tool 3).",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "<div class='tbl'><table><tr><th>Branch</th><th>Offers</th><th>Package (₹ lakh)</th><th>Offers × Package</th></tr><tr><td>CSE</td><td>180</td><td>8</td><td>1440</td></tr><tr><td>ECE</td><td>108</td><td>6</td><td>648</td></tr><tr><td>EEE</td><td>72</td><td>5</td><td>360</td></tr><tr><td>MECH</td><td>45</td><td>4</td><td>180</td></tr><tr><td>Total</td><td>405</td><td></td><td>2628</td></tr></table></div>",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "2628 ÷ 405 = <b>6.49</b> (₹ lakh).",
+"w": ""
+},
+{
+"g": "Story",
+"t": "If every student put their package in one pot and shared equally, each gets ₹6.49 lakh.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Answer must lie between 4 and 8, closer to 8 because CSE is the biggest group ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "(8 + 6 + 5 + 4) ÷ 4 = 5.75 treats 45 MECH students like 180 CSE students.",
+"w": ""
+}
+],
+"a": "₹6.49 lakh",
+"eli5": "Bigger groups pull the average more. Multiply each package by how many people got it.",
+"ans": 0
+},
+{
+"id": "di-h3",
+"tag": "DI_H3",
+"lv": "Hard",
+"q": "By how many percentage points did CSE's share of total offers rise from 2022 to 2023? (two decimals)",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"uses": [
+"di-t2"
+],
+"opts": [
+{
+"t": "25.00 points",
+"why": "gave CSE's own growth (120 → 150)"
+},
+{
+"t": "9.77 points",
+"why": "used % change of the share"
+},
+{
+"t": "30 points",
+"why": "gave the change in number"
+},
+{
+"t": "3.78 points",
+"why": ""
+}
+],
+"idea": "Two shares, then subtract.",
+"steps": [
+{
+"g": "Decode",
+"t": "Percentage points = difference between two percentages.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "2022 total = 120 + 90 + 60 + 40 = 310 → CSE share = 120/310 = <b>38.71%</b>.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "2023 total = 150 + 99 + 54 + 50 = 353 → CSE share = 150/353 = <b>42.49%</b>.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "42.49 − 38.71 = <b>3.78 points</b>.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "Exam: 38.71% → 42.49% is “3.78 marks better”, not “9.77% better”.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "CSE grew 25% while the total grew 43/310 ≈ 13.9% → CSE's share must rise ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "9.77 is the % change of the share (3.78/38.71) — a different question.",
+"w": ""
+}
+],
+"a": "3.78 points",
+"eli5": "Find CSE's slice of the pizza in both years, then subtract.",
+"ans": 3
+},
+{
+"id": "di-x1",
+"tag": "DI_T1",
+"lv": "Tough",
+"q": "In 2024 the number of students was: CSE 240, ECE 180, EEE 120, MECH 90. What is the overall placement rate (offers ÷ students) for 2024? (two decimals)",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"uses": [
+"di-t3"
+],
+"opts": [
+{
+"t": "64.29%",
+"why": ""
+},
+{
+"t": "61.25%",
+"why": "averaged the four branch rates (75, 60, 60, 50)"
+},
+{
+"t": "155.56%",
+"why": "divided students by offers"
+},
+{
+"t": "75.00%",
+"why": "gave CSE's rate"
+}
+],
+"idea": "Overall rate = total offers ÷ total students — not the average of rates.",
+"steps": [
+{
+"g": "Decode",
+"t": "Overall rate = total offers ÷ total students. Not the average of four branch rates.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Total students = 240 + 180 + 120 + 90 = <b>630</b>.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Total offers (2024) = <b>405</b>.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "405 ÷ 630 = 9/14 = 0.6429 → <b>64.29%</b>.",
+"w": "Both divisible by 45."
+},
+{
+"g": "Slow way",
+"t": "Branch rates: CSE 180/240 = 75%, ECE 60%, EEE 60%, MECH 50% → simple average 61.25% (wrong).",
+"w": ""
+},
+{
+"g": "Story",
+"t": "CSE has the most students AND the best rate, so it pulls the overall rate above the simple average.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "0.75×240 + 0.6×180 + 0.6×120 + 0.5×90 = 180 + 108 + 72 + 45 = 405 ✓",
+"w": ""
+}
+],
+"a": "64.29%",
+"eli5": "Put all students in one room and all offers in one pile. Divide.",
+"ans": 0
+},
+{
+"id": "di-x2",
+"tag": "DI_T2",
+"lv": "Tough",
+"q": "In 2025, compared with 2024: CSE offers rise 25%, ECE rise by 1/9, EEE fall by 1/6, MECH rise 20%. By what percentage does the TOTAL number of offers change? (two decimals)",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"uses": [
+"di-t2",
+"di-t3"
+],
+"opts": [
+{
+"t": "+54 offers",
+"why": "gave the change in number, not %"
+},
+{
+"t": "+13.33%",
+"why": ""
+},
+{
+"t": "+9.86%",
+"why": "averaged the four % changes without weights"
+},
+{
+"t": "+11.76%",
+"why": "divided the change by the new total 459"
+}
+],
+"idea": "Change in total ÷ old total. Work branch by branch in numbers, not percentages.",
+"steps": [
+{
+"g": "Decode",
+"t": "Turn every % into NUMBERS first, then compare totals.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "<div class='tbl'><table><tr><th>Branch</th><th>2024</th><th>Change</th><th>2025</th></tr><tr><td>CSE</td><td>180</td><td>+25% = +45</td><td>225</td></tr><tr><td>ECE</td><td>108</td><td>+1/9 = +12</td><td>120</td></tr><tr><td>EEE</td><td>72</td><td>−1/6 = −12</td><td>60</td></tr><tr><td>MECH</td><td>45</td><td>+20% = +9</td><td>54</td></tr><tr><td>Total</td><td>405</td><td>+54</td><td>459</td></tr></table></div>",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "% change = 54 ÷ 405 × 100 = <b>13.33%</b>.",
+"w": "54/405 = 2/15."
+},
+{
+"g": "Story",
+"t": "Big branches move the total more: CSE's +25% on 180 adds 45 offers, MECH's +20% on 45 adds only 9.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "405 × 1.1333 = 459 ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "Averaging the four rates (≈ 9.86%) ignores branch sizes; dividing by 459 uses the new total.",
+"w": ""
+}
+],
+"a": "+13.33%",
+"eli5": "Turn every % into real numbers first, then add them up.",
+"ans": 1
+},
+{
+"id": "di-x3",
+"tag": "DI_T3",
+"lv": "Tough",
+"q": "On this chart, the MECH 2023 bar looks about twice as tall as the MECH 2022 bar. What was the actual percentage increase?",
+"fig": APT.bars(['MECH'],[{name:'2022',color:'#0f766e',vals:[40]},{name:'2023',color:'#7c3aed',vals:[50]}],60,30,'Truncated axis chart'),
+"uses": [
+"di-t1"
+],
+"opts": [
+{
+"t": "100%",
+"why": "trusted the bar heights"
+},
+{
+"t": "10%",
+"why": "gave the change in offers as a %"
+},
+{
+"t": "25%",
+"why": ""
+},
+{
+"t": "20%",
+"why": "divided by the new value"
+}
+],
+"idea": "Check where the y-axis starts!",
+"steps": [
+{
+"g": "Decode",
+"t": "Read the axis: it starts at <b>30</b>, not 0.",
+"w": ""
+},
+{
+"g": "Picture",
+"t": "Bar heights show only the part above 30: 2022 → 40 − 30 = 10 units tall, 2023 → 50 − 30 = 20 units tall. So 2023 LOOKS twice as big.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "Actual values: 40 → 50. Change = 10.",
+"w": ""
+},
+{
+"g": "Formula",
+"t": "% change = 10 ÷ 40 = <b>25%</b>.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "Two people photographed with their legs cut off — the taller one looks twice as tall.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "40 × 1.25 = 50 ✓",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "Always check the axis start before comparing heights.",
+"w": ""
+}
+],
+"a": "25%",
+"oops": "Reading bar height as value when the axis doesn't start at 0.",
+"eli5": "If the bottom of a chart is cut off, bars look more different than they are.",
+"ans": 2
+},
+{
+"id": "di-x4",
+"tag": "DI_T4",
+"lv": "Tough",
+"q": "From 2022 to 2024, which branch's SHARE of total offers fell by the most percentage points?",
+"html": "<p><b>Data set (used for all DI questions):</b> Placement offers at a college.</p><div class='tbl'><table><tr><th>Branch</th><th>2022</th><th>2023</th><th>2024</th></tr><tr><td>CSE</td><td>120</td><td>150</td><td>180</td></tr><tr><td>ECE</td><td>90</td><td>99</td><td>108</td></tr><tr><td>EEE</td><td>60</td><td>54</td><td>72</td></tr><tr><td>MECH</td><td>40</td><td>50</td><td>45</td></tr></table></div>",
+"uses": [
+"di-t2"
+],
+"opts": [
+{
+"t": "EEE",
+"why": "looked only at the 2023 dip"
+},
+{
+"t": "MECH",
+"why": "picked the lowest growth rate (12.5%), but its share is small so it falls fewer points"
+},
+{
+"t": "CSE",
+"why": "CSE's share actually ROSE"
+},
+{
+"t": "ECE",
+"why": ""
+}
+],
+"idea": "Share = branch ÷ total for each year. Compare the two shares in points.",
+"eli5": "Imagine the offers are a pizza. Each branch gets a slice. The pizza grew, so even a branch that got more offers can end up with a smaller slice.",
+"steps": [
+{
+"g": "Slow way",
+"t": "Totals: 2022 = 310, 2024 = 405.",
+"w": ""
+},
+{
+"g": "Slow way",
+"t": "<div class='tbl'><table><tr><th>Branch</th><th>2022 share</th><th>2024 share</th><th>Change (points)</th></tr><tr><td>CSE</td><td>120/310 = 38.71%</td><td>180/405 = 44.44%</td><td>+5.73</td></tr><tr><td>ECE</td><td>90/310 = 29.03%</td><td>108/405 = 26.67%</td><td>−2.37</td></tr><tr><td>EEE</td><td>60/310 = 19.35%</td><td>72/405 = 17.78%</td><td>−1.58</td></tr><tr><td>MECH</td><td>40/310 = 12.90%</td><td>45/405 = 11.11%</td><td>−1.79</td></tr></table></div>",
+"w": ""
+},
+{
+"g": "Pattern",
+"t": "Total grew 405/310 ≈ 30.6%. Any branch growing slower than 30.6% loses share.",
+"w": ""
+},
+{
+"g": "Story",
+"t": "ECE grew 20% but it was a BIG slice, so losing ground costs more points than MECH's small slice.",
+"w": ""
+},
+{
+"g": "Check",
+"t": "Points changes add to zero: 5.73 − 2.37 − 1.58 − 1.79 ≈ 0 ✓ (shares always total 100%).",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "Lowest growth rate (MECH) is not the same as biggest share fall in points.",
+"w": ""
+}
+],
+"a": "ECE (−2.37 points)",
+"oops": "Confusing ‘slowest growth’ with ‘biggest fall in share’.",
+"ans": 3
+},
+{
+"type": "bug",
+"id": "di-bug",
+"tag": "Spot the Bug",
+"q": "Attempt: “EEE went 60 → 54 → 72. Average growth = (−10% + 33.3%) ÷ 2 = 11.7% per year, so 60 × 1.117² ≈ 74.9 ≈ 72.”",
+"idea": "Averaging percentages and rounding to ‘match’.",
+"steps": [
+{
+"g": "Fix",
+"t": "First wrong step: using the arithmetic mean of −10% and 33.3% as an equivalent compounded annual rate. The two yearly rates use different bases.",
+"w": ""
+},
+{
+"g": "Fix",
+"t": "Correct overall change 60 → 72 = 20% over two years. The equivalent compounded annual growth rate is √(72/60) − 1 = √1.2 − 1 ≈ <b>9.54%</b>.",
+"w": ""
+}
+],
+"a": "Flawed",
+"eli5": "The arithmetic mean, 11.67%, is not the equivalent compounded yearly rate because the second percentage starts from 54, not 60."
+},
+{
+"type": "key",
+"id": "key-di",
+"tag": "KEY-DI",
+"title": "DI rule",
+"steps": [
+{
+"g": "",
+"t": "Read title, units and axis first; % change divides by the old value; averages across groups must be weighted.",
+"w": ""
+}
+]
+}
+]
+},
+{
+"id": "exit",
+"t": "Exit Check",
+"small": "15 minutes · notebooks closed",
+"c": "gen",
+"time": 120,
+"cards": [
+{
+"id": "ex1",
+"tag": "EXIT_1",
+"q": "Smaller angle between the hands at 8:20?",
+"fig": APT.clock(8,20,'8:20'),
+"opts": [
+{
+"t": "250°",
+"why": "gave the hour hand's position"
+},
+{
+"t": "120°",
+"why": "ignored hour-hand movement"
+},
+{
+"t": "130°",
+"why": ""
+},
+{
+"t": "230°",
+"why": "larger angle"
+}
+],
+"steps": [
+{
+"g": "Formula",
+"t": "Hour hand = 240 + 10 = 250°; minute hand = 120°. Angle = |250 − 120| = 130°.",
+"w": ""
+}
+],
+"a": "130°",
+"eli5": "Same as the clock tool: where is each hand in degrees?",
+"ans": 2
+},
+{
+"id": "ex2",
+"tag": "EXIT_2",
+"q": "1 January 2027 is a Friday. What day is 1 January 2028?",
+"opts": [
+{
+"t": "Saturday",
+"why": ""
+},
+{
+"t": "Sunday",
+"why": "treated 2027 as leap"
+},
+{
+"t": "Thursday",
+"why": "went backwards"
+},
+{
+"t": "Friday",
+"why": "no shift"
+}
+],
+"steps": [
+{
+"g": "Slow way",
+"t": "2027 is normal → +1 → Saturday.",
+"w": ""
+}
+],
+"a": "Saturday",
+"eli5": "Normal year = 1 extra day.",
+"ans": 0
+},
+{
+"id": "ex3",
+"tag": "EXIT_3",
+"q": "Offers rose from 50 to 60. A student says “+10%”. What is right?",
+"opts": [
+{
+"t": "+120%",
+"why": "new ÷ old"
+},
+{
+"t": "+20%",
+"why": ""
+},
+{
+"t": "+10%",
+"why": "used the change as the %"
+},
+{
+"t": "+16.7%",
+"why": "divided by the new value"
+}
+],
+"steps": [
+{
+"g": "Formula",
+"t": "10 ÷ 50 = 20%.",
+"w": ""
+}
+],
+"a": "+20%",
+"eli5": "Compare the rise with where it started.",
+"ans": 1
+},
+{
+"id": "ex4",
+"tag": "EXIT_4",
+"q": "Write the three KEY rules (Clocks, Calendar, DI) from memory.",
+"steps": [
+{
+"g": "",
+"t": "Clock: 5.5° per minute gap. Calendar: only odd days move the weekday. DI: % change ÷ old; weight your averages.",
+"w": ""
+}
+],
+"a": "See the KEY cards",
+"eli5": "One sentence per topic."
+}
+]
+}
+]
+});
+</script>
+</body></html>

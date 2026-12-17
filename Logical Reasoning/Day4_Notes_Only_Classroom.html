@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 4 Notes Only · Clocks, Calendar & DI</title>
+<style>
+:root{--bg:#08111f;--panel:#101d31;--ink:#f8fafc;--muted:#b6c2d4;--line:#2b3d58;--clock:#2dd4bf;--cal:#c084fc;--di:#fb923c;--key:#fde047;--ok:#4ade80;--bad:#fda4af;--shadow:0 20px 60px #0008}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at top right,#172554 0,#08111f 42%,#050a12 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}body{overflow:hidden}
+button,select{font:inherit}.top{height:72px;display:flex;align-items:center;gap:.65rem;padding:.65rem 1rem;border-bottom:1px solid var(--line);background:#08111fee;backdrop-filter:blur(12px)}
+.brand{font-weight:900;letter-spacing:.02em;white-space:nowrap}.brand span{color:var(--key)}.grow{flex:1}.counter{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn,select{border:1px solid var(--line);background:#13233b;color:var(--ink);border-radius:12px;padding:.55rem .8rem;min-height:44px}.btn{cursor:pointer;font-weight:750}.btn:hover,.btn:focus-visible,select:focus-visible{border-color:var(--key);outline:2px solid transparent;background:#1b3151}.btn.primary{background:#f8fafc;color:#08111f;border-color:#f8fafc}.btn:disabled{opacity:.35;cursor:not-allowed}
+.progress{height:5px;background:#16253c}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--clock),var(--cal),var(--di));transition:width .25s}
+.deck{height:calc(100vh - 77px);display:grid;place-items:center;padding:clamp(.65rem,2vw,1.4rem)}
+.slide{display:none;width:min(1180px,100%);max-height:100%;overflow:auto;background:linear-gradient(145deg,#12223a,#0b1628);border:1px solid var(--line);border-radius:24px;padding:clamp(1.2rem,3vw,2.4rem);box-shadow:var(--shadow)}.slide.active{display:block;animation:rise .2s ease-out}@keyframes rise{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-size:.82rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--key)}h1{font-size:clamp(2.2rem,6vw,5rem);line-height:1.02;margin:.35rem 0 1rem;letter-spacing:-.045em}h2{font-size:clamp(1.75rem,4vw,3.5rem);line-height:1.05;margin:.35rem 0 1rem;letter-spacing:-.035em}h3{font-size:clamp(1.05rem,2vw,1.5rem);margin:.2rem 0 .45rem}p,li,td,th{font-size:clamp(1rem,1.55vw,1.35rem);line-height:1.45}.lead{font-size:clamp(1.2rem,2.3vw,1.8rem);color:#dbeafe;max-width:48ch}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{background:#0b1729;border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem}.tile.clock{border-top:5px solid var(--clock)}.tile.cal{border-top:5px solid var(--cal)}.tile.di{border-top:5px solid var(--di)}.tile.key{border-left:6px solid var(--key)}
+.bigkey{font-size:clamp(1.7rem,5vw,4rem);font-weight:950;line-height:1.05;color:var(--key);letter-spacing:-.04em}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#050b14;border:1px solid var(--line);border-radius:14px;padding:.65rem .8rem;color:#e0f2fe;font-size:clamp(1.05rem,2vw,1.65rem);overflow-wrap:anywhere}.clocktxt{color:var(--clock)}.caltxt{color:var(--cal)}.ditxt{color:var(--di)}.ok{color:var(--ok)}.warn{color:var(--bad)}
+ul,ol{margin:.4rem 0 .2rem;padding-left:1.4rem}li+li{margin-top:.35rem}.strip{display:flex;gap:.6rem;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:999px;padding:.45rem .75rem;background:#0a1525;font-weight:800}.quote{border-left:6px solid var(--key);padding:.6rem 1rem;background:#1b2030;border-radius:0 14px 14px 0;font-size:clamp(1.2rem,2.4vw,1.9rem);font-weight:800}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}th,td{text-align:left;padding:.65rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:#182943;color:#e0e7ff}tr:last-child td{border-bottom:0}.footerhint{margin-top:1rem;color:var(--muted);font-size:.9rem}
+@media(max-width:780px){body{overflow:auto}.top{height:auto;min-height:72px;flex-wrap:wrap}.brand{width:100%}.deck{height:auto;min-height:calc(100vh - 110px)}.grid,.grid.three{grid-template-columns:1fr}.slide{max-height:none}.hide-sm{display:none}}
+@media print{body{overflow:visible;background:#fff;color:#111}.top,.progress,.footerhint{display:none!important}.deck{display:block;height:auto;padding:0}.slide,.slide.active{display:block!important;box-shadow:none;background:#fff;color:#111;border:1px solid #aaa;border-radius:0;page-break-after:always;max-height:none;width:100%;margin:0;padding:18mm}.tile,.formula,.quote{background:#fff;color:#111;border-color:#888}.muted{color:#444}h1,h2,h3,.bigkey,.kicker,.clocktxt,.caltxt,.ditxt,.ok,.warn{color:#111}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">DAY 4 · <span>NOTES ONLY</span></div>
+  <select id="jump" aria-label="Jump to section">
+    <option value="0">Start</option><option value="2">Foundation</option><option value="3">Clocks</option><option value="7">Calendar</option><option value="11">Data Interpretation</option><option value="15">Teacher plan</option><option value="17">Board summary</option>
+  </select>
+  <div class="grow"></div><div class="counter" id="counter">1 / 18</div>
+  <button class="btn hide-sm" id="fs" type="button">Full screen</button><button class="btn" id="prev" type="button">← Previous</button><button class="btn primary" id="next" type="button">Next →</button>
+</header>
+<div class="progress"><i id="bar"></i></div>
+<main class="deck" id="deck">
+<section class="slide active" data-title="Start">
+  <div class="kicker">Pre-class primer · 12–15 minutes</div>
+  <h1>Clocks · Calendar · Data Interpretation</h1>
+  <p class="lead">Definitions, memory keys, analogies, and experienced-pro shortcuts—before the question practice begins.</p>
+  <div class="grid three">
+    <div class="tile clock"><h3 class="clocktxt">Clocks</h3><p>Position, movement, relative speed.</p></div>
+    <div class="tile cal"><h3 class="caltxt">Calendar</h3><p>Cycles, remainders, leap rules.</p></div>
+    <div class="tile di"><h3 class="ditxt">DI</h3><p>Base, units, comparison, checking.</p></div>
+  </div>
+  <p class="footerhint">Use ←/→ keys. Press F for full screen. Press Home/End for first/last.</p>
+</section>
+
+<section class="slide" data-title="Three questions">
+  <div class="kicker">The 80/20 idea</div><h2>Ask these three questions first</h2>
+  <div class="grid three">
+    <div class="tile key"><div class="bigkey">1</div><h3>What is the cycle?</h3><p>360° on a clock. 7 days in a week.</p></div>
+    <div class="tile key"><div class="bigkey">2</div><h3>What is the base?</h3><p>The starting or comparison value.</p></div>
+    <div class="tile key"><div class="bigkey">3</div><h3>What are the units?</h3><p>Degrees, minutes, days, offers, rupees, percent.</p></div>
+  </div>
+  <p class="quote">Cycle? Base? Units?</p>
+</section>
+
+<section class="slide" data-title="Foundation">
+  <div class="kicker">Shared language</div><h2>Six definitions used all day</h2>
+  <div class="grid">
+    <div class="tile"><h3>Base</h3><p>The value we compare against. In growth, it is usually the <strong>old</strong> value.</p></div>
+    <div class="tile"><h3>Unit</h3><p>What a number measures. An answer without its unit is unfinished.</p></div>
+    <div class="tile"><h3>Cycle</h3><p>A pattern that returns to its start.</p></div>
+    <div class="tile"><h3>Modulo / remainder</h3><p>What remains after removing complete cycles. <span class="formula">100 mod 7 = 2</span></p></div>
+    <div class="tile"><h3>Relative speed</h3><p>How fast the gap changes. Same direction → subtract speeds.</p></div>
+    <div class="tile"><h3>Denominator</h3><p>The “compared with what?” number. Circle it before calculating a percentage.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Clock definitions">
+  <div class="kicker clocktxt">Clocks · Essentials</div><h2>The four numbers to know</h2>
+  <div class="grid">
+    <div class="tile clock"><div class="bigkey clocktxt">30°</div><p>Each hour mark: 360° ÷ 12.</p></div>
+    <div class="tile clock"><div class="bigkey clocktxt">6°/min</div><p>Minute hand: 360° ÷ 60.</p></div>
+    <div class="tile clock"><div class="bigkey clocktxt">0.5°/min</div><p>Hour hand: 360° ÷ 720.</p></div>
+    <div class="tile clock"><div class="bigkey clocktxt">5.5°/min</div><p>Gap change: 6 − 0.5.</p></div>
+  </div>
+  <p class="quote">30 – 6 – 0.5 – 5.5</p>
+</section>
+
+<section class="slide" data-title="Clock analogy">
+  <div class="kicker clocktxt">Clocks · Analogy</div><h2>Two runners on a circular track</h2>
+  <div class="grid">
+    <div class="tile clock"><h3>Minute runner</h3><p>Fast: 6° every minute.</p></div>
+    <div class="tile clock"><h3>Hour runner</h3><p>Slow: 0.5° every minute.</p></div>
+  </div>
+  <p class="lead">The fast runner gains <strong class="clocktxt">5.5° each minute</strong>. At 3:30 the hour hand has crept halfway from 3 to 4—it never freezes on 3.</p>
+  <p class="quote">Positions first; subtract second.</p>
+</section>
+
+<section class="slide" data-title="Clock shortcuts">
+  <div class="kicker clocktxt">Clocks · Pro shortcuts</div><h2>Known time and given angle</h2>
+  <div class="grid">
+    <div class="tile clock"><h3>Angle at H:M</h3><p class="formula">Raw gap = |30H − 5.5M|</p><p>If above 180°, use <span class="formula">360° − gap</span>.</p><p class="muted">Example 8:20 → |240−110| = 130°.</p></div>
+    <div class="tile clock"><h3>Time for angle θ</h3><p class="formula">30H − 5.5M = ±θ + 360k</p><p>Keep only <span class="formula">0 ≤ M &lt; 60</span>.</p><p class="muted">± handles either hand ahead; 360k handles crossing 12.</p></div>
+  </div>
+  <p class="warn"><strong>Trap:</strong> `(30H ± θ)/5.5` alone can miss wraparound solutions.</p>
+</section>
+
+<section class="slide" data-title="Clock special cases">
+  <div class="kicker clocktxt">Clocks · Counts, faulty clocks, mirror</div><h2>Three high-value shortcuts</h2>
+  <div class="grid three">
+    <div class="tile clock"><h3>Counts per day</h3><p>Together 22<br>Opposite 22<br>Right angles 44</p></div>
+    <div class="tile clock"><h3>Fast / slow elapsed time</h3><p class="formula">Gain G: real = shown × 60/(60+G)</p><p class="formula">Loss L: real = shown × 60/(60−L)</p></div>
+    <div class="tile clock"><h3>Mirror</h3><p class="formula">(12:00 − shown) mod 12 h</p><p>Imagine folding on the 12–6 line.</p></div>
+  </div>
+  <p class="muted">Sanity check: a fast clock’s real elapsed time must be less than its shown elapsed time.</p>
+</section>
+
+<section class="slide" data-title="Calendar definitions">
+  <div class="kicker caltxt">Calendar · Essentials</div><h2>Odd days are leftovers</h2>
+  <div class="grid">
+    <div class="tile cal"><h3>Odd days</h3><p><span class="formula">days mod 7</span> — not odd-numbered dates.</p></div>
+    <div class="tile cal"><h3>Normal year</h3><p>365 = 52 weeks + <strong>1</strong> → weekday shifts +1.</p></div>
+    <div class="tile cal"><h3>Leap year</h3><p>366 = 52 weeks + <strong>2</strong> → weekday shifts +2.</p></div>
+    <div class="tile cal"><h3>Same calendar</h3><p>Same 1 January weekday <strong>and</strong> same year type.</p></div>
+  </div>
+  <p class="quote">Weeks disappear; leftovers move.</p>
+</section>
+
+<section class="slide" data-title="Calendar analogy">
+  <div class="kicker caltxt">Calendar · Analogy</div><h2>The seven-seat merry-go-round</h2>
+  <p class="lead">Every seven moves returns to the same seat. A 365-day spin is 52 complete rounds plus one seat—so the weekday moves by one.</p>
+  <div class="strip"><span class="pill">31 days → +3</span><span class="pill">30 days → +2</span><span class="pill">28 days → +0</span><span class="pill">29 days → +1</span></div>
+  <p class="quote">Do not memorise month odd days blindly—convert the month length modulo 7.</p>
+</section>
+
+<section class="slide" data-title="Leap rule">
+  <div class="kicker caltxt">Calendar · Leap-year key</div><h2>4, except 100, rescued by 400</h2>
+  <div class="grid">
+    <div class="tile cal"><h3 class="ok">2024 ✓</h3><p>Divisible by 4; not a century year.</p></div>
+    <div class="tile cal"><h3 class="warn">1900 ✗</h3><p>Century year, but not divisible by 400.</p></div>
+    <div class="tile cal"><h3 class="ok">2000 ✓</h3><p>Century year divisible by 400.</p></div>
+    <div class="tile cal"><h3 class="warn">2100 ✗</h3><p>Century year, but not divisible by 400.</p></div>
+  </div>
+  <p class="quote">Always ask: did the interval cross 29 February?</p>
+</section>
+
+<section class="slide" data-title="Calendar shortcuts">
+  <div class="kicker caltxt">Calendar · Pro shortcuts</div><h2>Cycle values and safe verification</h2>
+  <table><thead><tr><th>Years completed from a 400-year cycle boundary</th><th>Odd days</th></tr></thead><tbody><tr><td>100</td><td>5</td></tr><tr><td>200</td><td>3</td></tr><tr><td>300</td><td>1</td></tr><tr><td>400</td><td>0</td></tr></tbody></table>
+  <p class="warn"><strong>Boundary warning:</strong> these are cumulative cycle values, not guarantees for every arbitrary rolling interval.</p>
+  <p>A 28-year repeat is only a candidate when no exceptional century interferes. Verify leap type and total shift mod 7.</p>
+</section>
+
+<section class="slide" data-title="DI definitions">
+  <div class="kicker ditxt">Data Interpretation · Essentials</div><h2>Read before calculating</h2>
+  <p class="quote">Title → units → labels / legend → axis start → calculate</p>
+  <div class="grid">
+    <div class="tile di"><h3>Share</h3><p class="formula">part ÷ whole × 100</p></div>
+    <div class="tile di"><h3>% change</h3><p class="formula">(new − old) ÷ old × 100</p></div>
+    <div class="tile di"><h3>Percentage points</h3><p>Subtract the percentages directly.</p></div>
+    <div class="tile di"><h3>Weighted average</h3><p class="formula">Σ(weight × value) ÷ Σweight</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="DI analogies">
+  <div class="kicker ditxt">DI · Analogies</div><h2>Make the denominator visible</h2>
+  <div class="grid">
+    <div class="tile di"><h3>Chart = witness statement</h3><p>Check who, what, units, legend, and scale before believing it.</p></div>
+    <div class="tile di"><h3>Share = pizza slice</h3><p>Compare your slice with the whole pizza.</p></div>
+    <div class="tile di"><h3>Weighted average = seesaw</h3><p>A larger group pulls the answer toward itself.</p></div>
+    <div class="tile di"><h3>% change = rubber band</h3><p>The same stretch is a bigger percentage of a shorter original band.</p></div>
+  </div>
+  <p class="quote">Share uses whole; growth uses old; points subtract.</p>
+</section>
+
+<section class="slide" data-title="DI shortcuts">
+  <div class="kicker ditxt">DI · Pro shortcuts</div><h2>Calculate faster—and check</h2>
+  <div class="grid">
+    <div class="tile di"><h3>Multiplier method</h3><p><span class="formula">new/old − 1</span></p><p>180/120 = 1.5 → growth 50%.</p></div>
+    <div class="tile di"><h3>Compare fractions</h3><p>Compare a/b and c/d using ad versus bc—avoid early rounding.</p></div>
+    <div class="tile di"><h3>Equally spaced values</h3><p>Average = middle value, or (first+last)/2.</p></div>
+    <div class="tile di"><h3>Range check</h3><p>A positive weighted average must lie between the smallest and largest values.</p></div>
+  </div>
+  <p class="warn"><strong>Trap:</strong> biggest number increase ≠ biggest percentage increase.</p>
+</section>
+
+<section class="slide" data-title="CAGR">
+  <div class="kicker ditxt">DI · Advanced clarification</div><h2>Successive rates use different bases</h2>
+  <p class="lead">Do not use the arithmetic mean of yearly growth rates as the equivalent compounded annual rate.</p>
+  <div class="tile di"><h3>60 → 54 → 72</h3><p>Rates are −10% and +33.3%, but the second rate starts from 54, not 60.</p><p class="formula">CAGR = √(72/60) − 1 ≈ 9.54%</p></div>
+  <p class="muted">Use CAGR only when the question asks for a constant equivalent compounded yearly rate.</p>
+</section>
+
+<section class="slide" data-title="Teacher plan">
+  <div class="kicker">Teacher · 12–15 minute opening</div><h2>Run this before the main website</h2>
+  <table><thead><tr><th>Time</th><th>Action</th></tr></thead><tbody>
+    <tr><td>0–2</td><td>Establish: “Cycle? Base? Units?”</td></tr>
+    <tr><td>2–5</td><td>Draw one clock; derive 6, 0.5, and 5.5.</td></tr>
+    <tr><td>5–8</td><td>Walk around a 7-day cycle; test 1900 vs 2000.</td></tr>
+    <tr><td>8–11</td><td>Use 120 → 180; ask change, % change, and base.</td></tr>
+    <tr><td>11–13</td><td>Ask three readiness questions.</td></tr>
+    <tr><td>13–15</td><td>Set behaviour: attempt, name base/unit, then reveal.</td></tr>
+  </tbody></table>
+</section>
+
+<section class="slide" data-title="Readiness check">
+  <div class="kicker">Teacher · Diagnostic</div><h2>Three questions before practice</h2>
+  <ol>
+    <li>How far does the hour hand move in 20 minutes? <strong class="ok">10°</strong></li>
+    <li>A normal year begins Monday. The next normal year begins? <strong class="ok">Tuesday</strong></li>
+    <li>A value rises 80 → 100. Percentage increase? <strong class="ok">25%</strong></li>
+  </ol>
+  <div class="grid three">
+    <div class="tile"><h3>3 correct</h3><p>Start the main cards.</p></div>
+    <div class="tile"><h3>2 correct</h3><p>Start; keep formulas visible.</p></div>
+    <div class="tile"><h3>0–1 correct</h3><p>Repeat the three analogies; use Tool + Easy cards first.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Board summary">
+  <div class="kicker">Final board</div><h2>Keep this visible</h2>
+  <div class="grid three">
+    <div class="tile clock"><h3 class="clocktxt">CLOCKS</h3><p>30°/hour mark<br>6°/min<br>0.5°/min<br>gap 5.5°/min</p><p class="formula">|30H−5.5M|</p></div>
+    <div class="tile cal"><h3 class="caltxt">CALENDAR</h3><p>Odd days = days mod 7<br>Normal +1<br>Leap +2<br>Century leap only ÷400</p></div>
+    <div class="tile di"><h3 class="ditxt">DI</h3><p>Share = part/whole<br>% change uses old<br>Points subtract<br>Weight group averages</p></div>
+  </div>
+  <p class="quote">Fast students justify. Beginners see the picture first.</p>
+</section>
+</main>
+<script>
+(()=>{'use strict';
+const slides=[...document.querySelectorAll('.slide')],counter=document.getElementById('counter'),bar=document.getElementById('bar'),prev=document.getElementById('prev'),next=document.getElementById('next'),jump=document.getElementById('jump');let i=0;
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));counter.textContent=`${i+1} / ${slides.length}`;bar.style.width=`${((i+1)/slides.length)*100}%`;prev.disabled=i===0;next.disabled=i===slides.length-1;document.title=`${slides[i].dataset.title} · Day 4 Notes Only`;slides[i].scrollTop=0;}
+prev.addEventListener('click',()=>show(i-1));next.addEventListener('click',()=>show(i+1));jump.addEventListener('change',e=>show(Number(e.target.value)));
+document.getElementById('fs').addEventListener('click',()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen?.()}else{document.exitFullscreen?.()}});
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}else if(e.key==='Home'){show(0)}else if(e.key==='End'){show(slides.length-1)}else if(e.key.toLowerCase()==='f'){document.getElementById('fs').click()}});show(0);
+})();
+</script>
+</body>
+</html>
